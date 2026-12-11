@@ -73,6 +73,21 @@ deploying needs a Supabase access token (`npx supabase login`) or the Supabase M
 4. Deploy a preview, check `/`, `/login`, `/privacy`, `/terms`, `/robots.txt`, `/sitemap.xml`, then promote. **[owner approval]**
 5. Add the custom domain and update the Supabase Site URL to match.
 
+**Current deployment (11 Dec 2026):** Vercel project `sinc-platform`, production URL
+https://sinc-platform-sepia.vercel.app, deployed with the Vercel CLI from a clean export of `main`
+(merge of PR #2, `256b34f`). Production env vars set: `NEXT_PUBLIC_SUPABASE_URL`,
+`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_URL`, `NEXT_PUBLIC_SITE_URL`. Not set:
+`SUPABASE_SECRET_KEY`, the VAPID keys and `PUSH_IDEMPOTENCY_STORE`. Web push stays off until VAPID keys exist;
+add those three together. The GitHub repo is not connected, so pushes do not redeploy
+(`vercel git connect` turns that on). The older Vercel project `sincommunity` (www.sincommunity.in, Vite)
+was not touched. Moving that domain to `sinc-platform` is an owner decision, because it serves the
+older app on the old Supabase project.
+
+**Owner step after any new web origin:** in Supabase → Authentication → URL Configuration, set the
+Site URL to the production origin (now https://sinc-platform-sepia.vercel.app) and add
+`https://sinc-platform-sepia.vercel.app/**` to the redirect URLs. Until then, confirmation and
+password-reset emails link to the project's default Site URL.
+
 **Security headers:** `poweredByHeader` is off. A Content-Security-Policy is not configured yet (see `SECURITY-AUDIT.md`). Add one after listing the image and connect origins in use.
 
 ## 4. Socket gateway (optional)
