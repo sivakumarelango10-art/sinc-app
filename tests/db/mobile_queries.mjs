@@ -27,10 +27,13 @@ for (const f of files) {
 }
 
 const supabase = createClient(url, anon, { auth: { persistSession: false } });
-const email = `qa-${Date.now()}@example.test`;
-const { error: signUpError } = await supabase.auth.signUp({ email, password: crypto.randomUUID() });
-if (signUpError) {
-  console.error('Sign-up on the local stack failed:', signUpError.message);
+// One reusable local-only QA account (no accumulation of users across runs).
+const email = 'qa-queries@sinc.test';
+const password = crypto.randomUUID();
+let { error: authError } = await supabase.auth.signInWithPassword({ email, password });
+if (authError) ({ error: authError } = await supabase.auth.signUp({ email, password, options: { data: { full_name: 'QA Query Check' } } }));
+if (authError) {
+  console.error('Sign-in / sign-up on the local stack failed:', authError.message);
   process.exit(1);
 }
 

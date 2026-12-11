@@ -8,7 +8,7 @@ export interface PresenceInfo {
 }
 
 export function usePresence(userId?: string | null, currentUserId?: string | null): PresenceInfo {
-  const [presence, setPresence] = useState<PresenceInfo>({ status: 'online', lastSeen: 'recently' });
+  const [presence, setPresence] = useState<PresenceInfo>({ status: 'offline' });
 
   useEffect(() => {
     if (!userId || !currentUserId) return;
