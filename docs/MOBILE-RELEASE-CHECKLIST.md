@@ -6,12 +6,12 @@ Status key: ✅ done in code · ⚠️ partly done · ❌ not done · 👤 owner
 
 | # | Item | Status | Notes |
 |---|---|---|---|
-| 1 | **In-app account deletion** | ❌ | Required by Apple (Guideline 5.1.1(v)) and Google Play for apps that create accounts. Needs a server-side function that deletes the auth user with the service key (an Edge Function), a confirmation screen in Settings, and a public web URL for Play's data-deletion form. Not built yet. |
+| 1 | **In-app account deletion** | ⚠️ | Built: Settings → Danger zone → Delete account (mobile) and Settings → Account & Security (web), backed by the `delete-account` Edge Function. **Owner:** deploy the function (`supabase functions deploy delete-account`) and give Play the web URL (sign-in page, then Settings) plus a contact for people who cannot sign in. See `MODERATION.md`. |
 | 2 | Permanent bundle ID / package name | 👤 | Placeholders: `com.example.sinc.dev`. Set `SINC_IOS_BUNDLE_ID` and `SINC_ANDROID_PACKAGE`. |
 | 3 | Apple Developer Program and Google Play Console accounts | 👤 | Paid accounts in the owner's or company's name. |
 | 4 | Privacy policy URL | ⚠️ | `/privacy` page exists. Legal entity, contact, retention period and age limit are `[placeholders]` and need legal review. |
 | 5 | Terms URL | ⚠️ | `/terms` exists with placeholders. |
-| 6 | Report and block for user-generated content | ⚠️ | Apple Guideline 1.2 requires filtering, reporting, blocking and a published contact. Block exists on web (`blocked_users`); mobile has no block or report UI yet, and there is no report table or moderation workflow. |
+| 6 | Report and block for user-generated content | ⚠️ | Built on web and mobile: report posts, comments, profiles and messages; block members. Reports land in `content_reports`. **Owner:** review the queue at least daily (SQL in `MODERATION.md`) and publish a support contact. There is no in-app moderator tool yet. |
 | 7 | Production Supabase redirect URLs include `sinc://**` | 👤 | Needed for email confirmation and password-reset links that open the app. |
 
 ## Platform requirements (verified December 2026; see `TECHNICAL-RESEARCH.md`)

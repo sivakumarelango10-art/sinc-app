@@ -19,10 +19,11 @@ migrate and push scripts are deliberately disabled.
 | `20261211000001_fix_signup_username.sql` | **New.** Username lowercasing and collision retry; reads `full_name`. |
 | `20261211000002_secure_conversation_membership.sql` | **New, security.** DM creation RPC; removes self-join policies. |
 | `20261211000003_follow_request_status_integrity.sql` | **New, security.** Only the profile owner can accept follow requests. |
+| `20261211000004_content_reports_and_account_deletion.sql` | **New.** `content_reports` table, validation trigger and RLS; `storage_objects_for_user()` for account deletion. |
 
-All three new migrations apply cleanly on a fresh local stack. None of them has been applied to production.
+All four new migrations apply cleanly on a fresh local stack. None of them has been applied to production.
 
-## Tables (29, all with RLS enabled)
+## Tables (30, all with RLS enabled)
 
 | Area | Tables |
 |---|---|
@@ -34,6 +35,7 @@ All three new migrations apply cleanly on a fresh local stack. None of them has 
 | Messaging | `conversations` (`last_message_id`), `conversation_members`, `messages`, `message_status` |
 | Communities | `domains`, `domain_messages` (`domain_id`, `channel_id`: general / doubt / work_job) |
 | Notifications | `notifications` (`recipient_id`, `actor_id`, `type`, `entity_type`, `entity_id`, `is_read`), `push_subscriptions`, `push_idempotency_keys` |
+| Moderation | `content_reports` (`target_type`, `target_id`, `target_user_id`, `reason`, `details`, `status`); see `MODERATION.md` |
 
 **Foreign-key names used by client embeds** (renaming one breaks queries):
 - `posts_user_id_fkey`
@@ -54,6 +56,8 @@ All three new migrations apply cleanly on a fresh local stack. None of them has 
 | `is_valid_notification_event(...)` | SECURITY DEFINER | A notification must reference a real event by the actor. |
 | `get_my_blocked_users()` | SECURITY DEFINER | Blocks list for the caller. |
 | `get_or_create_direct_conversation(other)` | SECURITY DEFINER RPC | The only way to create a DM. |
+| `content_reports_before_insert()` | trigger, SECURITY DEFINER | Forces reporter and status, resolves the owner, checks visibility, self-report and rate limit. |
+| `storage_objects_for_user(user)` | SECURITY DEFINER, service role only | Lists a user's Storage objects for the `delete-account` function. |
 | `set_follow_request_accepted_at()`, `update_posts_updated_at()` | triggers | Timestamps. |
 
 All SECURITY DEFINER functions set `search_path`. Execute rights are revoked from `PUBLIC` and granted to `authenticated` / `service_role` as needed.
@@ -75,7 +79,7 @@ npm run db:start        # applies all migrations
 npm run db:seed         # local sample accounts and posts (random password -> .env.local)
 npm run db:reset        # rebuild the local DB from scratch (local data only)
 npm run db:types        # regenerate packages/shared/src/types/database.ts
-npm run test:db         # RLS regression tests + mobile query validation against the local DB
+npm run test:db         # RLS tests (conversations, follows, reports), mobile query check, account deletion end-to-end
 ```
 
 Seed accounts (local only): `ada@sinc.test`, `grace@sinc.test` and `linus@sinc.test`. `npm run db:seed`

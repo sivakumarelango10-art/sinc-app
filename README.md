@@ -60,6 +60,7 @@ docs/                Documentation (below)
 - [Development guide](docs/DEVELOPMENT-GUIDE.md)
 - [Deployment guide](docs/DEPLOYMENT-GUIDE.md)
 - [Mobile release checklist](docs/MOBILE-RELEASE-CHECKLIST.md)
+- [Moderation and account deletion](docs/MODERATION.md)
 - [Technical research](docs/TECHNICAL-RESEARCH.md)
 - [Implementation report](docs/IMPLEMENTATION-REPORT.md): what was done, what was verified, and what remains
 

@@ -29,6 +29,9 @@ Before pushing to production:
 3. Read every new migration. Migrations added in this work:
    - `20261211000001_fix_signup_username.sql`: replaces `handle_new_user()` (fixes username
      lowercasing and collisions). Additive; no data changes.
+   - `20261211000002` and `20261211000003`: security fixes that drop and replace RLS policies (see `SECURITY-AUDIT.md`).
+   - `20261211000004_content_reports_and_account_deletion.sql`: new table and functions. Additive.
+4. Deploy the Edge Functions: `npx supabase functions deploy delete-account` (and `send-web-push` if used). **[owner approval]**
 
 **Never** run `supabase db reset` against a linked remote project.
 

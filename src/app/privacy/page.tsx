@@ -32,7 +32,7 @@ export default function PrivacyPage() {
       <h2>How we use information</h2>
       <ul>
         <li>To run the service: show your profile and content to the people you share it with, deliver messages and notifications.</li>
-        <li>To keep the service safe: enforce blocks, privacy settings and our Terms.</li>
+        <li>To keep the service safe: enforce blocks, privacy settings and our Terms, and review content that members report.</li>
         <li>To communicate with you about your account, such as confirmation and password-reset emails.</li>
       </ul>
 
@@ -52,8 +52,10 @@ export default function PrivacyPage() {
 
       <h2>Retention and deletion</h2>
       <p>
-        We keep your information while your account is active. You can delete individual posts and messages at any time. To delete your account and
-        associated data, contact us at [privacy contact email]. We will complete the request within [30] days.
+        We keep your information while your account is active. You can delete individual posts and messages at any time. You can delete your
+        whole account yourself in Settings (Account &amp; Security on the web, Danger zone in the apps). This immediately and permanently removes your
+        profile, posts, comments, messages, uploaded files, follows, blocks and notifications. Reports you filed about other content are kept without
+        your name so they can be reviewed. If you cannot sign in, contact us at [privacy contact email] and we will delete your account within [30] days.
       </p>
 
       <h2>Your rights</h2>

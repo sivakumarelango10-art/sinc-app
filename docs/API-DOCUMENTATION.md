@@ -91,7 +91,39 @@ Covered by `tests/unit/test_web_push_api_security.cjs` (70 checks).
 alternative to the Next.js route for dispatch. Set the secrets with
 `supabase secrets set …`. Never put them in client env files.
 
-## 4. Socket gateway events (`backend/socket-gateway`)
+## 4. Edge Function `delete-account`
+
+`POST ${SUPABASE_URL}/functions/v1/delete-account`. Clients call it with
+`supabase.functions.invoke('delete-account', { body: { confirm: 'DELETE' } })`.
+
+- **Auth:** the caller's access token. The account deleted is always the token's subject.
+- **Body:** `{ "confirm": "DELETE" }`. Anything else returns 400.
+- **Effect:** removes the caller's Storage files and `message_status` rows, then deletes the auth
+  user. All other rows cascade. `content_reports` keeps reports with `reporter_id = NULL`.
+
+| Status | Body |
+|---|---|
+| 200 | `{ "deleted": true, "filesRemoved": n }` |
+| 400 | Missing confirmation |
+| 401 | Missing or invalid token |
+| 500 | Deletion failed. Nothing is reported as deleted. Retry is safe. |
+
+## 5. Content reports (PostgREST)
+
+`insert` into `content_reports` with `{ target_type, target_id, reason, details? }`.
+
+- `target_type`: post | comment | profile | message | domain_message.
+- `reason`: spam | harassment | hate | violence | sexual | self_harm | misinformation | impersonation | intellectual_property | other.
+- **Errors:**
+  - `23505`: already reported.
+  - `P0002`: not available.
+  - `22023`: own content.
+  - `54000`: rate limited.
+
+  `reportErrorMessage()` in `@sinc/shared` maps these to plain language.
+- Members can `select` their own reports. No update or delete.
+
+## 6. Socket gateway events (`backend/socket-gateway`)
 
 Every handshake must send `auth: { token: <supabase access token> }`. If `userId` is also
 sent, it must match the token.

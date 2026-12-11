@@ -95,7 +95,8 @@ created and no money was spent.
 - **Screen reader passes** (VoiceOver, TalkBack, NVDA): not done. Only automated DOM checks ran.
 - **Native push** (FCM / APNs): not implemented. Web push is unchanged.
 - **Image upload on mobile:** not implemented. The unused image-picker permission was removed so the app declares nothing it does not use.
-- **Account deletion and report / moderation flows:** not implemented. **Both block store submission.**
+- **Account deletion and reporting on mobile:** built and type-checked, but never tapped through on a device. The web flows were tested in the browser.
+- **Moderator tooling:** none in the apps. Reports are reviewed with SQL (`MODERATION.md`).
 - **SPA-in-Next routing:** views are still switched inside `App.tsx`, not by real route
   segments. This is the largest web refactor left. It limits code-splitting and per-route loading states.
 - **Design debt:** `index.css` is about 9k lines with duplicate selectors, the domain rail has no
@@ -107,7 +108,7 @@ created and no money was spent.
 ## 5. Owner actions required
 
 1. **Rotate** the test-account passwords that were hardcoded in test files (removed before commit, but they existed in plaintext).
-2. **Review and approve** applying migrations `20261211000001`–`…000003` to production. They drop and
+2. **Review and approve** applying migrations `20261211000001`–`…000004` to production. They drop and
    replace RLS policies. Run the "Verify production" queries first, including the check for rows that may have been created through the holes.
 3. **Deploy web and mobile clients that use `get_or_create_direct_conversation`** in the same release
    as migration `…000002`. Older clients will fail to start new DMs once the INSERT policies are gone.
@@ -115,13 +116,49 @@ created and no money was spent.
    - bundle ID and package name
    - Apple and Google developer accounts
    - legal entity, contact email, data-retention period and minimum age for `/privacy` and `/terms`
-5. Decide whether to build account deletion and reporting next (store blockers).
+5. **Deploy the `delete-account` Edge Function** (`npx supabase functions deploy delete-account`) together with migration `…000004`.
+6. **Set up a moderation routine.** Review `content_reports` at least daily (`MODERATION.md`), and publish a support contact.
+7. **GitGuardian:** mark the two PR incidents as resolved / test credentials in the GitGuardian dashboard. The flagged values were local-only Docker test passwords, now removed from the code, but they remain in earlier commits on the branch. Alternatively, approve rewriting the branch history (a force-push).
 
-## 6. Recommended next steps (in order)
+## 6. Update: account deletion and content reporting (11 December 2026, later the same day)
 
-1. Account deletion (Edge Function + Settings UI on both clients) and content reporting.
-2. Private media buckets with signed URLs; security headers / CSP.
-3. Run the mobile app on devices and fix what shows up. Add Maestro or Detox smoke flows.
-4. Playwright smoke suite against the local stack (sign-in, post, DM) in CI with `supabase start`.
-5. Move views to real App Router segments, one area at a time (Messages first).
+**Built**
+- **Database:** `content_reports` table with a validation trigger and RLS. Migration `20261211000004`.
+- **Edge Function:** `delete-account`.
+- **Shared:** report reasons, schema and error messages.
+- **Web:**
+  - an accessible dialog component
+  - Report on posts, comments, profiles, direct and domain messages
+  - Block, with confirmation, on profiles
+  - Settings → Delete account
+  - a confirmation on the sign-in page after deletion
+- **Mobile:**
+  - report sheet, plus a Report/Block menu on posts and long-press on comments and messages (with a screen-reader action)
+  - Report and Block on profiles
+  - Delete-account screen
+- **Honesty fixes found along the way:**
+  - the verified badge now shows only for `is_verified` profiles
+  - sent DMs show "Sent" instead of an unconditional read tick
+- **Privacy policy:** now describes in-app deletion and report review.
+
+**CI fixes from PR #1**
+- The mobile job could not resolve `zod` from shared code. The mobile tsconfig now maps it to the app's own packages.
+- The GitGuardian findings were local-only test passwords. They are replaced by random per-run passwords created through the local admin API.
+
+**Verified**
+- `tests/db/rls_content_reports.sql`: forced reporter, owner and status; visibility; duplicates; self-report; allowed reasons; no edit or delete; privacy; storage helper locked to the service role.
+- `tests/db/account_deletion.mjs`: refusals, full cascade, 2 storage files removed, report kept without reporter, bystander intact.
+- 23/23 mobile queries and writes valid against the schema.
+- **Web browser test on the local stack:** report filed (DB row checked), member blocked, account deleted through Settings (auth, profile and blocks gone), notice shown on sign-in.
+- **Mobile:** `tsc`, tests 6/6, `expo export` for Android and iOS, `expo-doctor` 20/20.
+
+**Not verified:** the mobile flows on a device.
+
+## 7. Recommended next steps (in order)
+
+1. Private media buckets with signed URLs; security headers / CSP.
+2. Run the mobile app on devices and fix what shows up. Add Maestro or Detox smoke flows.
+3. Playwright smoke suite against the local stack (sign-in, post, DM) in CI with `supabase start`.
+4. Move views to real App Router segments, one area at a time (Messages first).
+5. A small moderator screen (web, role-gated) for the report queue.
 6. Consolidate `index.css` onto the token layer.

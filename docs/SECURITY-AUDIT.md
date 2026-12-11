@@ -21,6 +21,9 @@ Severity: **Critical** = data exposure across accounts · **High** = privacy byp
 | S5 | Low | `.env.*` in `.gitignore` also hid `.env.example` templates; signing keys (`*.jks`, `*.p8`, `*.p12`, `*.mobileprovision`) were not ignored. | `.gitignore` updated. | Reviewed. |
 | S6 | Low | Signup trigger stripped uppercase letters from usernames, and a username collision failed the whole sign-up. | Migration `20261211000001`. | Regression assertion in `rls_conversations.sql`. |
 | S7 | Low | Presence reported unknown users as "online". | Defaults to offline; sync and leave handling corrected. | Browser check. |
+| S8 | Store blocker | No in-app account deletion. | `delete-account` Edge Function (token-verified, requires typing DELETE, removes Storage files, then deletes the auth user; all rows cascade). Settings UI on web and mobile. | `tests/db/account_deletion.mjs` end-to-end; deleted via the web UI and checked in the DB. |
+| S9 | Store blocker | No way to report content. | `content_reports` table: trigger validates visibility, ownership, self-report and rate limit; members insert and read their own only. Report UI for posts, comments, profiles and messages, plus Block, on web and mobile. See `MODERATION.md`. | `tests/db/rls_content_reports.sql`; report and block filed through the web UI. |
+| S10 | Low | Test passwords (local-only) were committed in the seed and a test script and flagged by GitGuardian. | Seed and tests now set random passwords per run through the local admin API; nothing is stored in the repository. | Secret scan of tracked files. |
 
 ## Verified as sound
 
@@ -49,8 +52,6 @@ Severity: **Critical** = data exposure across accounts · **High** = privacy byp
 | O5 | Low | Dead policies: five policies call `is_member_of` with swapped arguments and always evaluate to false. Several tables have duplicate equivalent policies (`*_all_own` and `*_owner_mod`). | Drop them in a cleanup migration after confirming production matches. They grant nothing today but make audits harder. |
 | O6 | Low | No rate limiting on sign-up, posting or messaging beyond Supabase Auth defaults. | Configure Auth rate limits in the dashboard. Consider a Postgres function plus trigger for per-user post and message rate limits. |
 | O7 | Low | `domain_messages` INSERT allows any signed-in user to post to any domain channel. | Intended for open communities. Revisit if channels become membership-based. |
-| O8 | Store blocker | No in-app account deletion. | See `MOBILE-RELEASE-CHECKLIST.md` item 1. |
-| O9 | Store blocker | No report-content or moderation flow (Apple Guideline 1.2). | Add a `reports` table with RLS (insert own, select by moderators), plus UI on posts, comments and profiles. |
 
 ## Verify production (read-only; run in the SQL editor)
 
