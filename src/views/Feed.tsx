@@ -305,6 +305,7 @@ export default function Feed({
     <div className="home-feed-layout">
       {/* Center Feed Column */}
       <section className="feed-primary-column" aria-label="Home feed">
+        <h1 className="sinc-visually-hidden">Home feed</h1>
         {/* 1. Stories Strip */}
         <UpdatesStories
           selectedUpdateCategory={selectedUpdateCategory}

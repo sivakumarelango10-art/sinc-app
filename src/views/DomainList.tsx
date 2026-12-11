@@ -122,6 +122,7 @@ export default function DomainList({ domains = defaultDomains, onSelectDomain }:
               <Search size={15} className="domains-search-icon" />
               <input
                 type="text"
+                aria-label="Search domain hubs"
                 placeholder="Search domain hubs..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}

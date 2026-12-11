@@ -17,7 +17,8 @@ export default function SearchInput({ value, onChange, onClear, placeholder }: S
         </svg>
       </div>
       <input
-        type="text"
+        type="search"
+        aria-label={placeholder || 'Search'}
         className="search-input-field"
         placeholder={placeholder || 'Search...'}
         value={value}

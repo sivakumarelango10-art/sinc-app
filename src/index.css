@@ -4825,7 +4825,8 @@ html, body {
   justify-content: space-between;
 }
 
-.header-title-row h2 {
+.header-title-row h2,
+.header-title-row h1 {
   font-size: 18px;
   font-weight: 800;
   color: var(--text-primary);
@@ -7480,6 +7481,7 @@ html, body {
 }
 
 .header-title-row h2,
+.header-title-row h1,
 .conv-panel-title {
   font-size: 18px;
   font-weight: 800;
