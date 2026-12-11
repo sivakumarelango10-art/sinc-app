@@ -111,4 +111,4 @@ All runs used the local Supabase stack.
 - **Automated content filtering:** none. Stories rely on reporting, blocking, and human review (see [STORE-COMPLIANCE.md](STORE-COMPLIANCE.md)).
 - **Expired media files:** they stay in storage (unreadable, because the policy requires a live story). Supabase disallows deleting storage objects from SQL, so removing them needs a scheduled Edge Function: follow-up.
 - **Audience:** story audience follows the profile's privacy (public, or accepted followers). There is no per-story "close friends" list.
-- **Hosted database:** migration 0008 is **not yet applied** to the hosted project; that needs owner approval (see the implementation report). Until it is, the hosted bucket stays public and expiry is enforced only by RLS reads.
+- **Hosted database:** migration 0008 was applied to the hosted project on 11 Dec 2026 (owner-approved and verified). End-to-end story posting was tested against the local stack, not against production data.

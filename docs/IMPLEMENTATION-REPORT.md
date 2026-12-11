@@ -229,7 +229,7 @@ Details:
 - Browser: stories, story media, seen-state sync and the theme were verified end to end against the local database (details in each document).
 
 **Blockers / owner actions:**
-1. Approve and apply migration 0008 to the hosted project.
+1. ~~Apply migration 0008 to the hosted project~~ (done 11 Dec 2026, owner-approved, verified).
 2. Deploy the `delete-account` Edge Function.
 3. Supply a real contact email.
 4. Set a moderation routine and decide on automated filtering.

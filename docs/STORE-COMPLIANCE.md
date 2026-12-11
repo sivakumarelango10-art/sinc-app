@@ -23,7 +23,7 @@ Legend: ✅ done and verified · ⚠️ built, needs owner action or a device te
 |---|---|---|
 | Minimal permissions | ✅ | No camera, microphone, location or contacts. The photo picker uses PHPicker / Android Photo Picker (no library permission). `cameraPermission: false`, `microphonePermission: false`, `RECORD_AUDIO` blocked |
 | Permission purpose strings | ✅ | `photosPermission` text explains the story use (`app.config.ts`) |
-| Secure media | ✅ local / ⚠️ hosted | Private bucket + per-story storage policy + signed URLs (migration 0008: **not yet applied to the hosted project**) |
+| Secure media | ✅ | Private bucket + per-story storage policy + signed URLs (migration 0008, applied to the hosted project on 11 Dec 2026) |
 | Secure token storage | ✅ | Sessions in iOS Keychain / Android Keystore (chunked SecureStore), PKCE |
 | Account deletion in the app | ⚠️ | Settings → Delete account calls the `delete-account` Edge Function. **The function is not deployed to the hosted project yet** (needs a Supabase access token) |
 | Account deletion from the web | ⚠️ | Web Settings → Delete account (same function). The privacy policy also describes it |
@@ -44,7 +44,7 @@ Legend: ✅ done and verified · ⚠️ built, needs owner action or a device te
 
 ## Owner actions before submitting
 
-1. Apply migration `20261211000008` to the hosted project, and deploy the `delete-account` Edge Function.
+1. Deploy the `delete-account` Edge Function to the hosted project (migration 0008 is applied).
 2. Publish a real support / privacy contact email. Replace the placeholders in the privacy policy and terms.
 3. Set a moderation routine (target: act on reports within 24 h) and decide on automated filtering.
 4. Publish the child-safety (CSAE) standards and set the Play child-safety contact.

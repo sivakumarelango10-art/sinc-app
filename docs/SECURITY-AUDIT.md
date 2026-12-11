@@ -86,7 +86,7 @@ approval. They drop and replace RLS policies (see `DEPLOYMENT-GUIDE.md` §1).
 
 | ID | Finding | Severity | Fix | Status |
 |---|---|---|---|---|
-| S11 | `updates-media` bucket was public: story media stayed reachable by URL after expiry, for blocked members and for private profiles | High | Bucket private; storage SELECT policy `updates_media_select_visibility` allows the author, or a viewer of a live, visible story (`can_view_update_media`); clients use 1 h signed URLs | Fixed in migration 0008 (local verified: public URL → HTTP 400). **Hosted: pending owner approval** |
+| S11 | `updates-media` bucket was public: story media stayed reachable by URL after expiry, for blocked members and for private profiles | High | Bucket private; storage SELECT policy `updates_media_select_visibility` allows the author, or a viewer of a live, visible story (`can_view_update_media`); clients use 1 h signed URLs | Fixed in migration 0008 (local verified: public URL → HTTP 400). Applied to the hosted project 11 Dec 2026 |
 | S12 | The `updates_update_own` policy let owners set any `expires_at` (stories could live forever); inserts accepted any `expires_at` | Medium | Trigger `updates_enforce_lifetime`: server-side `created_at`/`expires_at`; immutable author, media and expiry on update; only trusted roles may end a story early | Fixed (rls_stories.sql) |
 | S13 | A story could reference another member's media path | Low | Insert trigger requires `updates/<author>/` | Fixed |
 | S14 | Stories could not be reported | Medium (store requirement) | `content_reports` target `update` with server-side owner/visibility resolution | Fixed |
