@@ -6,7 +6,7 @@ import { ACCOUNT_DELETION_CONFIRM_WORD, ACCOUNT_DELETION_SUMMARY } from '@sinc/s
 import { AppText, Button, Card, FormError, TextField } from '@/components/ui';
 import { deleteMyAccount } from '@/features/moderation';
 import { useAuth } from '@/providers/AuthProvider';
-import { useTheme } from '@/theme';
+import { contentFrame, useTheme } from '@/theme';
 
 /**
  * Permanently deletes the signed-in account (App Store 5.1.1(v), Google Play account deletion).
@@ -34,12 +34,14 @@ export default function DeleteAccount() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={headerHeight}>
-      <ScrollView contentContainerStyle={{ padding: t.space[4], gap: t.space[4] }} keyboardShouldPersistTaps="handled">
-        <View style={{ flexDirection: 'row', gap: t.space[3], alignItems: 'center' }}>
-          <Ionicons name="warning-outline" size={28} color={t.c.danger} />
-          <AppText variant="title2" tone="danger" accessibilityRole="header" style={{ flex: 1 }}>Delete your account</AppText>
+      <ScrollView contentContainerStyle={{ ...contentFrame, padding: t.space[4], gap: t.space[4] }} keyboardShouldPersistTaps="handled">
+        <View style={{ alignItems: 'center', gap: t.space[3], paddingVertical: t.space[4] }}>
+          <View style={{ width: 64, height: 64, borderRadius: 32, alignItems: 'center', justifyContent: 'center', backgroundColor: t.c.dangerSurface }}>
+            <Ionicons name="warning-outline" size={30} color={t.c.danger} />
+          </View>
+          <AppText variant="title2" accessibilityRole="header" style={{ textAlign: 'center' }}>Delete your account</AppText>
         </View>
-        <AppText variant="body" tone="secondary">
+        <AppText variant="body" tone="secondary" style={{ textAlign: 'center' }}>
           This permanently deletes {user?.email ? <AppText variant="bodyStrong">{user.email}</AppText> : 'your account'} and cannot be undone.
         </AppText>
         <Card style={{ gap: t.space[2] }}>

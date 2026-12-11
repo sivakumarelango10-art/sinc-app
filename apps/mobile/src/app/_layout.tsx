@@ -15,6 +15,7 @@ import {
 import { AuthProvider, useAuth } from '@/providers/AuthProvider';
 import { QueryProvider } from '@/providers/QueryProvider';
 import { ModerationProvider } from '@/providers/ModerationProvider';
+import { AppearanceProvider } from '@/providers/AppearanceProvider';
 import { useTheme } from '@/theme';
 import { ConfigMissing } from '@/components/ConfigMissing';
 import { env } from '@/lib/env';
@@ -65,6 +66,7 @@ export default function RootLayout() {
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
+      <AppearanceProvider>
       <SafeAreaProvider>
         {env.isConfigured ? (
           <QueryProvider>
@@ -78,6 +80,7 @@ export default function RootLayout() {
           <ConfigMissing />
         )}
       </SafeAreaProvider>
+      </AppearanceProvider>
     </GestureHandlerRootView>
   );
 }

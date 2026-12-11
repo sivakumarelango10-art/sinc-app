@@ -6,8 +6,8 @@ export default function AppLayout() {
   return (
     <Stack
       screenOptions={{
-        headerStyle: { backgroundColor: t.c.bgSurface },
-        headerTintColor: t.name === 'dark' ? t.c.brandBright : t.c.brand,
+        headerStyle: { backgroundColor: t.c.bgApp },
+        headerTintColor: t.x.accent,
         headerTitleStyle: { ...textStyle('title3'), color: t.c.textPrimary },
         headerShadowVisible: false,
         contentStyle: { backgroundColor: t.c.bgApp },

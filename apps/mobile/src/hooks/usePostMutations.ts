@@ -27,7 +27,7 @@ export function usePostMutations() {
   };
 
   const like = useMutation({
-    mutationFn: (p: FeedPost) => setLike(p.id, user!.id, !p.liked_by_me),
+    mutationFn: (p: FeedPost) => setLike(p.id, user!.id, !p.liked_by_me, p.user_id),
     onMutate: (p) => optimistic(p.id, (x) => ({ ...x, liked_by_me: !x.liked_by_me, like_count: Math.max(0, x.like_count + (x.liked_by_me ? -1 : 1)) })),
     onError: rollback,
   });
@@ -35,6 +35,8 @@ export function usePostMutations() {
     mutationFn: (p: FeedPost) => setSaved(p.id, user!.id, !p.saved_by_me),
     onMutate: (p) => optimistic(p.id, (x) => ({ ...x, saved_by_me: !x.saved_by_me })),
     onError: rollback,
+    // The Saved collection gains or loses a post, so refetch it rather than patching in place.
+    onSettled: () => qc.invalidateQueries({ queryKey: ['posts', 'saved'] }),
   });
   return { toggleLike: like.mutate, toggleSave: save.mutate };
 }

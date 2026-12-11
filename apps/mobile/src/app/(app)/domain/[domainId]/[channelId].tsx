@@ -4,7 +4,7 @@ import { Stack, useLocalSearchParams } from 'expo-router';
 import { useHeaderHeight } from '@react-navigation/elements';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { DOMAIN_CHANNELS, MESSAGE_MAX_LENGTH, getDomain, relativeTime } from '@sinc/shared';
-import { AppText, Avatar, EmptyState, ErrorState, LoadingState } from '@/components/ui';
+import { AppText, Avatar, EmptyState, ErrorState, RowSkeleton } from '@/components/ui';
 import { Composer } from '@/components/Composer';
 import { fetchDomainMessages, sendDomainMessage } from '@/features/messaging';
 import { useAuth } from '@/providers/AuthProvider';
@@ -31,7 +31,7 @@ export default function DomainChannel() {
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={headerHeight}>
       <Stack.Screen options={{ title: `${channel?.title ?? 'Channel'} · ${domain?.name ?? ''}` }} />
       {q.isPending ? (
-        <LoadingState />
+        <RowSkeleton count={5} />
       ) : q.isError ? (
         <ErrorState message={friendlyError(q.error)} onRetry={() => q.refetch()} />
       ) : (
@@ -52,7 +52,7 @@ export default function DomainChannel() {
               style={{ flexDirection: 'row', gap: t.space[3] }}
             >
               <Avatar uri={item.author?.avatar_url} name={item.author?.name} size={36} />
-              <View style={{ flex: 1, gap: 2 }}>
+              <View style={{ flex: 1, gap: 4, backgroundColor: t.c.bgCard, borderRadius: t.radius.lg, borderTopLeftRadius: 6, padding: t.space[3], borderWidth: 1, borderColor: t.x.hairline }}>
                 <View style={{ flexDirection: 'row', gap: t.space[2], alignItems: 'baseline' }}>
                   <AppText variant="bodyStrong" numberOfLines={1} style={{ flexShrink: 1 }}>{item.author?.name ?? 'Member'}</AppText>
                   <AppText variant="caption" tone="muted">{relativeTime(item.created_at)}</AppText>
