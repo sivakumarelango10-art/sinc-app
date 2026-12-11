@@ -50,6 +50,24 @@ export default function PrivacyPage() {
         <li><strong>Apple / Google push services:</strong> to deliver push notifications you have enabled.</li>
       </ul>
 
+      <h2>Stories (Updates)</h2>
+      <ul>
+        <li><strong>Who sees them:</strong> a story is visible for 24 hours to people who can see your profile (everyone if your profile is public, accepted followers if it is private), never to members you have blocked or who blocked you.</li>
+        <li><strong>Views:</strong> when you open someone&rsquo;s story we record that you viewed it. The author can see the list of viewers; nobody else can.</li>
+        <li><strong>Media:</strong> photos and videos are stored privately and are only served, through short-lived links, while the story is live. When you pick a photo, the app uses your device&rsquo;s system picker and does not get access to the rest of your library. Photos are re-encoded before upload, which removes camera metadata such as location.</li>
+        <li><strong>Retention:</strong> stories disappear after 24 hours and are deleted from our database about a day later, unless a report about them is still being reviewed.</li>
+      </ul>
+
+      <h2>Content rules and moderation</h2>
+      <p>
+        Before your first post or story you agree to the Terms and Community Guidelines. Public text is checked against a list of blocked phrases (spam, scams and explicit content).
+        Anyone can report content or a member; moderators review reports and can remove content or suspend accounts. See our{' '}
+        <a href="/child-safety">child safety standards</a>.
+      </p>
+
+      <h2>Your appearance setting</h2>
+      <p>Your choice of light, dark or system appearance is saved to your account so the website and apps match.</p>
+
       <h2>Retention and deletion</h2>
       <p>
         We keep your information while your account is active. You can delete individual posts and messages at any time. You can delete your

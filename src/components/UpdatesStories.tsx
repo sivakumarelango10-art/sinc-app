@@ -158,6 +158,7 @@ function StoryComposer({ open, onClose, onPosted }: { open: boolean; onClose: ()
       if (uploaded) await removeUpdateMedia(uploaded, currentUser.id);
       setProgress(null);
       const type = classifyUpdateError(e);
+      if (e?.hint === 'blocked_terms' || String(e?.message || '').includes('not allowed on SINC')) return setError(e.message);
       setError(type === 'authentication' ? 'Sign in again before posting.' : type === 'network' ? 'Connection lost. Try again.' : 'Could not post your story. Try again.');
     }
   }

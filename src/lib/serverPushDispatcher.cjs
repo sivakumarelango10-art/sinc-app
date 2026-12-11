@@ -29,11 +29,12 @@ loadEnv();
 
 const supabaseUrl = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
 const supabaseSecretKey = process.env.SUPABASE_SECRET_KEY;
-const vapidPublicKey = process.env.VITE_VAPID_PUBLIC_KEY;
+const vapidPublicKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY || process.env.VITE_VAPID_PUBLIC_KEY;
 const vapidPrivateKey = process.env.VAPID_PRIVATE_KEY;
-const vapidSubject = process.env.VAPID_SUBJECT || 'mailto:notifications@sinc.network';
+// Contact for push services (RFC 8292). No invented default: set VAPID_SUBJECT (mailto: or https: URL).
+const vapidSubject = process.env.VAPID_SUBJECT || process.env.NEXT_PUBLIC_SITE_URL || '';
 
-if (vapidPublicKey && vapidPrivateKey) {
+if (vapidPublicKey && vapidPrivateKey && vapidSubject) {
   try {
     webpush.setVapidDetails(vapidSubject, vapidPublicKey, vapidPrivateKey);
   } catch (e) {

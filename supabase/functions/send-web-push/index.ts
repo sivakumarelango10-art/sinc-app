@@ -27,7 +27,8 @@ serve(async (req: Request) => {
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '';
     const vapidPublicKey = Deno.env.get('VAPID_PUBLIC_KEY') || '';
     const vapidPrivateKey = Deno.env.get('VAPID_PRIVATE_KEY') || '';
-    const vapidSubject = Deno.env.get('VAPID_SUBJECT') || 'mailto:notifications@sinc.network';
+    // Contact for push services (RFC 8292): a mailto: or https: URL. Set as a function secret; no invented default.
+    const vapidSubject = Deno.env.get('VAPID_SUBJECT') || '';
 
     if (!supabaseUrl || !supabaseServiceKey) {
       return new Response(
@@ -36,9 +37,9 @@ serve(async (req: Request) => {
       );
     }
 
-    if (!vapidPublicKey || !vapidPrivateKey) {
+    if (!vapidPublicKey || !vapidPrivateKey || !vapidSubject) {
       return new Response(
-        JSON.stringify({ error: 'Server misconfiguration: VAPID keys missing' }),
+        JSON.stringify({ error: 'Server misconfiguration: VAPID keys or subject missing' }),
         { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }

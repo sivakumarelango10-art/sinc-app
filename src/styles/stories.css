@@ -399,3 +399,5 @@
 .story-composer-terms input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--sinc-brand); flex: 0 0 auto; }
 .story-composer-terms strong { display: block; color: var(--sinc-text-primary); margin-bottom: 2px; }
 .story-composer-terms a { color: var(--sinc-brand-bright); }
+
+.terms-gate-list { margin: 0 0 14px; padding-left: 18px; display: grid; gap: 6px; font: var(--sinc-text-footnote); color: var(--sinc-text-secondary); }

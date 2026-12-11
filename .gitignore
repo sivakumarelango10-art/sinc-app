@@ -68,3 +68,6 @@ apps/mobile/ios/
 
 # Visual test screenshots (regenerate with tests/visual/capture.mjs)
 reports/visual/
+
+# Vercel CLI link (local only)
+.vercel/

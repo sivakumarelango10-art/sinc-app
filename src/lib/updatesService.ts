@@ -246,9 +246,16 @@ export async function deleteUpdate(updateId: string, userId?: string): Promise<{
   if (!isSupabaseConfigured || !updateId) return { error: new Error('Unable to delete this update.') };
   const authenticated = await getAuthenticatedUserId('delete update', userId || '');
   if (authenticated.error) return { error: authenticated.error };
+  const { data: row } = await supabase.from('updates').select('media_url').eq('id', updateId).eq('user_id', authenticated.userId).maybeSingle();
   const { error } = await supabase.from('updates').delete().eq('id', updateId).eq('user_id', authenticated.userId);
-  if (error) logSupabaseError('delete update', error);
-  return { error };
+  if (error) {
+    logSupabaseError('delete update', error);
+    return { error };
+  }
+  // Remove the media file too, so a deleted story leaves nothing behind in storage.
+  const path = storyMediaPathFromUrl((row as { media_url?: string | null } | null)?.media_url);
+  if (path) await supabase.storage.from(UPDATE_MEDIA_BUCKET).remove([path]);
+  return { error: null };
 }
 
 export async function recordUpdateView(updateId: string, viewerId?: string | null): Promise<{ error: any }> {

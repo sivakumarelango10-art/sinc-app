@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: '*',
-        allow: ['/', '/login', '/signup', '/privacy', '/terms'],
+        allow: ['/', '/login', '/signup', '/privacy', '/terms', '/child-safety'],
         // Signed-in areas render per-user data and have no value in search results.
         disallow: ['/api/', '/messages', '/notifications', '/settings', '/saved', '/profile/'],
       },

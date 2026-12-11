@@ -8,14 +8,14 @@ Legend: ✅ done and verified · ⚠️ built, needs owner action or a device te
 
 | Requirement | Source | Status | Evidence |
 |---|---|---|---|
-| Users accept terms before creating UGC; the step can't be skipped | Google Play UGC | ✅ (stories, posts on mobile) / ⚠️ (posts on web) | One-time checkbox in the web story composer and both mobile composers. `profiles.community_terms_accepted_at`; the database refuses stories without it (`rls_stories.sql`). Web post creation still relies on the sign-up notice: follow-up |
+| Users accept terms before creating UGC; the step can't be skipped | Google Play UGC | ✅ | One-time agreement before the first post or story: web Create Post and Profile composer (`useCommunityTermsGate`), web story composer, both mobile composers. `profiles.community_terms_accepted_at`; the database refuses stories without it (verified on production) |
 | In-app reporting of content and users | Apple 1.2, Google | ✅ | Report on posts, comments, profiles, DMs, domain messages, **stories** (`content_reports`, `docs/MODERATION.md`) |
 | Block abusive users | Apple 1.2, Google | ✅ | Block from profile, post menu, message menu, **story viewer**. Blocking hides stories and media in both directions (RLS) |
-| Filter objectionable material | Apple 1.2 | ❌ | No automated text or image filter. Reporting + human review only. Recommended: an image moderation API on story/post media and a server-side text blocklist |
-| Timely response to reports | Apple 1.2 (reviewers have asked for 24 h) | ⚠️ | Reports are stored with status; there is no admin console. The owner needs a moderation routine (see MODERATION.md) |
+| Filter objectionable material | Apple 1.2 | ⚠️ | Server-side phrase filter on posts, comments, stories and channel messages (migration 0009; verified on production). Images and videos are not scanned: add an image moderation service |
+| Timely response to reports | Apple 1.2 (reviewers have asked for 24 h) | ⚠️ | `scripts/moderation.mjs` lists reports (flags > 24 h), removes content, suspends authors, extends the filter. The owner still needs to run it on a routine |
 | Remove violating content | Apple, Google | ✅ (tooling) / ⚠️ (process) | Service-role tooling can delete or end stories early; the purge keeps reported stories as evidence |
 | Published contact information | Apple 1.2 | ❌ | Privacy page and Terms show `[privacy contact email]` placeholders. **Owner must supply a real address** |
-| Child safety standards | Google (social apps) | ❌ | Needs a published child sexual abuse and exploitation (CSAE) policy and a designated contact in Play Console. Owner action |
+| Child safety standards | Google (social apps) | ⚠️ | Published at `/child-safety` (prohibited content, reporting, enforcement). The contact email, age and hotline are `[placeholders]`; the owner must fill them in and register the contact in Play Console |
 
 ## Privacy and permissions
 
@@ -25,10 +25,10 @@ Legend: ✅ done and verified · ⚠️ built, needs owner action or a device te
 | Permission purpose strings | ✅ | `photosPermission` text explains the story use (`app.config.ts`) |
 | Secure media | ✅ | Private bucket + per-story storage policy + signed URLs (migration 0008, applied to the hosted project on 11 Dec 2026) |
 | Secure token storage | ✅ | Sessions in iOS Keychain / Android Keystore (chunked SecureStore), PKCE |
-| Account deletion in the app | ⚠️ | Settings → Delete account calls the `delete-account` Edge Function. **The function is not deployed to the hosted project yet** (needs a Supabase access token) |
-| Account deletion from the web | ⚠️ | Web Settings → Delete account (same function). The privacy policy also describes it |
+| Account deletion in the app | ✅ | Settings → Delete account calls the `delete-account` Edge Function, deployed to production and verified (401 without token, 200 deletes the account, rows and files) |
+| Account deletion from the web | ✅ | Web Settings → Delete account (same function). The privacy policy describes it |
 | Data retention | ✅ | Stories auto-expire at 24 h and rows are purged after a day (unless under report). Deletion removes the profile, posts, comments, messages and storage |
-| Privacy policy accuracy | ⚠️ | `src/app/privacy/page.tsx` covers in-app deletion and reports. It should add stories (24 h retention, viewer lists, media) and the owner's legal details |
+| Privacy policy accuracy | ⚠️ | Covers stories (audience, viewer lists, private media, 24 h retention), moderation and the filter, the appearance setting, and deletion. The owner's legal name, address and contact are still `[placeholders]` |
 | Apple privacy nutrition label / Play Data safety | ❌ | Owner fills these in App Store Connect / Play Console. Data collected: account info, user content (posts, stories, messages), identifiers (user id), usage (views of stories). No tracking, no ads SDKs |
 
 ## Platform and technical
@@ -44,13 +44,13 @@ Legend: ✅ done and verified · ⚠️ built, needs owner action or a device te
 
 ## Owner actions before submitting
 
-1. Deploy the `delete-account` Edge Function to the hosted project (migration 0008 is applied).
+1. ~~Deploy the Edge Functions and apply migrations~~ (done: migrations 0008 and 0009, `delete-account`, `send-web-push`).
 2. Publish a real support / privacy contact email. Replace the placeholders in the privacy policy and terms.
 3. Set a moderation routine (target: act on reports within 24 h) and decide on automated filtering.
-4. Publish the child-safety (CSAE) standards and set the Play child-safety contact.
+4. Fill in the placeholders on `/child-safety` and set the Play child-safety contact.
 5. Set real bundle identifiers, the EAS project, signing, and the reviewer demo account.
 6. Fill in the App Privacy label, the Play Data safety form and content ratings.
-7. Run the app on physical iPhone and Android devices (see MOBILE-RELEASE-CHECKLIST.md).
+7. Run the app on physical iPhone and Android devices (see MOBILE-RELEASE-CHECKLIST.md). An emulator test on this machine failed: the Android emulator needs ~7.4 GB free on C: and 5.7 GB was available.
 
 ## Sources
 

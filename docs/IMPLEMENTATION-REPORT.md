@@ -237,3 +237,26 @@ Details:
 6. Set bundle IDs and signing.
 7. Fill in the privacy labels and Data safety form.
 8. Test on physical devices.
+
+## Update: production rollout (11 Dec 2026, owner-approved)
+
+- **Database:** migrations 0008 (stories hardening) and 0009 (content filter) are applied to `kxwggglfcjkkvrlcgvya`; 17 in total, and `db push --dry-run` reports up to date.
+- **Edge Functions:** `delete-account` and `send-web-push` are deployed. VAPID keys were generated; the private key is only in Supabase secrets, and the public key is in Vercel production.
+- **Verified on production** with throwaway accounts, all removed afterwards:
+  - account deletion end to end (rows and media gone)
+  - terms required before stories, 24 h lifetime that the owner cannot extend
+  - private media (public URL 400, viewer signed URL 200), views and the viewer list
+  - reporting with the owner resolved server-side
+  - content filter (whole words only; members cannot read the list)
+  - push function configured
+- **Added:**
+  - terms gate on web post creation
+  - server-side content filter
+  - moderation console (`scripts/moderation.mjs`)
+  - child-safety standards page (`/child-safety`)
+  - privacy policy sections for stories and moderation
+  - story media removed when a story is deleted on the web
+- **Not done:**
+  - native device test: the emulator needs ~7.4 GB free on C:, and 5.7 GB was available
+  - image and video moderation
+  - owner-only items: legal names, contact emails, bundle IDs and signing, store forms

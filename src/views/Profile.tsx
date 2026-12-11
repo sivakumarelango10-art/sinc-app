@@ -8,6 +8,7 @@ import ReportDialog from '../components/moderation/ReportDialog';
 import Dialog from '../components/moderation/Dialog';
 import RejectFollowRequestModal from '../components/RejectFollowRequestModal';
 import { createPost as createPostService, getPostsByAuthor, subscribeToPostState, FormattedPost } from '../lib/postService';
+import { useCommunityTermsGate } from '../components/moderation/useCommunityTermsGate';
 import { FEED_CATEGORIES } from '../data/mockData';
 import {
   getProfileStats,
@@ -68,6 +69,7 @@ export default function Profile({
   onOpenProfileDetails
 }: ProfileProps) {
   const { user: currentUser, updateProfile: updateAuthProfile } = useAuth();
+  const terms = useCommunityTermsGate();
   const toast = useToast();
 
   const isSelf = Boolean(!targetUser || (currentUser?.id && targetUser.id === currentUser.id));
@@ -619,6 +621,7 @@ export default function Profile({
 
     setIsPublishingPost(true);
     try {
+      if (currentUser?.id && !(await terms.ensureAccepted(currentUser.id))) return;
       const newPost = await createPostService({
         authorId: currentUser?.id,
         content: postContent.trim(),
@@ -702,6 +705,7 @@ export default function Profile({
 
   return (
     <div className="main-content profile-page-content">
+      {terms.dialog}
       <div className="content-card profile-content-card">
         {showReport && activeUserId && (
           <ReportDialog

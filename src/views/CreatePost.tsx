@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { createPost as createPostService } from '../lib/postService';
+import { useCommunityTermsGate } from '../components/moderation/useCommunityTermsGate';
 import { FEED_CATEGORIES } from '../data/mockData';
 
 const MAX_VIDEO_SIZE = 100 * 1024 * 1024; // 100 MB
@@ -26,6 +27,7 @@ export default function CreatePost({
   initialMediaType = 'none'
 }: CreatePostProps) {
   const { user } = useAuth();
+  const terms = useCommunityTermsGate();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const videoInputRef = useRef<HTMLInputElement>(null);
 
@@ -228,6 +230,10 @@ export default function CreatePost({
         }
       };
 
+      if (!(await terms.ensureAccepted(user.id))) {
+        setUploadProgress({ active: false, percent: 0, text: '' });
+        return;
+      }
       const newPost = await createPostService(payload);
       setUploadProgress({ active: false, percent: 100, text: 'Done!' });
       setIsSubmitting(false);
@@ -259,6 +265,7 @@ export default function CreatePost({
 
   return (
     <div className="main-content">
+      {terms.dialog}
       <div className="content-card" style={{ padding: '24px 28px', overflowY: 'auto', display: 'flex', flexDirection: 'column' }}>
         {/* Top Header Bar */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '18px', flexShrink: 0 }}>

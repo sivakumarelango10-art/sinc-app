@@ -47,8 +47,17 @@ reports up to date). Migration 0008 made the `updates-media` bucket private, enf
 the 24-hour story lifetime and terms acceptance in the database, enables `pg_cron` with an hourly
 purge, and adds `profiles.appearance` and `profiles.community_terms_accepted_at`. The web and
 mobile code already deployed work both before and after it. The hosted project had no stories when
-was applied, so no existing media links broke. The Edge Functions are **not deployed yet**:
-deploying needs a Supabase access token (`npx supabase login`) or the Supabase MCP server signed in.
+was applied, so no existing media links broke. **Update (later on 11 Dec 2026):** migration `20261211000009_content_filter.sql` is also applied
+(17 migrations). Edge Functions `delete-account` and `send-web-push` are **deployed** (verify_jwt on).
+Function secrets `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` and `VAPID_SUBJECT` (the site URL) are set, and
+the matching `NEXT_PUBLIC_VAPID_PUBLIC_KEY` is set in Vercel production. The private key exists only in
+Supabase secrets. Rotate with `supabase secrets set` and update the Vercel public key together.
+Production checks with throwaway accounts (all removed afterwards):
+- account deletion: no token 401, wrong word 400, success 200, and every row and file gone
+- story lifetime and media privacy
+- reporting
+- content filter
+- push function rejects bad requests with 400 (keys loaded)
 
 To apply future migrations:
 
