@@ -3,7 +3,11 @@
 **Scope:** the repository, a local Supabase stack built from `supabase/migrations`, the web
 API routes, the socket gateway and the mobile app.
 
-**Not in scope:** the live production project (`vctwzlsatqsuinmosnzo`). No credentials for it
+**Hosted project:** SINC now uses `kxwggglfcjkkvrlcgvya` (11 Dec 2026). It was built from these
+migrations, and the "Verify production" queries below were run against it (all returned the
+expected results; see `DATABASE.md` → Hosted project).
+
+**Not in scope:** the earlier production project (`vctwzlsatqsuinmosnzo`). No credentials for it
 were available, and nothing was run against it. Production may differ from the migrations
 (for example, policies created by hand in the dashboard). Run the queries in "Verify
 production" below before relying on this report for production.

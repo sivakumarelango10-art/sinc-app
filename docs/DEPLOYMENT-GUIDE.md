@@ -9,7 +9,10 @@ Steps that change production or cost money are marked **[owner approval]**.
 |---|---|---|---|
 | Local | `npm run dev` | `npm run db:start` (Docker, ports 563xx) | Expo Go / dev build |
 | Staging | Vercel preview deployments | A separate Supabase project (recommended) | EAS `preview` |
-| Production | Vercel production | Project `vctwzlsatqsuinmosnzo` | EAS `production` |
+| Production | Vercel production | Project `kxwggglfcjkkvrlcgvya` (in use since 11 Dec 2026) | EAS `production` |
+
+The earlier project `vctwzlsatqsuinmosnzo` is no longer used by the web or mobile apps.
+`.env.local` and `apps/mobile/.env` (both gitignored) point at `kxwggglfcjkkvrlcgvya`.
 
 ## 1. Database migrations (Supabase)
 
@@ -31,7 +34,16 @@ Before pushing to production:
      lowercasing and collisions). Additive; no data changes.
    - `20261211000002` and `20261211000003`: security fixes that drop and replace RLS policies (see `SECURITY-AUDIT.md`).
    - `20261211000004_content_reports_and_account_deletion.sql`: new table and functions. Additive.
-4. Deploy the Edge Functions: `npx supabase functions deploy delete-account` (and `send-web-push` if used). **[owner approval]**
+   - `20261211000005_realtime_publication.sql`: adds the tables the apps subscribe to (posts,
+     interactions, messages, domain messages, notifications, follow requests, updates) to the
+     `supabase_realtime` publication. Without it no live updates are delivered. Additive.
+   - `20261211000006_trigger_function_search_path.sql`: pins `search_path` on two trigger functions (security advisor). No policy changes.
+4. Deploy the Edge Functions: `npx supabase functions deploy delete-account --project-ref kxwggglfcjkkvrlcgvya` (and `send-web-push` if used). **[owner approval]**
+
+**Status on `kxwggglfcjkkvrlcgvya` (11 Dec 2026):** all 14 migrations (`00000000000000` to
+`20261211000006`) are applied and recorded in `supabase_migrations.schema_migrations`. The project
+was empty before (no public tables, no users, no buckets). The Edge Functions are **not deployed yet**:
+deploying needs a Supabase access token (`npx supabase login`) or the Supabase MCP server signed in.
 
 **Never** run `supabase db reset` against a linked remote project.
 
@@ -39,7 +51,13 @@ Before pushing to production:
 
 - **Auth → URL configuration:** Site URL = production web origin. Redirect URLs: the web origin
   plus `/**`, `sinc://**` (mobile deep link), and your Vercel preview pattern if used.
+  **Owner step for `kxwggglfcjkkvrlcgvya` (not done yet):** Dashboard → Authentication → URL Configuration:
+  Site URL = the production web origin (or `http://localhost:3100` until one exists). Redirect URLs:
+  `http://localhost:3100/**`, `<production origin>/**`, `sinc://**`, and `exp://**` for Expo Go.
 - **Auth → Providers:** Email (confirmations on). Google, if used, needs OAuth credentials in Google Cloud.
+  On `kxwggglfcjkkvrlcgvya` only Email is enabled, and email confirmation is on (checked through
+  `/auth/v1/settings` on 11 Dec 2026). The web login page shows "Continue with Google"; it fails until
+  the Google provider is configured.
 - **Auth → Passwords:** minimum length 8. Require lower, upper and digits to match `@sinc/shared` `passwordSchema`. Turn on leaked-password protection (Pro plan).
 - **Auth → SMTP:** configure a custom SMTP provider before launch. The built-in mailer is rate-limited and meant for testing.
 - **Edge Function secrets:** `npx supabase secrets set VAPID_PUBLIC_KEY=… VAPID_PRIVATE_KEY=… VAPID_SUBJECT=…`.
@@ -50,7 +68,7 @@ Before pushing to production:
 1. Import the GitHub repo in Vercel. Framework: Next.js. Root directory: repo root.
 2. Node.js version: 24.x. Install: `npm ci`. Build: `npm run build`.
 3. Set environment variables (Production and Preview separately) using the names in `.env.example`:
-   - Public: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `NEXT_PUBLIC_SOCKET_URL` (optional).
+   - Public: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (or the legacy `NEXT_PUBLIC_SUPABASE_ANON_KEY`), `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `NEXT_PUBLIC_SOCKET_URL` (optional).
    - Server only: `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`, `PUSH_IDEMPOTENCY_STORE=postgres`.
 4. Deploy a preview, check `/`, `/login`, `/privacy`, `/terms`, `/robots.txt`, `/sitemap.xml`, then promote. **[owner approval]**
 5. Add the custom domain and update the Supabase Site URL to match.
@@ -61,7 +79,7 @@ Before pushing to production:
 
 The web app works without it; typing and presence indicators are simply absent. To run it:
 - Host `backend/socket-gateway/server.js` on any Node host that supports WebSockets (Render, Fly.io, Railway). Vercel functions cannot hold sockets.
-- Env: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SOCKET_CORS_ORIGIN=<web origin>` (never `*` in production), `SOCKET_PORT`.
+- Env: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` (or `SUPABASE_ANON_KEY`), `SOCKET_CORS_ORIGIN=<web origin>` (never `*` in production), `SOCKET_PORT`.
 - Set `NEXT_PUBLIC_SOCKET_URL` on Vercel to the gateway URL.
 
 ## 5. Mobile (EAS)
@@ -71,7 +89,7 @@ cd apps/mobile
 npm i -g eas-cli
 eas login                      # owner's Expo account
 eas init                       # creates the project; put the id in EAS_PROJECT_ID
-eas env:create …               # EXPO_PUBLIC_SUPABASE_URL / _ANON_KEY / EXPO_PUBLIC_WEB_URL per environment
+eas env:create …               # EXPO_PUBLIC_SUPABASE_URL / _PUBLISHABLE_KEY / EXPO_PUBLIC_WEB_URL per environment
 ```
 
 Set the real identifiers (they are permanent once published):

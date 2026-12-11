@@ -154,6 +154,35 @@ created and no money was spent.
 
 **Not verified:** the mobile flows on a device.
 
+## 6b. Update: hosted Supabase project `kxwggglfcjkkvrlcgvya` (11 December 2026, evening)
+
+SINC now uses Supabase project `kxwggglfcjkkvrlcgvya`; `vctwzlsatqsuinmosnzo` is no longer used.
+The repository was also moved by the owner from `F:\SINC-APP\SINC-platform-master` to `F:\SINC-APP`.
+
+**Executed:**
+- Read-only inspection first: the project had no public tables, no auth users, no buckets and no migration history.
+- `supabase db push` applied the 12 existing migrations, then two new ones:
+  `20261211000005_realtime_publication.sql` (the apps subscribed to tables that were never published,
+  so no live updates arrived) and `20261211000006_trigger_function_search_path.sql` (security advisor).
+- Verified read-only: 14 migrations recorded; 30/30 public tables with RLS on and policies present;
+  the "Verify production" queries in `SECURITY-AUDIT.md` return the expected results; 10 tables in the realtime publication.
+- Advisors: security clean; 65 performance warnings left (see `DATABASE.md` → Advisors).
+- Types generated from the hosted schema match `packages/shared/src/types/database.ts` exactly.
+- Web and mobile now also read the publishable-key variable names (`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`,
+  `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_PUBLISHABLE_KEY` for the gateway). The legacy anon names still work.
+- `apps/mobile/.env` (gitignored) points at the project. `.claude/launch.json` no longer uses the old subfolder.
+- Checks: web `tsc` pass, mobile `tsc` pass, lint 0 errors (921 warnings), web unit tests pass,
+  mobile unit tests 6/6, token contrast check pass, `next build` pass.
+- The web app ran on port 3100 against the hosted project: the login page loads with the backend configured,
+  and anonymous REST reads return seeded `domains` while private tables return no rows.
+
+**Not done or not verified:**
+- Sign-up, sign-in, posting and opening a DM against the hosted project: not run. They need test accounts
+  on the hosted project (email confirmation is on), and creating accounts needs the owner's go-ahead.
+- Edge Functions `delete-account` and `send-web-push`: not deployed (no Supabase access token; the Supabase MCP server was not signed in).
+- Auth URL configuration and the Google provider: owner steps in `DEPLOYMENT-GUIDE.md` §2.
+- Mobile on a device or emulator: not run.
+
 ## 7. Recommended next steps (in order)
 
 1. Private media buckets with signed URLs; security headers / CSP.

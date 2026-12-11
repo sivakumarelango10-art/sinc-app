@@ -438,7 +438,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setOauthError('');
 
     if (!isSupabaseConfigured) {
-      const errorMsg = 'Authentication service is not configured. Please configure NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.';
+      const errorMsg = 'Authentication service is not configured. Please configure NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (or NEXT_PUBLIC_SUPABASE_ANON_KEY) in .env.local.';
       setOauthError(errorMsg);
       return { success: false, error: errorMsg };
     }
