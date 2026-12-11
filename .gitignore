@@ -62,3 +62,6 @@ apps/mobile/ios/
 *.p12
 *.key
 *.mobileprovision
+
+# Claude Code per-user settings
+.claude/settings.local.json

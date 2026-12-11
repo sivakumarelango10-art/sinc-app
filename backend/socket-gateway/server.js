@@ -212,7 +212,11 @@ async function verifySupabaseToken(token, options = {}) {
 // RLS decides. Fails closed when the Supabase URL or anon key is not configured.
 async function defaultConversationMembershipChecker(userId, conversationId, token) {
   const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anonKey = process.env.SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const anonKey =
+    process.env.SUPABASE_PUBLISHABLE_KEY ||
+    process.env.SUPABASE_ANON_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !anonKey || !token) return false;
   const bearer = String(token).replace(/^Bearer\s+/i, '');
   const endpoint = `${url}/rest/v1/conversation_members?select=user_id&conversation_id=eq.${encodeURIComponent(conversationId)}&user_id=eq.${encodeURIComponent(userId)}&limit=1`;

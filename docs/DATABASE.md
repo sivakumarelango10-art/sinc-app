@@ -20,8 +20,33 @@ migrate and push scripts are deliberately disabled.
 | `20261211000002_secure_conversation_membership.sql` | **New, security.** DM creation RPC; removes self-join policies. |
 | `20261211000003_follow_request_status_integrity.sql` | **New, security.** Only the profile owner can accept follow requests. |
 | `20261211000004_content_reports_and_account_deletion.sql` | **New.** `content_reports` table, validation trigger and RLS; `storage_objects_for_user()` for account deletion. |
+| `20261211000005_realtime_publication.sql` | **New.** Adds the 10 tables the apps subscribe to to the `supabase_realtime` publication. |
+| `20261211000006_trigger_function_search_path.sql` | **New.** Pins `search_path` on `update_posts_updated_at()` and `set_follow_request_accepted_at()`. |
 
-All four new migrations apply cleanly on a fresh local stack. None of them has been applied to production.
+## Hosted project
+
+SINC uses Supabase project **`kxwggglfcjkkvrlcgvya`** (since 11 December 2026; it replaces
+`vctwzlsatqsuinmosnzo`). The project was empty, and all 14 migrations above were applied to it
+with `supabase db push` on 11 December 2026. Checked afterwards (read-only):
+
+- 14 rows in `supabase_migrations.schema_migrations`.
+- 30 public tables, all with `rowsecurity = true`, every one with at least one policy.
+- No `INSERT` policy on `conversations` / `conversation_members` (DMs go through `get_or_create_direct_conversation`).
+- Buckets `avatars`, `post-media`, `updates-media` with 12 object policies; `on_auth_user_created` trigger present.
+- Generated types from the hosted schema are identical to `packages/shared/src/types/database.ts`.
+
+### Advisors (`supabase db advisors`, 11 December 2026)
+
+- **Security:** clean after `20261211000006` (the only findings were the two mutable `search_path` warnings).
+- **Performance:** 65 warnings remain, all from overlapping policies. The baseline (production
+  snapshot) and `20261026000002` policies still exist next to the `20261026000003` rewrites, so
+  22 policies call `auth.uid()` per row and 43 table/action pairs have more than one permissive policy.
+  Clearing them means dropping and recreating policies, which needs the owner's approval.
+  **Caution:** several `20261026000003` policies call `is_member_of((select auth.uid()), conversation_id)`
+  with the arguments swapped (the signature is `is_member_of(_conversation_id, _user_id)`), so they never
+  match. Messaging works only through the older, correctly ordered policies. Any consolidation must keep
+  the correct argument order, or direct messages stop working.
+- Auth-level checks (leaked-password protection, OTP expiry) come from the platform API and were not run.
 
 ## Tables (30, all with RLS enabled)
 
