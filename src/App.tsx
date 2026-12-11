@@ -1232,6 +1232,7 @@ export function MainAppContent() {
         <main
           className={`sinc-main-viewport ${shouldShowBottomNav ? 'has-bottom-nav' : 'no-bottom-nav'} ${isDirectChatOpen ? 'direct-chat-open' : ''} ${isLeftSidebarOpen ? 'sidebar-expanded' : 'sidebar-collapsed'}`}
           id="sinc-main-content"
+          tabIndex={-1}
         >
           <div
             className="sinc-viewport-scroll-area"

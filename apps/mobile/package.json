@@ -1,0 +1,25 @@
+{
+  "name": "@sinc/mobile",
+  "version": "1.0.0",
+  "private": true,
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "typecheck": "tsc --noEmit",
+    "lint": "expo lint",
+    "doctor": "expo-doctor",
+    "export:check": "expo export --platform android --platform ios --output-dir dist-check",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@sinc/shared": "file:../../packages/shared"
+  },
+  "devDependencies": {},
+  "expo": {
+    "install": {
+      "exclude": []
+    }
+  }
+}

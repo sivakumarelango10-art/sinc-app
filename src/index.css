@@ -1,58 +1,34 @@
 :root {
-  /* ============================================================
-     SINC 2.0 DESIGN SYSTEM — MIDNIGHT NAVY & ELECTRIC BLUE
-     ============================================================ */
-  --bg-app: #080E18;
-  --bg-surface: #0D1624;
-  --bg-surface-secondary: #111D2D;
-  --bg-card: #142033;
-  --bg-card-hover: #17253B;
-  --bg-elevated: #192840;
-  --bg-input: #101C2D;
-  
-  --text-primary: #F3F6FC;
-  --text-secondary: #A7B5CA;
-  --text-muted: #7E8EA7;
-  --border-color: #263750;
-  --border-subtle: #1C2B3F;
-  
-  --color-primary-blue: #2878FF;
-  --color-bright-blue: #438EFF;
-  --color-blue-surface: #142B4D;
-  --color-blue-hover: #1E6BEB;
-  
-  --color-purple-accent: #8B78FF;
-  --color-success: #10B981;
-  --color-warning: #F59E0B;
-  --color-error: #EF4444;
+  /* Core color, radius, shadow, type and motion tokens live in src/styles/tokens.css
+     (generated from packages/shared/src/tokens). Component-scoped variables stay here. */
 
   /* Floating rail navigation variables (Dark default) */
-  --fill-rail: #0D1624;
+  --fill-rail: var(--sinc-bg-surface);
   --border-rail: rgba(40, 120, 255, 0.32);
   --shadow-rail: 0 8px 32px rgba(0, 0, 0, 0.55), 0 0 16px rgba(40, 120, 255, 0.08);
   --circle-border: rgba(67, 142, 255, 0.6);
   --circle-bg: rgba(17, 29, 48, 0.6);
-  --circle-icon-color: #438EFF;
+  --circle-icon-color: var(--sinc-brand-bright);
   --circle-hover-bg: rgba(25, 40, 64, 0.85);
-  --circle-hover-border: #438EFF;
+  --circle-hover-border: var(--sinc-brand-bright);
   --circle-hover-shadow: 0 0 14px rgba(67, 142, 255, 0.35);
   --circle-hover-icon-color: #60a5fa;
-  --circle-active-bg: #192840;
-  --circle-active-border: #438EFF;
+  --circle-active-bg: var(--sinc-bg-elevated);
+  --circle-active-border: var(--sinc-brand-bright);
   --circle-active-icon-color: #ffffff;
   --circle-active-shadow: 0 0 16px rgba(67, 142, 255, 0.45), 0 2px 8px rgba(0, 0, 0, 0.4);
-  --rail-tooltip-bg: #142033;
-  --rail-tooltip-text: #F3F6FC;
-  --rail-tooltip-border: #263750;
+  --rail-tooltip-bg: var(--sinc-bg-card);
+  --rail-tooltip-text: var(--sinc-text-primary);
+  --rail-tooltip-border: var(--sinc-border);
 
   /* Floating Bottom Navigation Variables (Dark default) */
-  --fill-bottom-nav: #0D1624;
+  --fill-bottom-nav: var(--sinc-bg-surface);
   --border-bottom-nav: rgba(40, 120, 255, 0.32);
   --shadow-bottom-nav: 0 8px 32px rgba(0, 0, 0, 0.65), 0 0 16px rgba(40, 120, 255, 0.1);
-  --bottom-nav-item-color: #7E8EA7;
-  --bottom-nav-item-active-color: #438EFF;
-  --bottom-nav-item-active-bg: #142238;
-  --bottom-nav-indicator: #438EFF;
+  --bottom-nav-item-color: var(--sinc-text-muted);
+  --bottom-nav-item-active-color: var(--sinc-brand-bright);
+  --bottom-nav-item-active-bg: var(--sinc-brand-surface);
+  --bottom-nav-indicator: var(--sinc-brand-bright);
 
   /* Floating Bottom Navigation Layout Dimensions */
   --bottom-nav-height: 52px;
@@ -63,128 +39,49 @@
   --bottom-nav-reserved-height: calc(var(--bottom-nav-total-height) + var(--bottom-nav-gap));
 
   /* Legacy variable backward compatibility bindings */
-  --bg-page: var(--bg-app);
-  --border-app: var(--border-color);
-  --text-main: var(--text-primary);
-  --text-placeholder: var(--text-muted);
-  --fill-card: var(--bg-card);
-  --border-card: var(--border-color);
-  --fill-avatar: var(--color-blue-surface);
-  --fill-line: var(--border-color);
-  --fill-line-dark: var(--border-subtle);
-  --accent-blue: var(--color-primary-blue);
   
-  --font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
-  --radius-full: 9999px;
   
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.5);
 
   /* Standard Motion System Tokens */
-  --motion-duration-fast: 0.15s;
-  --motion-duration-normal: 0.22s;
-  --motion-duration-slow: 0.32s;
-  --motion-ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
-  --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --motion-ease-out: cubic-bezier(0, 0, 0.2, 1);
 }
 
 [data-theme="dark"] {
-  --bg-app: #080E18;
-  --bg-surface: #0D1624;
-  --bg-surface-secondary: #111D2D;
-  --bg-card: #142033;
-  --bg-card-hover: #17253B;
-  --bg-elevated: #192840;
-  --bg-input: #101C2D;
   
-  --text-primary: #F3F6FC;
-  --text-secondary: #A7B5CA;
-  --text-muted: #7E8EA7;
-  --border-color: #263750;
-  --border-subtle: #1C2B3F;
   
-  --color-primary-blue: #2878FF;
-  --color-bright-blue: #438EFF;
-  --color-blue-surface: #142B4D;
-  --color-blue-hover: #1E6BEB;
   
-  --color-purple-accent: #8B78FF;
-  --color-success: #10B981;
-  --color-warning: #F59E0B;
-  --color-error: #EF4444;
 
-  --bg-page: #080E18;
-  --border-app: #263750;
-  --text-main: #F3F6FC;
-  --text-placeholder: #7E8EA7;
-  --fill-rail: #0D1624;
+  --fill-rail: var(--sinc-bg-surface);
   --border-rail: rgba(40, 120, 255, 0.32);
   --shadow-rail: 0 8px 32px rgba(0, 0, 0, 0.55), 0 0 16px rgba(40, 120, 255, 0.08);
   --circle-border: rgba(67, 142, 255, 0.6);
   --circle-bg: rgba(17, 29, 48, 0.6);
-  --circle-icon-color: #438EFF;
+  --circle-icon-color: var(--sinc-brand-bright);
   --circle-hover-bg: rgba(25, 40, 64, 0.85);
-  --circle-hover-border: #438EFF;
+  --circle-hover-border: var(--sinc-brand-bright);
   --circle-hover-shadow: 0 0 14px rgba(67, 142, 255, 0.35);
   --circle-hover-icon-color: #60a5fa;
-  --circle-active-bg: #192840;
-  --circle-active-border: #438EFF;
+  --circle-active-bg: var(--sinc-bg-elevated);
+  --circle-active-border: var(--sinc-brand-bright);
   --circle-active-icon-color: #ffffff;
   --circle-active-shadow: 0 0 16px rgba(67, 142, 255, 0.45), 0 2px 8px rgba(0, 0, 0, 0.4);
-  --rail-tooltip-bg: #142033;
-  --rail-tooltip-text: #F3F6FC;
-  --rail-tooltip-border: #263750;
+  --rail-tooltip-bg: var(--sinc-bg-card);
+  --rail-tooltip-text: var(--sinc-text-primary);
+  --rail-tooltip-border: var(--sinc-border);
 
-  --fill-bottom-nav: #0D1624;
+  --fill-bottom-nav: var(--sinc-bg-surface);
   --border-bottom-nav: rgba(40, 120, 255, 0.32);
   --shadow-bottom-nav: 0 8px 32px rgba(0, 0, 0, 0.65), 0 0 16px rgba(40, 120, 255, 0.1);
-  --bottom-nav-item-color: #7E8EA7;
-  --bottom-nav-item-active-color: #438EFF;
-  --bottom-nav-item-active-bg: #142238;
-  --bottom-nav-indicator: #438EFF;
-  --fill-card: #142033;
-  --border-card: #263750;
-  --fill-avatar: #142B4D;
-  --fill-line: #263750;
-  --fill-line-dark: #1C2B3F;
-  --accent-blue: #2878FF;
+  --bottom-nav-item-color: var(--sinc-text-muted);
+  --bottom-nav-item-active-color: var(--sinc-brand-bright);
+  --bottom-nav-item-active-bg: var(--sinc-brand-surface);
+  --bottom-nav-indicator: var(--sinc-brand-bright);
 }
 
 [data-theme="light"] {
-  --bg-app: #F8FAFC;
-  --bg-surface: #FFFFFF;
-  --bg-surface-secondary: #F1F5F9;
-  --bg-card: #FFFFFF;
-  --bg-card-hover: #F8FAFC;
-  --bg-elevated: #FFFFFF;
-  --bg-input: #F8FAFC;
   
-  --text-primary: #0F172A;
-  --text-secondary: #475569;
-  --text-muted: #94A3B8;
-  --border-color: #E2E8F0;
-  --border-subtle: #CBD5E1;
   
-  --color-primary-blue: #2563EB;
-  --color-bright-blue: #3B82F6;
-  --color-blue-surface: #EFF6FF;
-  --color-blue-hover: #1D4ED8;
   
-  --color-purple-accent: #7C3AED;
-  --color-success: #059669;
-  --color-warning: #D97706;
-  --color-error: #DC2626;
 
-  --bg-page: #EEF4FD;
-  --border-app: #E2E8F0;
-  --text-main: #0F172A;
-  --text-placeholder: #94A3B8;
   --fill-rail: #dbeaff;
   --border-rail: #96beed;
   --shadow-rail: 0 4px 20px rgba(37, 99, 235, 0.18);
@@ -210,12 +107,6 @@
   --bottom-nav-item-active-color: #1d4ed8;
   --bottom-nav-item-active-bg: #ffffff;
   --bottom-nav-indicator: #2563eb;
-  --fill-card: #FFFFFF;
-  --border-card: #E2E8F0;
-  --fill-avatar: #EFF6FF;
-  --fill-line: #E2E8F0;
-  --fill-line-dark: #CBD5E1;
-  --accent-blue: #2563EB;
 }
 
 * {
@@ -764,8 +655,6 @@ html, body {
   justify-content: center;
   padding: 2px;
 }
-
-
 
 /* Sleek custom scrollbars matching application palette */
 ::-webkit-scrollbar {
@@ -8787,8 +8676,6 @@ html, body {
   }
 }
 
-
-
 /* --------------------------------------------------------------------------
    SEARCH PAGE & MODE SELECTOR
    -------------------------------------------------------------------------- */
@@ -8900,7 +8787,6 @@ html, body {
   }
 }
 
-
 .search-posts-stream {
   display: flex;
   flex-direction: column;
@@ -8979,7 +8865,6 @@ html, body {
   color: var(--color-bright-blue);
   font-weight: 700;
 }
-
 
 /* --------------------------------------------------------------------------
    PROFILE PAGE & PINNED HEADER ARCHITECTURE
@@ -9620,7 +9505,6 @@ html, body {
     padding-top: 10px !important;
   }
 }
-
 
 /* --------------------------------------------------------------------------
    10. MOBILE & RESPONSIVE BREAKPOINTS

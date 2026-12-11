@@ -303,7 +303,7 @@ export default function Feed({
   return (
     <div className="home-feed-layout">
       {/* Center Feed Column */}
-      <main className="feed-primary-column">
+      <section className="feed-primary-column" aria-label="Home feed">
         {/* 1. Stories Strip */}
         <UpdatesStories
           selectedUpdateCategory={selectedUpdateCategory}
@@ -605,7 +605,7 @@ export default function Feed({
             }}
           />
         )}
-      </main>
+      </section>
 
       {/* Right Column: Trending Topics & Who To Follow */}
       <aside className="feed-contextual-column" aria-label="Contextual Widgets">

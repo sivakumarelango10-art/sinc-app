@@ -387,7 +387,7 @@ export default function Settings({
         </aside>
 
         {/* Settings Content Pane */}
-        <main className="settings-content-pane">
+        <section className="settings-content-pane" aria-label="Settings">
           {/* ======================================================== */}
           {/* APPEARANCE SECTION */}
           {/* ======================================================== */}
@@ -1381,7 +1381,7 @@ export default function Settings({
               </div>
             </div>
           )}
-        </main>
+        </section>
       </div>
     </div>
   );
