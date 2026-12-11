@@ -72,3 +72,15 @@ test('design tokens meet WCAG AA for body text in both themes', () => {
     assert.ok(contrastRatio(c.textOnBrand, c.brand) >= 4.5, `${theme}: button text`);
   }
 });
+
+test('report schema validates reasons, ids and details', async () => {
+  const { reportSchema, REPORT_REASONS, reportErrorMessage } = await import('../../packages/shared/src/catalog/reports.ts');
+  const id = '22222222-2222-4222-8222-222222222222';
+  assert.equal(reportSchema.safeParse({ target_type: 'post', target_id: id, reason: 'spam' }).success, true);
+  assert.equal(reportSchema.safeParse({ target_type: 'post', target_id: 'nope', reason: 'spam' }).success, false);
+  assert.equal(reportSchema.safeParse({ target_type: 'video', target_id: id, reason: 'spam' }).success, false);
+  assert.equal(reportSchema.safeParse({ target_type: 'post', target_id: id, reason: 'other' }).success, false, 'other needs details');
+  assert.equal(reportSchema.safeParse({ target_type: 'post', target_id: id, reason: 'other', details: 'fake giveaway' }).success, true);
+  assert.equal(REPORT_REASONS.length, 10, 'matches the database CHECK list');
+  assert.match(reportErrorMessage({ code: '23505' }), /already reported/);
+});
