@@ -12,7 +12,7 @@ export interface ProfileItemPostModalProps {
   onPostSuccess?: (newPost: any) => void;
 }
 
-export default function ProfileItemPostModal({
+function ProfileItemPostModalBody({
   isOpen,
   onClose,
   itemType,
@@ -21,7 +21,6 @@ export default function ProfileItemPostModal({
   initialDomain = 'tech',
   onPostSuccess
 }: ProfileItemPostModalProps) {
-  if (!isOpen || !item) return null;
 
   const [caption, setCaption] = useState('');
   const [domain, setDomain] = useState(initialDomain || 'tech');
@@ -347,4 +346,10 @@ export default function ProfileItemPostModal({
       </div>
     </div>
   );
+}
+
+/** Renders nothing while closed; the body mounts fresh (with fresh state) on each open. */
+export default function ProfileItemPostModal(props: ProfileItemPostModalProps) {
+  if (!props.isOpen || !props.item) return null;
+  return <ProfileItemPostModalBody {...props} />;
 }

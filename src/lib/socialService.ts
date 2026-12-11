@@ -1,5 +1,4 @@
 import { supabase, isSupabaseConfigured } from './supabase';
-import { users as mockUsers } from '../data/mockData';
 import { createNotification } from '../notifications/services/notificationService';
 import { checkBlockStatus, isBlockedSync } from './blockService';
 
@@ -27,7 +26,7 @@ let localFollowRequests: any[] = [
   { id: 'fr-3', follower_user_id: 'u1', following_user_id: 'u6', status: 'accepted', created_at: new Date().toISOString() }
 ];
 
-let localConversations: any[] = [
+const localConversations: any[] = [
   {
     id: 'c-u1-u6',
     members: ['u1', 'u6'],
@@ -78,7 +77,7 @@ let localConversations: any[] = [
   }
 ];
 
-let localMessages: Record<string, any[]> = {
+const localMessages: Record<string, any[]> = {
   '1': [
     { id: 'm-10', conversation_id: '1', sender_id: 'u2', text: 'Hi Alex, welcome to the platform!', type: 'received', created_at: new Date(Date.now() - 7200000).toISOString() },
     { id: 'm-11', conversation_id: '1', sender_id: 'u1', text: 'Thanks! Exciting to be here.', type: 'sent', created_at: new Date(Date.now() - 3600000).toISOString() }
@@ -154,20 +153,8 @@ export const searchProfiles = async (query: string = '', currentUserId: string =
     }
   }
 
-  // Fallback to mock users only if Supabase is unconfigured or in mock mode
-  const filteredMock = mockUsers.filter((u: any) => {
-    if (u.id === currentUserId) return false;
-    if (isBlockedSync(currentUserId, u.id)) return false;
-    if (!qClean) return true;
-    const matchName = u.name?.toLowerCase().includes(qClean);
-    const matchUsername = u.username?.toLowerCase().includes(qClean);
-    const matchRole = (u.role || u.profession || '').toLowerCase().includes(qClean);
-    const matchSkill = u.skills?.some((s: string) => s.toLowerCase().includes(qClean));
-    const matchDomain = u.domains?.some((d: string) => d.toLowerCase().includes(qClean));
-    return matchName || matchUsername || matchRole || matchSkill || matchDomain;
-  });
-
-  return filteredMock;
+  // No backend configured: return no results rather than inventing people.
+  return [];
 };
 
 // ==========================================
@@ -648,76 +635,14 @@ export const getOrCreateConversation = async (
   targetUserId: string,
   targetUserObj: any = null
 ): Promise<any> => {
-  if (!currentUserId || !targetUserId) return null;
-
-  if (isSupabaseConfigured && dbTablesExist) {
-    try {
-      const { data: userMemberships } = await supabase
-        .from('conversation_members')
-        .select('conversation_id')
-        .eq('user_id', currentUserId);
-
-      if (userMemberships && userMemberships.length > 0) {
-        const convIds = userMemberships.map((m: any) => m.conversation_id);
-        const { data: sharedMemberships } = await supabase
-          .from('conversation_members')
-          .select('conversation_id')
-          .eq('user_id', targetUserId)
-          .in('conversation_id', convIds);
-
-        if (sharedMemberships && sharedMemberships.length > 0) {
-          const existingConvId = sharedMemberships[0].conversation_id;
-          return { id: existingConvId, targetUserId, otherUser: targetUserObj };
-        }
-      }
-
-      const { data: newConv, error: convErr } = await supabase
-        .from('conversations')
-        .insert([{}])
-        .select()
-        .single();
-
-      if (!convErr && newConv) {
-        await supabase.from('conversation_members').insert([
-          { conversation_id: newConv.id, user_id: currentUserId },
-          { conversation_id: newConv.id, user_id: targetUserId }
-        ]);
-        return { id: newConv.id, targetUserId, otherUser: targetUserObj };
-      }
-    } catch (e) {
-      console.warn('Supabase getOrCreateConversation error, falling back to local state.', e);
-    }
+  if (!currentUserId || !targetUserId || !isSupabaseConfigured) return null;
+  // Server-side function: reuses an existing DM or creates one atomically (RLS blocks direct inserts).
+  const { data, error } = await supabase.rpc('get_or_create_direct_conversation', { p_other_user_id: targetUserId });
+  if (error || !data) {
+    console.warn('getOrCreateConversation failed:', error?.message);
+    return null;
   }
-
-  // Local fallback
-  const pairKey = [currentUserId, targetUserId].sort().join('-');
-  let existing = localConversations.find(
-    (c) => c.members.includes(currentUserId) && c.members.includes(targetUserId)
-  );
-
-  if (!existing) {
-    const targetInfo = targetUserObj || mockUsers.find((u: any) => u.id === targetUserId) || {
-      id: targetUserId,
-      name: 'User',
-      username: 'user',
-      role: 'Member'
-    };
-
-    existing = {
-      id: `c-${pairKey}`,
-      members: [currentUserId, targetUserId],
-      otherUser: targetInfo,
-      lastMessage: 'Conversation started',
-      time: 'Just now',
-      unread: false,
-      updated_at: new Date().toISOString()
-    };
-    localConversations.unshift(existing);
-    localMessages[existing.id] = [];
-    notifyListeners();
-  }
-
-  return existing;
+  return { id: data as string, targetUserId, otherUser: targetUserObj };
 };
 
 export const getConversationsList = async (currentUserId: string = 'u1'): Promise<any[]> => {
@@ -760,7 +685,7 @@ export const getConversationsList = async (currentUserId: string = 'u1'): Promis
 
   // Local fallback
   return localConversations.map((c) => {
-    const other = c.otherUser || mockUsers.find((u: any) => u.id !== currentUserId && c.members?.includes(u.id)) || {
+    const other = c.otherUser || {
       name: c.name || 'User',
       username: 'user'
     };

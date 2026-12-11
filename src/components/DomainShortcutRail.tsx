@@ -15,7 +15,7 @@ export interface DomainShortcutRailProps {
   onSelectFeedCategory?: (category: string) => void;
   activeDomainId?: string;
   onSelectDomain?: (domainId: string) => void;
-  feedCategories?: FeedCategoryItem[];
+  feedCategories?: readonly FeedCategoryItem[];
   domains?: any[];
 }
 

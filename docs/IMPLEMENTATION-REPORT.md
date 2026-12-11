@@ -1,0 +1,164 @@
+# Implementation report
+
+**Branch:** `feat/high-fidelity-platform` (from `main`, which holds the untouched baseline import).
+**Date:** 11 December 2026.
+
+This report states only what was executed. "Not verified" means exactly that.
+
+## 1. Summary
+
+The existing SINC web app was upgraded, cleaned of fabricated data and hardened. A native
+mobile app was added for Android and iOS, sharing validation, catalog, design tokens and DB types with the web.
+Two serious access-control holes in the database rules were found, reproduced and fixed.
+A full documentation set was written.
+
+Nothing was deployed. Nothing was applied to the production database. No accounts were
+created and no money was spent.
+
+## 2. What changed
+
+### Web
+- **Platform upgrade:** Next.js 14.2 → 16.5.1, React 18.3 → 19.3, ESLint 9 flat config, strict TypeScript
+  with build-time type checking (no `ignoreBuildErrors`), Plus Jakarta Sans via `next/font`, and
+  metadata, robots, sitemap and manifest.
+- **Data honesty:** fabricated content removed.
+  - Fake trending percentages are now computed from real post counts.
+  - Mock "who to follow", share targets and user lookups removed.
+  - Placeholder job listings replaced by an honest empty state.
+  - Truncated-content "titles" and the silent `'tech'` domain default removed.
+  - Presence no longer reports unknown users as online.
+- **Crash fixes:** three components called hooks conditionally (rules-of-hooks): profile item post and update modals, and message detail.
+- **Design system:** shared tokens with an enforced WCAG AA contrast gate, generated into CSS
+  and mapped onto the legacy variable names. 105 duplicate token declarations removed from
+  `index.css`. New `refinements.css` adds focus ring, skip link, empty and skeleton states, and reduced motion.
+- **Accessibility:** a single `<main>` per page, a skip link, labelled search inputs, and one `<h1>` per signed-in page.
+- **Public pages:** `/privacy` and `/terms`. Text reflects what the code actually collects; legal entity and contact are `[placeholders]`.
+- **Messaging:** conversations are created through the new secure RPC.
+
+### Mobile (`apps/mobile`, new)
+- **Platform:** Expo SDK 58, RN 0.88, Expo Router with protected route groups.
+- **Screens:** sign-in, sign-up, forgot password, feed (infinite scroll, pull-to-refresh,
+  category filter), post detail and comments, compose, domains and channel chat, direct messages,
+  search, profiles, edit profile, notifications, settings.
+- **Session and data:** Keychain / Keystore sessions (chunked), PKCE, refresh tied to app state,
+  offline-aware query manager, optimistic like and save with rollback, realtime invalidation.
+- **Release setup:** icons and splash generated from the SINC emblem; EAS build profiles with placeholder identifiers.
+
+### Shared (`packages/shared`, new)
+- Auth and content validation (zod 4), domain catalog, format helpers, tokens, contrast utility.
+- `Database` types generated from the local schema.
+
+### Database (3 new migrations, local only)
+- `20261211000001`: signup trigger username fix.
+- `20261211000002`: **Critical.** Users could join any conversation and read it.
+- `20261211000003`: **High.** Followers could self-accept requests to private profiles.
+
+### Backend
+- **Socket gateway:** room joins verify membership; the arbitrary notification relay is off by default.
+
+### Repo and tooling
+- Git initialized. The baseline was pushed to `main` after scrubbing hardcoded test passwords and a key from 40 test files.
+- `.gitignore` and `.gitattributes` hardened.
+- Local Supabase on ports 563xx, so it does not collide with your other project or Windows reserved ports.
+- Local seed accounts.
+- CI workflow.
+- `tests/db` added: SQL RLS regression tests plus validation of every mobile query against the real schema.
+
+## 3. Verification actually performed
+
+| Check | Result |
+|---|---|
+| `npm run tokens:check` | Pass (contrast AA in both themes) |
+| `npm run typecheck` (web) | 0 errors |
+| `npm run lint` | 0 errors, 920 warnings (advisory React Compiler and `any` rules, set to warn deliberately) |
+| `npm run test:unit` | Pass: shared 6/6, env guard 9/9, web-push security 70/70, Prisma ownership, socket security 17/17 |
+| `npm run build` | Pass: 30 routes |
+| `npm run test:db` (local stack) | Pass: `rls_conversations`, `rls_follow_requests`, 21/21 mobile queries |
+| All 12 migrations on a fresh local DB | Apply cleanly |
+| Exploits S1 and S2 | Reproduced before the fix and blocked after it (transactions rolled back) |
+| Mobile `tsc --noEmit` | 0 errors |
+| Mobile `npm test` | 6/6 |
+| `expo-doctor` | 20/20 |
+| `expo export` (Android + iOS) | Both Hermes bundles built |
+| Browser (local stack, seed account) | Sign-in, feed with real data, trending, profile, domains, search, settings, notifications, saved. DM creation via the RPC, sending a message, offline presence. No console errors on 8 screens. |
+| Responsive | No horizontal overflow: 5 public pages × 9 widths (360–1920) and 7 signed-in pages × 5 widths (360, 390, 768, 1024, 1920). Visual checks at 375, 390, 1280 and 1440. |
+| Accessibility scan | No unlabelled buttons, links or images on 6 signed-in pages after fixes. One `<main>` and one `<h1>` each. |
+
+## 4. Not done or not verified
+
+- **Mobile on a device or emulator:** not run. Bundling, types and logic tests pass, but no
+  screen was rendered on Android or iOS. Run `npx expo start` and test on devices before any release.
+- **Production database:** not inspected and not changed. It may differ from the migrations. See `SECURITY-AUDIT.md` → "Verify production".
+- **Playwright end-to-end suite:** not set up. `@playwright/test` is not installed, and the dead
+  `test:e2e` script was removed. The legacy scripts in `tests/e2e` were not run.
+- **Lighthouse and Core Web Vitals:** not measured.
+- **Screen reader passes** (VoiceOver, TalkBack, NVDA): not done. Only automated DOM checks ran.
+- **Native push** (FCM / APNs): not implemented. Web push is unchanged.
+- **Image upload on mobile:** not implemented. The unused image-picker permission was removed so the app declares nothing it does not use.
+- **Account deletion and reporting on mobile:** built and type-checked, but never tapped through on a device. The web flows were tested in the browser.
+- **Moderator tooling:** none in the apps. Reports are reviewed with SQL (`MODERATION.md`).
+- **SPA-in-Next routing:** views are still switched inside `App.tsx`, not by real route
+  segments. This is the largest web refactor left. It limits code-splitting and per-route loading states.
+- **Design debt:** `index.css` is about 9k lines with duplicate selectors, the domain rail has no
+  visible labels, chip styles are inconsistent, and the sidebar stays open as a drawer when the window shrinks from desktop to mobile width.
+- **Conversation list:** does not refresh its last-message preview right after sending (correct after reload).
+- **Open security items:** public storage buckets (private-profile media reachable by URL), no CSP or security
+  headers, gateway CORS default `*`, and dead or duplicate policies. Details in `SECURITY-AUDIT.md`.
+
+## 5. Owner actions required
+
+1. **Rotate** the test-account passwords that were hardcoded in test files (removed before commit, but they existed in plaintext).
+2. **Review and approve** applying migrations `20261211000001`–`…000004` to production. They drop and
+   replace RLS policies. Run the "Verify production" queries first, including the check for rows that may have been created through the holes.
+3. **Deploy web and mobile clients that use `get_or_create_direct_conversation`** in the same release
+   as migration `…000002`. Older clients will fail to start new DMs once the INSERT policies are gone.
+4. **Provide permanent identifiers and legal details:**
+   - bundle ID and package name
+   - Apple and Google developer accounts
+   - legal entity, contact email, data-retention period and minimum age for `/privacy` and `/terms`
+5. **Deploy the `delete-account` Edge Function** (`npx supabase functions deploy delete-account`) together with migration `…000004`.
+6. **Set up a moderation routine.** Review `content_reports` at least daily (`MODERATION.md`), and publish a support contact.
+7. **GitGuardian:** mark the two PR incidents as resolved / test credentials in the GitGuardian dashboard. The flagged values were local-only Docker test passwords, now removed from the code, but they remain in earlier commits on the branch. Alternatively, approve rewriting the branch history (a force-push).
+
+## 6. Update: account deletion and content reporting (11 December 2026, later the same day)
+
+**Built**
+- **Database:** `content_reports` table with a validation trigger and RLS. Migration `20261211000004`.
+- **Edge Function:** `delete-account`.
+- **Shared:** report reasons, schema and error messages.
+- **Web:**
+  - an accessible dialog component
+  - Report on posts, comments, profiles, direct and domain messages
+  - Block, with confirmation, on profiles
+  - Settings → Delete account
+  - a confirmation on the sign-in page after deletion
+- **Mobile:**
+  - report sheet, plus a Report/Block menu on posts and long-press on comments and messages (with a screen-reader action)
+  - Report and Block on profiles
+  - Delete-account screen
+- **Honesty fixes found along the way:**
+  - the verified badge now shows only for `is_verified` profiles
+  - sent DMs show "Sent" instead of an unconditional read tick
+- **Privacy policy:** now describes in-app deletion and report review.
+
+**CI fixes from PR #1**
+- The mobile job could not resolve `zod` from shared code. The mobile tsconfig now maps it to the app's own packages.
+- The GitGuardian findings were local-only test passwords. They are replaced by random per-run passwords created through the local admin API.
+
+**Verified**
+- `tests/db/rls_content_reports.sql`: forced reporter, owner and status; visibility; duplicates; self-report; allowed reasons; no edit or delete; privacy; storage helper locked to the service role.
+- `tests/db/account_deletion.mjs`: refusals, full cascade, 2 storage files removed, report kept without reporter, bystander intact.
+- 23/23 mobile queries and writes valid against the schema.
+- **Web browser test on the local stack:** report filed (DB row checked), member blocked, account deleted through Settings (auth, profile and blocks gone), notice shown on sign-in.
+- **Mobile:** `tsc`, tests 6/6, `expo export` for Android and iOS, `expo-doctor` 20/20.
+
+**Not verified:** the mobile flows on a device.
+
+## 7. Recommended next steps (in order)
+
+1. Private media buckets with signed URLs; security headers / CSP.
+2. Run the mobile app on devices and fix what shows up. Add Maestro or Detox smoke flows.
+3. Playwright smoke suite against the local stack (sign-in, post, DM) in CI with `supabase start`.
+4. Move views to real App Router segments, one area at a time (Messages first).
+5. A small moderator screen (web, role-gated) for the report queue.
+6. Consolidate `index.css` onto the token layer.

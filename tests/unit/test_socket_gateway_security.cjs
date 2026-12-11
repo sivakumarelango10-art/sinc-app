@@ -33,8 +33,14 @@ const TEST_PORT = 3099;
 // Configure test environment variables before requiring server module
 process.env.SOCKET_PORT = String(TEST_PORT);
 process.env.SUPABASE_JWT_SECRET = TEST_SECRET;
+process.env.SOCKET_ENABLE_CLIENT_NOTIFICATIONS = 'true';
+// JWKS fetching is replaced by a local key set below; the URL only has to be present.
+if (!process.env.SUPABASE_URL) process.env.SUPABASE_URL = 'http://127.0.0.1:9';
 
-const { server, io, verifySupabaseToken, setCustomJwksOverride } = require('../../backend/socket-gateway/server.js');
+const { server, io, verifySupabaseToken, setCustomJwksOverride, setConversationMembershipChecker } = require('../../backend/socket-gateway/server.js');
+// Only Alice and Bob are members of the test conversation.
+setConversationMembershipChecker(async (userId, conversationId) =>
+  conversationId === 'conv-test-security-room-777' && ['user-alice-123', 'user-bob-999'].includes(userId));
 
 function createSymmetricToken(sub, expiresInSec = 3600, customClaims = {}) {
   const header = { alg: 'HS256', typ: 'JWT' };
@@ -516,6 +522,36 @@ async function runSecurityTests() {
           clientCharlie.close();
           resolve();
         });
+      });
+    });
+
+    // -------------------------------------------------------------
+    // TEST 16b: Non-member cannot join a conversation room
+    // -------------------------------------------------------------
+    await new Promise(async (resolve) => {
+      const eveToken = await createAsymmetricToken('user-eve-666');
+      const clientEve = Client(`http://localhost:${TEST_PORT}`, {
+        auth: { token: eveToken },
+        transports: ['websocket'],
+        reconnection: false
+      });
+      const timer = setTimeout(() => {
+        recordFail('Non-member conversation join', 'No rejection received');
+        clientEve.close();
+        resolve();
+      }, 2000);
+      clientEve.on('connect', () => {
+        clientEve.on('error', (err) => {
+          clearTimeout(timer);
+          if (err && /not a member/i.test(err.message)) {
+            recordPass('Non-member is refused when joining a conversation room');
+          } else {
+            recordFail('Non-member conversation join', JSON.stringify(err));
+          }
+          clientEve.close();
+          resolve();
+        });
+        clientEve.emit('conversation:join', { conversationId: 'conv-test-security-room-777' });
       });
     });
 

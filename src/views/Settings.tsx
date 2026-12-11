@@ -43,6 +43,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
+import DeleteAccountCard from '../components/settings/DeleteAccountCard';
 
 export interface SettingsProps {
   currentUser?: any;
@@ -387,7 +388,7 @@ export default function Settings({
         </aside>
 
         {/* Settings Content Pane */}
-        <main className="settings-content-pane">
+        <section className="settings-content-pane" aria-label="Settings">
           {/* ======================================================== */}
           {/* APPEARANCE SECTION */}
           {/* ======================================================== */}
@@ -910,6 +911,8 @@ export default function Settings({
                   </div>
                 </div>
               </div>
+
+              <DeleteAccountCard />
             </div>
           )}
 
@@ -1381,7 +1384,7 @@ export default function Settings({
               </div>
             </div>
           )}
-        </main>
+        </section>
       </div>
     </div>
   );

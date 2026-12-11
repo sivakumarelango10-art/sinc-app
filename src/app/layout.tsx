@@ -1,19 +1,51 @@
 import type { Metadata, Viewport } from 'next';
 import React from 'react';
+import { Plus_Jakarta_Sans } from 'next/font/google';
 import '../index.css';
+import '../styles/tokens.css';
+import '../styles/refinements.css';
 import QueryProvider from '@/providers/QueryProvider';
 import { AuthProvider } from '@/context/AuthContext';
 import { ThemeProvider } from '@/context/ThemeContext';
 import { ToastProvider } from '@/context/ToastContext';
 import SocketInitializer from '@/components/common/SocketInitializer';
 import ErrorBoundary from '@/components/common/ErrorBoundary';
+import { siteUrl } from '@/lib/site';
+
+// Self-hosted at build time by next/font: no runtime request to Google, no layout shift.
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  display: 'swap',
+  variable: '--font-jakarta',
+});
+
+const description =
+  'SINC is the Society for Innovation, Network & Collaboration: a professional network where builders, designers and researchers share work, join domain communities and message each other.';
 
 export const metadata: Metadata = {
-  title: 'SINC — Society for Innovation, Network & Collaboration',
-  description: 'Enterprise networking, career development, and collaboration platform.',
-  icons: {
-    icon: '/favicon.svg'
-  }
+  metadataBase: new URL(siteUrl()),
+  title: {
+    default: 'SINC — Society for Innovation, Network & Collaboration',
+    template: '%s · SINC',
+  },
+  description,
+  applicationName: 'SINC',
+  icons: { icon: '/favicon.svg', apple: '/images/sinc-official-logo-transparent.png' },
+  manifest: '/manifest.webmanifest',
+  openGraph: {
+    type: 'website',
+    siteName: 'SINC',
+    title: 'SINC — Where ambition finds its people',
+    description,
+    images: [{ url: '/images/sinc-corporate-logo.png', width: 1254, height: 1254, alt: 'SINC emblem' }],
+  },
+  twitter: {
+    card: 'summary',
+    title: 'SINC — Where ambition finds its people',
+    description,
+  },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
@@ -21,25 +53,20 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   userScalable: true,
-  themeColor: '#080E18'
+  viewportFit: 'cover',
+  themeColor: [
+    { media: '(prefers-color-scheme: dark)', color: '#070C15' },
+    { media: '(prefers-color-scheme: light)', color: '#F4F7FB' },
+  ],
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" data-theme="dark" className={jakarta.variable} suppressHydrationWarning>
       <body suppressHydrationWarning>
+        <a href="#sinc-main-content" className="sinc-skip-link">
+          Skip to content
+        </a>
         <ErrorBoundary>
           <QueryProvider>
             <AuthProvider>

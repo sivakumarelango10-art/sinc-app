@@ -193,7 +193,7 @@ export default function MessagesPage({
       <div className={`messaging-sidebar-panel ${selectedConversation ? 'mobile-hidden' : ''}`}>
         <div className="messaging-sidebar-header">
           <div className="header-title-row">
-            <h2>Messages</h2>
+            <h1 className="messaging-title">Messages</h1>
             <span className="conv-count-badge">
               {conversations.length}
             </span>
@@ -204,6 +204,7 @@ export default function MessagesPage({
             <Search size={15} className="conv-search-icon" />
             <input
               type="text"
+              aria-label="Search conversations"
               placeholder="Search conversations..."
               value={searchFilter}
               onChange={(e) => setSearchFilter(e.target.value)}

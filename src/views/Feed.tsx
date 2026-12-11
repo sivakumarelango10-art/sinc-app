@@ -12,6 +12,7 @@ import UpdatesStories, { UpdateGroup } from '../components/UpdatesStories';
 import TrendingTopicsWidget from '../components/TrendingTopicsWidget';
 import WhoToFollowWidget, { WhoToFollowUser } from '../components/WhoToFollowWidget';
 import QuickPostComposer from '../components/QuickPostComposer';
+import { categoryLabel as topicLabel } from '@sinc/shared';
 import {
   Link as LinkIcon,
   BarChart2,
@@ -19,8 +20,12 @@ import {
   CheckCircle2,
   AlertCircle,
   MoreHorizontal,
-  Copy
+  Copy,
+  Flag
 } from 'lucide-react';
+import ReportDialog from '../components/moderation/ReportDialog';
+import { blockUser } from '../lib/blockService';
+import { showToastSuccess, showToastError } from '../context/ToastContext';
 
 export interface FeedProps {
   selectedFeedCategory?: string;
@@ -79,6 +84,7 @@ export default function Feed({
   const [insightsPost, setInsightsPost] = useState<FormattedPost | null>(null);
   const [activeMenuPostId, setActiveMenuPostId] = useState<string | null>(null);
   const [copiedPostId, setCopiedPostId] = useState<string | null>(null);
+  const [reportTarget, setReportTarget] = useState<{ postId: string; authorId: string; authorName: string } | null>(null);
   const postRefs = useRef<Record<string, HTMLElement | null>>({});
   const categoryScrollRef = useRef<HTMLDivElement | null>(null);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
@@ -303,7 +309,8 @@ export default function Feed({
   return (
     <div className="home-feed-layout">
       {/* Center Feed Column */}
-      <main className="feed-primary-column">
+      <section className="feed-primary-column" aria-label="Home feed">
+        <h1 className="sinc-visually-hidden">Home feed</h1>
         {/* 1. Stories Strip */}
         <UpdatesStories
           selectedUpdateCategory={selectedUpdateCategory}
@@ -444,9 +451,9 @@ export default function Feed({
                     </div>
 
                     <div className="post-header-actions">
-                      <span className="post-domain-badge">
-                        {post.domain || 'Tech'}
-                      </span>
+                      {topicLabel(post.domain) && (
+                        <span className="post-domain-badge">{topicLabel(post.domain)}</span>
+                      )}
 
                       {/* Post Options Dropdown Menu */}
                       <div className="post-overflow-menu-wrapper">
@@ -482,6 +489,20 @@ export default function Feed({
                               >
                                 <BarChart2 size={14} />
                                 <span>Post Insights</span>
+                              </button>
+                            )}
+
+                            {!isOwner && currentUser?.id && (
+                              <button
+                                type="button"
+                                className="dropdown-item"
+                                onClick={() => {
+                                  setActiveMenuPostId(null);
+                                  setReportTarget({ postId: post.id, authorId: post.user_id || post.author_id, authorName: post.author || 'this member' });
+                                }}
+                              >
+                                <Flag size={14} />
+                                <span>Report post</span>
                               </button>
                             )}
                           </div>
@@ -591,6 +612,29 @@ export default function Feed({
           )}
         </div>
 
+        {reportTarget && (
+          <ReportDialog
+            open
+            targetType="post"
+            targetId={reportTarget.postId}
+            authorName={reportTarget.authorName}
+            onClose={() => setReportTarget(null)}
+            onBlockAuthor={
+              currentUser?.id && reportTarget.authorId
+                ? async () => {
+                    const res = await blockUser(currentUser.id, reportTarget.authorId);
+                    if (res.success) {
+                      setPosts((prev) => prev.filter((p) => (p.user_id || p.author_id) !== reportTarget.authorId));
+                      showToastSuccess(`${reportTarget.authorName} is blocked`);
+                    } else {
+                      showToastError(res.error || 'Could not block this member');
+                    }
+                  }
+                : undefined
+            }
+          />
+        )}
+
         {/* Dedicated Post Insights Modal (Owner-Only) */}
         {insightsPost && currentUser && (
           <PostInsightsModal
@@ -605,7 +649,7 @@ export default function Feed({
             }}
           />
         )}
-      </main>
+      </section>
 
       {/* Right Column: Trending Topics & Who To Follow */}
       <aside className="feed-contextual-column" aria-label="Contextual Widgets">

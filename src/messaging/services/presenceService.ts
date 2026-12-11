@@ -2,7 +2,7 @@ import { supabase, isSupabaseConfigured } from '../../lib/supabase';
 
 export interface UserPresenceInfo {
   status: 'online' | 'offline';
-  lastSeen: string;
+  lastSeen?: string;
 }
 
 const activePresenceState = new Map<string, UserPresenceInfo>();
@@ -23,21 +23,25 @@ export const initPresenceTracking = (currentUserId: string | null): (() => void)
 
       channel
         .on('presence', { event: 'sync' }, () => {
+          // Rebuild from the channel state: present users are online, everyone else we knew about is offline.
           const newState = channel.presenceState();
+          const onlineIds = new Set<string>();
           Object.keys(newState).forEach((key) => {
-            const presences = newState[key];
-            if (presences && presences.length > 0) {
-              const u = presences[0] as any;
-              activePresenceState.set(u.user_id || key, {
-                status: 'online',
-                lastSeen: new Date().toISOString()
-              });
-            }
+            const presences = newState[key] as any[];
+            presences?.forEach((p) => onlineIds.add(p?.user_id || key));
           });
+          const now = new Date().toISOString();
+          activePresenceState.forEach((info, id) => {
+            if (!onlineIds.has(id) && info.status === 'online') activePresenceState.set(id, { status: 'offline', lastSeen: now });
+          });
+          onlineIds.forEach((id) => activePresenceState.set(id, { status: 'online', lastSeen: now }));
           notifyPresence();
         })
-        .on('presence' as any, { event: 'leave' }, () => {
-          activePresenceState.set(currentUserId, { status: 'offline', lastSeen: new Date().toISOString() });
+        .on('presence' as any, { event: 'leave' }, (payload: { leftPresences?: Array<{ user_id?: string }> }) => {
+          const now = new Date().toISOString();
+          payload?.leftPresences?.forEach((p) => {
+            if (p?.user_id) activePresenceState.set(p.user_id, { status: 'offline', lastSeen: now });
+          });
           notifyPresence();
         })
         .subscribe(async (status) => {
@@ -62,7 +66,8 @@ export const subscribeToPresence = (
   callback: (info: UserPresenceInfo) => void
 ): (() => void) => {
   const listener = (state: Map<string, UserPresenceInfo>) => {
-    const info = state.get(userId) || { status: 'online', lastSeen: 'recently' };
+    // Unknown means we have no presence signal for this user: show offline, never a guessed "online".
+    const info = state.get(userId) || { status: 'offline' };
     callback(info);
   };
 

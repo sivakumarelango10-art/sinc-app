@@ -1,0 +1,11 @@
+{
+  "name": "SINC — Society for Innovation, Network & Collaboration",
+  "short_name": "SINC",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070C15",
+  "theme_color": "#070C15",
+  "icons": [
+    { "src": "/images/sinc-official-logo-transparent.png", "sizes": "1254x1254", "type": "image/png", "purpose": "any" }
+  ]
+}

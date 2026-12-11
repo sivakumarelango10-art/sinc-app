@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import ReportDialog from '../components/moderation/ReportDialog';
 import ChatInput from '../components/ChatInput';
 import { useAuth } from '../context/AuthContext';
 import { checkIsDomainMember } from '../lib/domainUtils';
@@ -28,6 +29,7 @@ export default function DomainChat({ domain, channel, channelTitle }: DomainChat
   const [messages, setMessages] = useState<FormattedDomainMessage[]>([]);
   const [loading, setLoading] = useState(true);
   const [sendError, setSendError] = useState<string | null>(null);
+  const [reportMessageId, setReportMessageId] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
   const domainName = domain ? domain.name || 'Domain' : 'Domain';
@@ -251,6 +253,16 @@ export default function DomainChat({ domain, channel, channelTitle }: DomainChat
                     {new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                   </div>
                 )}
+                {msg.type === 'received' && /^[0-9a-f-]{36}$/i.test(String(msg.id)) && (
+                  <button
+                    type="button"
+                    className="sinc-inline-action"
+                    onClick={() => setReportMessageId(String(msg.id))}
+                    aria-label={`Report message from ${msg.senderName || 'this member'}`}
+                  >
+                    Report
+                  </button>
+                )}
               </div>
             ))
           )}
@@ -261,6 +273,9 @@ export default function DomainChat({ domain, channel, channelTitle }: DomainChat
           <ChatInput placeholder={`Message in ${rawChannelTitle}...`} onSendMessage={handleSendMessage} />
         </div>
       </div>
+      {reportMessageId && (
+        <ReportDialog open targetType="domain_message" targetId={reportMessageId} onClose={() => setReportMessageId(null)} />
+      )}
     </div>
   );
 }

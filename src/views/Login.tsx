@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import AuthInput from '../components/AuthInput';
 import PasswordInput from '../components/PasswordInput';
@@ -15,6 +15,11 @@ export default function Login() {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [isGoogleLoading, setIsGoogleLoading] = useState<boolean>(false);
   const [generalError, setGeneralError] = useState<string>('');
+  // Shown once after the delete-account flow redirects here.
+  const [accountDeleted, setAccountDeleted] = useState<boolean>(false);
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('accountDeleted') === '1') setAccountDeleted(true);
+  }, []);
 
   const validate = (): boolean => {
     const newErrors: { email?: string; password?: string } = {};
@@ -91,6 +96,9 @@ export default function Login() {
           <p className="sinc-welcome-tagline">Where Ambition Finds Its People</p>
         </div>
 
+        {accountDeleted && !displayedError && (
+          <div className="sinc-auth-notice" role="status">Your account and its data have been deleted.</div>
+        )}
         {displayedError && <div className="auth-general-error auth-error-message" role="alert">{displayedError}</div>}
 
         {/* Continue with Google Action */}

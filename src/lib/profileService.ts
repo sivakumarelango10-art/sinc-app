@@ -182,7 +182,7 @@ export const getProfileSections = async (userId: string | null | undefined): Pro
 
   if (!userId) return defaultSections;
 
-  let loadedData: ProfileSectionsData = { ...defaultSections };
+  const loadedData: ProfileSectionsData = { ...defaultSections };
 
   // A) Attempt to read from Supabase dedicated tables
   if (isSupabaseConfigured) {

@@ -7,6 +7,7 @@ import { useAuth } from '../context/AuthContext';
 
 import { markConversationAsRead } from '../messaging/services/conversationService';
 import { getPostById, FormattedPost } from '../lib/postService';
+import ReportDialog from '../components/moderation/ReportDialog';
 
 interface SharedPostCardProps {
   postId: string;
@@ -161,28 +162,9 @@ export interface MessageDetailProps {
   onNavigateToPostView?: (postId: string, options?: any) => void;
 }
 
-export default function MessageDetail({ conversation, onBack, onNavigateToPostView }: MessageDetailProps) {
+function MessageDetailBody({ conversation, onBack, onNavigateToPostView }: MessageDetailProps) {
   const { user } = useAuth();
   const currentUserId = user?.id;
-
-  if (conversation?.error) {
-    console.error('[CHAT ROUTE ERROR GUARD]', conversation.error);
-    return (
-      <div className="main-content">
-        <div className="content-card" style={{ padding: '24px' }}>
-          <button className="back-btn" onClick={onBack} style={{ marginBottom: '16px' }}>
-            Back
-          </button>
-          <div style={{ color: '#ef4444', fontWeight: 600, fontSize: '15px' }}>
-            Unable to open conversation
-          </div>
-          <div style={{ color: '#64748b', fontSize: '13px', marginTop: '8px' }}>
-            {conversation.error}
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   const conversationId = conversation?.id;
 
@@ -193,6 +175,7 @@ export default function MessageDetail({ conversation, onBack, onNavigateToPostVi
   }, [conversationId, currentUserId]);
 
   const initialOtherUser = conversation?.otherUser || {};
+  const [reportMessageId, setReportMessageId] = useState<string | null>(null);
   const [resolvedProfile, setResolvedProfile] = useState<any>(
     initialOtherUser.name && initialOtherUser.name !== 'User' ? initialOtherUser : null
   );
@@ -420,7 +403,17 @@ export default function MessageDetail({ conversation, onBack, onNavigateToPostVi
                         : 'Just now'}
                     </span>
                     {msg.type === 'sent' && (
-                      <span style={{ fontSize: '11px', fontWeight: 700 }}>✓✓</span>
+                      <span style={{ fontSize: '11px', fontWeight: 700 }} aria-label="Sent">✓</span>
+                    )}
+                    {msg.type === 'received' && /^[0-9a-f-]{36}$/i.test(String(msg.id)) && (
+                      <button
+                        type="button"
+                        className="sinc-inline-action"
+                        onClick={() => setReportMessageId(msg.id)}
+                        aria-label="Report message"
+                      >
+                        Report
+                      </button>
                     )}
                   </div>
                 </div>
@@ -454,6 +447,33 @@ export default function MessageDetail({ conversation, onBack, onNavigateToPostVi
           onChangeText={(val) => setTyping(val.length > 0)}
         />
       </div>
+      {reportMessageId && (
+        <ReportDialog open targetType="message" targetId={reportMessageId} onClose={() => setReportMessageId(null)} />
+      )}
     </div>
   );
+}
+
+/** Error guard lives outside the hook-using body so hooks always run in the same order. */
+export default function MessageDetail(props: MessageDetailProps) {
+  const { conversation, onBack } = props;
+  if (conversation?.error) {
+    console.error('[CHAT ROUTE ERROR GUARD]', conversation.error);
+    return (
+      <div className="main-content">
+        <div className="content-card" style={{ padding: '24px' }}>
+          <button className="back-btn" onClick={onBack} style={{ marginBottom: '16px' }}>
+            Back
+          </button>
+          <div style={{ color: '#ef4444', fontWeight: 600, fontSize: '15px' }}>
+            Unable to open conversation
+          </div>
+          <div style={{ color: '#64748b', fontSize: '13px', marginTop: '8px' }}>
+            {conversation.error}
+          </div>
+        </div>
+      </div>
+    );
+  }
+  return <MessageDetailBody {...props} />;
 }

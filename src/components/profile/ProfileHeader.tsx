@@ -14,7 +14,9 @@ import {
   ExternalLink,
   ShieldCheck,
   Check,
-  X
+  X,
+  Flag,
+  Ban,
 } from 'lucide-react';
 
 function getInitials(name?: string): string {
@@ -57,6 +59,8 @@ export interface ProfileHeaderProps {
   onScrollToPosts?: () => void;
   onOpenProfileDetails?: () => void;
   onUnblock?: () => void;
+  onReport?: () => void;
+  onBlock?: () => void;
 }
 
 export default function ProfileHeader({
@@ -77,7 +81,9 @@ export default function ProfileHeader({
   onOpenFollowing,
   onScrollToPosts,
   onOpenProfileDetails,
-  onUnblock
+  onUnblock,
+  onReport,
+  onBlock
 }: ProfileHeaderProps) {
   const avatar = profileUser?.avatarUrl || profileUser?.avatar_url;
   const coverImage = profileUser?.cover_image || profileUser?.coverUrl;
@@ -244,6 +250,30 @@ export default function ProfileHeader({
                     </>
                   )}
                 </button>
+
+                {onReport && (
+                  <button
+                    type="button"
+                    className="profile-btn profile-secondary-btn profile-icon-only-btn"
+                    onClick={onReport}
+                    aria-label={`Report ${profileUser?.name || 'this member'}`}
+                    title="Report"
+                  >
+                    <Flag size={15} />
+                  </button>
+                )}
+                {onBlock && (
+                  <button
+                    type="button"
+                    className="profile-btn profile-secondary-btn profile-icon-only-btn"
+                    onClick={onBlock}
+                    disabled={loadingAction}
+                    aria-label={`Block ${profileUser?.name || 'this member'}`}
+                    title="Block"
+                  >
+                    <Ban size={15} />
+                  </button>
+                )}
               </>
             )}
           </div>
@@ -253,9 +283,11 @@ export default function ProfileHeader({
         <div className="profile-identity-block">
           <div className="profile-title-row">
             <h1 className="profile-display-name">{profileUser?.name || 'User'}</h1>
-            <span className="profile-verified-badge" title="Verified Community Member">
-              <ShieldCheck size={18} className="verified-icon" />
-            </span>
+            {profileUser?.is_verified === true && (
+              <span className="profile-verified-badge" title="Verified member" aria-label="Verified member">
+                <ShieldCheck size={18} className="verified-icon" aria-hidden="true" />
+              </span>
+            )}
           </div>
 
           <p className="profile-handle">@{username}</p>

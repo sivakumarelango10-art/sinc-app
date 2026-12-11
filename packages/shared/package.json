@@ -1,0 +1,13 @@
+{
+  "name": "@sinc/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Platform-agnostic code shared by the SINC web (Next.js) and mobile (Expo) apps: validation schemas, design tokens, product catalog and database types.",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "sideEffects": false,
+  "peerDependencies": {
+    "zod": "^4.0.0"
+  }
+}

@@ -1,5 +1,4 @@
 import { supabase, isSupabaseConfigured } from '../../lib/supabase';
-import { users as mockUsers } from '../../data/mockData';
 import { dispatchServerPushNotification } from '../../lib/pushNotificationService';
 
 export interface NotificationItem {
@@ -36,7 +35,7 @@ export interface CreateNotificationParams {
 }
 
 // Reactive local notifications storage (seeded only in offline mock mode)
-export let localNotifications: NotificationItem[] = !isSupabaseConfigured ? [
+export const localNotifications: NotificationItem[] = !isSupabaseConfigured ? [
   {
     id: 'n-1',
     recipient_id: 'u1',
@@ -209,7 +208,7 @@ export const getNotifications = async (recipientId: string | null): Promise<Noti
         if (!existingEntityIds.has(fr.id)) {
           const actorProfile =
             profilesMap[fr.follower_user_id] ||
-            mockUsers.find((u) => u.id === fr.follower_user_id) || {
+             {
               id: fr.follower_user_id,
               name: 'User',
               username: 'user',
@@ -257,7 +256,7 @@ export const getNotifications = async (recipientId: string | null): Promise<Noti
       const enrichedDirectList: NotificationItem[] = existingNotifs.map((n: any) => {
         const actor =
           profilesMap[n.actor_id] ||
-          mockUsers.find((u) => u.id === n.actor_id) || {
+           {
             id: n.actor_id,
             name: 'User',
             username: 'user',
@@ -409,7 +408,7 @@ export const createNotification = async ({
   }
 
   if (!actor) {
-    actor = mockUsers.find((u) => u.id === actorId) || {
+    actor =  {
       id: actorId,
       name: 'User',
       username: 'user',
