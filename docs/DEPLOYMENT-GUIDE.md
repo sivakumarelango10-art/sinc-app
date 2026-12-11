@@ -40,10 +40,21 @@ Before pushing to production:
    - `20261211000006_trigger_function_search_path.sql`: pins `search_path` on two trigger functions (security advisor). No policy changes.
 4. Deploy the Edge Functions: `npx supabase functions deploy delete-account --project-ref kxwggglfcjkkvrlcgvya` (and `send-web-push` if used). **[owner approval]**
 
-**Status on `kxwggglfcjkkvrlcgvya` (11 Dec 2026):** all 14 migrations (`00000000000000` to
-`20261211000006`) are applied and recorded in `supabase_migrations.schema_migrations`. The project
-was empty before (no public tables, no users, no buckets). The Edge Functions are **not deployed yet**:
+**Status on `kxwggglfcjkkvrlcgvya` (11 Dec 2026, evening):** migrations up to
+`20261211000007_profile_section_columns.sql` are applied. **`20261211000008_stories_hardening.sql`
+is not applied yet** (owner approval). Applying it makes the `updates-media` bucket private, enforces
+the 24-hour story lifetime and terms acceptance in the database, enables `pg_cron` with an hourly
+purge, and adds `profiles.appearance` and `profiles.community_terms_accepted_at`. The web and
+mobile code already deployed work both before and after it. The hosted project had no stories when
+checked, so no existing media links break. The Edge Functions are **not deployed yet**:
 deploying needs a Supabase access token (`npx supabase login`) or the Supabase MCP server signed in.
+
+To apply 0008 once approved:
+
+```bash
+npx supabase db push --db-url "$DIRECT_URL" --dry-run   # should list only 20261211000008
+npx supabase db push --db-url "$DIRECT_URL"
+```
 
 **Never** run `supabase db reset` against a linked remote project.
 

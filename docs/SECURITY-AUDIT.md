@@ -80,3 +80,18 @@ where status = 'accepted' and accepted_at is null;  -- accepted without passing 
 
 Applying migrations `20261211000001` to `…000003` to production requires the owner's
 approval. They drop and replace RLS policies (see `DEPLOYMENT-GUIDE.md` §1).
+
+
+## Update: stories hardening (11 Dec 2026)
+
+| ID | Finding | Severity | Fix | Status |
+|---|---|---|---|---|
+| S11 | `updates-media` bucket was public: story media stayed reachable by URL after expiry, for blocked members and for private profiles | High | Bucket private; storage SELECT policy `updates_media_select_visibility` allows the author, or a viewer of a live, visible story (`can_view_update_media`); clients use 1 h signed URLs | Fixed in migration 0008 (local verified: public URL → HTTP 400). **Hosted: pending owner approval** |
+| S12 | The `updates_update_own` policy let owners set any `expires_at` (stories could live forever); inserts accepted any `expires_at` | Medium | Trigger `updates_enforce_lifetime`: server-side `created_at`/`expires_at`; immutable author, media and expiry on update; only trusted roles may end a story early | Fixed (rls_stories.sql) |
+| S13 | A story could reference another member's media path | Low | Insert trigger requires `updates/<author>/` | Fixed |
+| S14 | Stories could not be reported | Medium (store requirement) | `content_reports` target `update` with server-side owner/visibility resolution | Fixed |
+| S15 | Expired stories were never deleted | Low (retention) | Hourly `purge_expired_updates()` via pg_cron; reported stories kept as evidence | Fixed. Orphaned media files remain unreadable in storage (Edge Function cleanup is a follow-up) |
+| S16 | No explicit acceptance of community terms before posting | Store requirement | `profiles.community_terms_accepted_at`; required by the database for stories; consent UI on web and mobile | Fixed for stories; web posts still rely on the sign-up notice |
+| S17 | Realtime: two screens subscribing to the same channel name crashed the mobile app | Low (availability) | Unique channel per subscription | Fixed |
+
+Not changed, noted: `updates` has two equivalent SELECT policies (`updates_select_followers`, `updates_select_visibility`). They are redundant but harmless (OR-ed, identical conditions). Left in place rather than dropping a policy without need.

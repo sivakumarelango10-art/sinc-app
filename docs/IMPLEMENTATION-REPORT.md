@@ -201,3 +201,39 @@ One test post and one test conversation remain on the project.
 4. Move views to real App Router segments, one area at a time (Messages first).
 5. A small moderator screen (web, role-gated) for the report queue.
 6. Consolidate `index.css` onto the token layer.
+
+
+## Update: Stories, Updates, theme and store readiness (11 Dec 2026)
+
+**Git:** no open PRs existed (PR #5, the mobile redesign, was already merged), and `main` has no branch protection. Work was pushed directly to `main`:
+
+| Commit | What |
+|---|---|
+| `1f72836` | Web shell redesign recovered from the stopped web session, plus the doubled-wordmark logo fix |
+| `8d964f5` | Stories on web and mobile, stories backend hardening (migration 0008), redesigned dark theme, account theme sync, lint fixes |
+| `b7f22d0` | Story posting keeps working before migration 0008 reaches a database |
+
+Details:
+- [STORIES-IMPLEMENTATION.md](STORIES-IMPLEMENTATION.md)
+- [UPDATES-IMPLEMENTATION.md](UPDATES-IMPLEMENTATION.md)
+- [THEME-REDESIGN.md](THEME-REDESIGN.md)
+- [STORE-COMPLIANCE.md](STORE-COMPLIANCE.md)
+- [SECURITY-AUDIT.md](SECURITY-AUDIT.md) S11–S17
+
+**Checks run:**
+- Web:
+  - `npm run check` exits 0: tokens + contrast, tsc, ESLint 0 errors (942 legacy warnings), unit tests 11/11, production build.
+  - Note: lint had been crashing on a nested worktree config; fixed.
+- Database: 4/4 RLS suites, including the new `rls_stories.sql`; 30/30 mobile queries valid.
+- Mobile: tsc clean, 9/9 tests, Android and iOS bundles exported, expo-doctor 20/20.
+- Browser: stories, story media, seen-state sync and the theme were verified end to end against the local database (details in each document).
+
+**Blockers / owner actions:**
+1. Approve and apply migration 0008 to the hosted project.
+2. Deploy the `delete-account` Edge Function.
+3. Supply a real contact email.
+4. Set a moderation routine and decide on automated filtering.
+5. Publish child-safety standards.
+6. Set bundle IDs and signing.
+7. Fill in the privacy labels and Data safety form.
+8. Test on physical devices.
