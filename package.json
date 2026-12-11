@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit",
     "tokens": "node scripts/generate-tokens.mjs",
     "tokens:check": "node scripts/generate-tokens.mjs --check",
-    "test:unit": "node --test tests/unit/*.test.mjs && node tests/unit/test_env_guard.cjs && node tests/unit/test_web_push_api_security.cjs && node tests/unit/test_prisma_schema_owner.cjs",
+    "test:unit": "node --test tests/unit/*.test.mjs && node tests/unit/test_env_guard.cjs && node tests/unit/test_web_push_api_security.cjs && node tests/unit/test_prisma_schema_owner.cjs && node tests/unit/test_socket_gateway_security.cjs",
     "test:e2e": "playwright test -c tests/e2e/playwright.config.ts",
     "test": "npm run test:unit",
     "check": "npm run tokens:check && npm run typecheck && npm run lint && npm run test:unit && npm run build",

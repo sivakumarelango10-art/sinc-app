@@ -208,6 +208,27 @@ async function verifySupabaseToken(token, options = {}) {
   return { valid: true, payload };
 }
 
+// Conversation membership check. Default: ask PostgREST with the caller's own token, so
+// RLS decides. Fails closed when the Supabase URL or anon key is not configured.
+async function defaultConversationMembershipChecker(userId, conversationId, token) {
+  const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const anonKey = process.env.SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !anonKey || !token) return false;
+  const bearer = String(token).replace(/^Bearer\s+/i, '');
+  const endpoint = `${url}/rest/v1/conversation_members?select=user_id&conversation_id=eq.${encodeURIComponent(conversationId)}&user_id=eq.${encodeURIComponent(userId)}&limit=1`;
+  const res = await fetch(endpoint, { headers: { apikey: anonKey, Authorization: `Bearer ${bearer}` } });
+  if (!res.ok) return false;
+  const rows = await res.json();
+  return Array.isArray(rows) && rows.length > 0;
+}
+
+let conversationMembershipChecker = defaultConversationMembershipChecker;
+
+/** Test hook: replace the membership check (pass null to restore the default). */
+function setConversationMembershipChecker(fn) {
+  conversationMembershipChecker = typeof fn === 'function' ? fn : defaultConversationMembershipChecker;
+}
+
 // Connection Authentication Middleware
 io.use(async (socket, next) => {
   const token = socket.handshake.auth?.token || socket.handshake.headers?.authorization;
@@ -256,10 +277,22 @@ io.on('connection', (socket) => {
   });
 
   // 1. Join Conversation Room
-  socket.on('conversation:join', (data) => {
-    if (data?.conversationId && typeof data.conversationId === 'string') {
-      socket.join(`conversation:${data.conversationId}`);
+  // Membership is verified against the database (RLS applies) before joining, so a
+  // user cannot subscribe to typing events of conversations they are not part of.
+  socket.on('conversation:join', async (data) => {
+    const conversationId = data?.conversationId;
+    if (!conversationId || typeof conversationId !== 'string' || conversationId.length > 64) return;
+    let allowed = false;
+    try {
+      allowed = await conversationMembershipChecker(socket.userId, conversationId, socket.authenticatedToken);
+    } catch (_) {
+      allowed = false;
     }
+    if (!allowed) {
+      socket.emit('error', { message: 'Unauthorized: not a member of this conversation' });
+      return;
+    }
+    socket.join(`conversation:${conversationId}`);
   });
 
   // 2. Leave Conversation Room
@@ -282,7 +315,7 @@ io.on('connection', (socket) => {
 
   // 4. Ephemeral Typing Indicator — authoritatively sets sender userId
   socket.on('typing:start', (data) => {
-    if (data?.conversationId && typeof data.conversationId === 'string') {
+    if (data?.conversationId && typeof data.conversationId === 'string' && socket.rooms.has(`conversation:${data.conversationId}`)) {
       socket.to(`conversation:${data.conversationId}`).emit('typing:status', {
         conversationId: data.conversationId,
         userId: socket.userId,
@@ -293,7 +326,7 @@ io.on('connection', (socket) => {
   });
 
   socket.on('typing:stop', (data) => {
-    if (data?.conversationId && typeof data.conversationId === 'string') {
+    if (data?.conversationId && typeof data.conversationId === 'string' && socket.rooms.has(`conversation:${data.conversationId}`)) {
       socket.to(`conversation:${data.conversationId}`).emit('typing:status', {
         conversationId: data.conversationId,
         userId: socket.userId,
@@ -304,10 +337,20 @@ io.on('connection', (socket) => {
   });
 
   // 5. Client Notification Relay Dispatch — authoritatively sets senderId
+  // The web client does not use this relay (notifications are persisted rows delivered
+  // through Supabase Realtime). It is off unless SOCKET_ENABLE_CLIENT_NOTIFICATIONS=true,
+  // and only whitelisted, length-capped fields are forwarded.
   socket.on('notification:send', (data) => {
+    if (process.env.SOCKET_ENABLE_CLIENT_NOTIFICATIONS !== 'true') return;
     if (data?.recipientId && typeof data.recipientId === 'string') {
+      const str = (v, max) => (typeof v === 'string' ? v.slice(0, max) : undefined);
       io.to(`user:${data.recipientId}`).emit('notification:received', {
-        ...data,
+        recipientId: data.recipientId,
+        type: str(data.type, 40),
+        title: str(data.title, 120),
+        message: str(data.message, 500),
+        entityType: str(data.entityType, 40),
+        entityId: str(data.entityId, 64),
         senderId: socket.userId,
         timestamp: Date.now()
       });
@@ -356,4 +399,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { server, io, verifySupabaseToken, setCustomJwksOverride };
+module.exports = { server, io, verifySupabaseToken, setCustomJwksOverride, setConversationMembershipChecker };
