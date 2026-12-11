@@ -24,21 +24,35 @@ export async function fetchConversations(userId: string): Promise<ConversationSu
 
   const [{ data: members, error: mErr }, { data: convs, error: cErr }] = await Promise.all([
     supabase.from('conversation_members').select('conversation_id, user_id, profile:profiles!conversation_members_user_id_fkey(id, name, username, role, avatar_url)').in('conversation_id', ids).neq('user_id', userId),
-    supabase.from('conversations').select('id, updated_at, last_message_id').in('id', ids),
+    supabase.from('conversations').select('id, updated_at').in('id', ids),
   ]);
   if (mErr) throw mErr;
   if (cErr) throw cErr;
 
-  const lastIds = (convs ?? []).map((c) => c.last_message_id).filter(Boolean) as string[];
-  const { data: lastMessages } = lastIds.length
-    ? await supabase.from('messages').select('id, content, created_at, sender_id').in('id', lastIds)
-    : { data: [] as { id: string; content: string; created_at: string; sender_id: string }[] };
-  const lastById = new Map((lastMessages ?? []).map((m) => [m.id, m]));
+  // conversations.last_message_id is not maintained by the database (no trigger sets it), so read
+  // the newest message of each conversation directly: one batch query, then a per-conversation
+  // lookup only for conversations whose latest message fell outside the batch.
+  type Last = { id: string; content: string; created_at: string; sender_id: string; conversation_id: string };
+  const { data: recent } = await supabase
+    .from('messages')
+    .select('id, content, created_at, sender_id, conversation_id')
+    .in('conversation_id', ids)
+    .order('created_at', { ascending: false })
+    .limit(Math.min(500, ids.length * 20));
+  const lastByConv = new Map<string, Last>();
+  for (const m of (recent ?? []) as Last[]) if (!lastByConv.has(m.conversation_id)) lastByConv.set(m.conversation_id, m);
+  const missing = ids.filter((id) => !lastByConv.has(id));
+  if (missing.length && (recent?.length ?? 0) >= Math.min(500, ids.length * 20)) {
+    const extra = await Promise.all(
+      missing.map((id) => supabase.from('messages').select('id, content, created_at, sender_id, conversation_id').eq('conversation_id', id).order('created_at', { ascending: false }).limit(1).maybeSingle()),
+    );
+    extra.forEach((r) => r.data && lastByConv.set((r.data as Last).conversation_id, r.data as Last));
+  }
 
   return (convs ?? [])
     .map((c) => {
       const member = (members ?? []).find((m) => m.conversation_id === c.id) as unknown as { profile: Author | null } | undefined;
-      const last = c.last_message_id ? lastById.get(c.last_message_id) ?? null : null;
+      const last = lastByConv.get(c.id as string) ?? null;
       return { id: c.id as string, other: member?.profile ?? null, lastMessage: last, updated_at: (last?.created_at ?? c.updated_at) as string | null };
     })
     .sort((a, b) => (b.updated_at ?? '').localeCompare(a.updated_at ?? ''));
@@ -108,6 +122,7 @@ export interface NotificationItem {
   is_read: boolean;
   created_at: string;
   actor_id: string;
+  actor?: Author | null;
 }
 
 export async function fetchNotifications(userId: string): Promise<NotificationItem[]> {
@@ -118,10 +133,22 @@ export async function fetchNotifications(userId: string): Promise<NotificationIt
     .order('created_at', { ascending: false })
     .limit(50);
   if (error) throw error;
-  return (data ?? []) as NotificationItem[];
+  const rows = (data ?? []) as NotificationItem[];
+  // Who did it: one batched profile lookup, the same join the website does.
+  const actorIds = [...new Set(rows.map((n) => n.actor_id).filter(Boolean))];
+  const { data: actors } = actorIds.length ? await supabase.from('profiles').select('id, name, username, role, avatar_url').in('id', actorIds) : { data: [] };
+  const byId = new Map(((actors ?? []) as Author[]).map((a) => [a.id, a]));
+  return rows.map((n) => ({ ...n, actor: byId.get(n.actor_id) ?? null }));
 }
 
 export async function markAllNotificationsRead(userId: string): Promise<void> {
   const { error } = await supabase.from('notifications').update({ is_read: true }).eq('recipient_id', userId).eq('is_read', false);
   if (error) throw error;
+}
+
+/** Unread notification count for the bell badge. */
+export async function fetchUnreadNotificationCount(userId: string): Promise<number> {
+  const { count, error } = await supabase.from('notifications').select('id', { count: 'exact', head: true }).eq('recipient_id', userId).eq('is_read', false);
+  if (error) throw error;
+  return count ?? 0;
 }

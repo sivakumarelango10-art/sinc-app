@@ -1,5 +1,6 @@
 import { useColorScheme } from 'react-native';
 import { designTokens } from '@sinc/shared';
+import { useAppearance } from '@/providers/AppearanceProvider';
 
 const { colors, spacing, radius, typeScale, touchTarget, motion } = designTokens;
 
@@ -36,14 +37,56 @@ export function textStyle(key: TypeKey) {
   } as const;
 }
 
+/**
+ * Native-only additions on top of the shared tokens. They are derived from the brand
+ * palette, so web and mobile still read as one product.
+ */
+function nativeExtras(name: ThemeName) {
+  const c = colors[name];
+  const dark = name === 'dark';
+  return {
+    /** Accent for text, icons and selected states: the readable brand blue on each theme. */
+    accent: dark ? c.brandBright : c.brand,
+    /** Hairline used for card edges and separators. */
+    hairline: dark ? 'rgba(148, 178, 230, 0.10)' : 'rgba(15, 40, 90, 0.08)',
+    /** Brand gradient for hero areas (profile cover, auth backdrop). Same hues as the emblem. */
+    heroGradient: dark ? (['#0E2A5C', '#123A86', '#0B1321'] as const) : (['#1F6BF0', '#3B82F6', '#9CC2FF'] as const),
+    /** Soft glow behind the emblem on auth screens. */
+    glow: dark ? 'rgba(59, 130, 246, 0.22)' : 'rgba(31, 107, 240, 0.14)',
+    /** Frosted tab bar / header background. */
+    chrome: dark ? 'rgba(11, 19, 33, 0.94)' : 'rgba(255, 255, 255, 0.96)',
+    /** Skeleton placeholder fill. */
+    skeleton: dark ? '#16243A' : '#E6ECF5',
+    /** Muted tones for initials avatars, so different people are told apart at a glance. */
+    avatarTones: dark
+      ? [
+          { bg: '#163463', fg: '#9CC2FF' },
+          { bg: '#2A2160', fg: '#C4B5FD' },
+          { bg: '#0F3B3A', fg: '#7EE0D2' },
+          { bg: '#3D2A12', fg: '#F6C17B' },
+          { bg: '#3A1730', fg: '#F5A3CF' },
+          { bg: '#1D3317', fg: '#A6E08F' },
+        ]
+      : [
+          { bg: '#D6E6FF', fg: '#1650C4' },
+          { bg: '#E7E1FF', fg: '#5B3CC4' },
+          { bg: '#D3F2EE', fg: '#0F6B60' },
+          { bg: '#FCE9CF', fg: '#8A4B07' },
+          { bg: '#FBDDEE', fg: '#A3216A' },
+          { bg: '#DFF3D6', fg: '#2F6B1C' },
+        ],
+  };
+}
+
 export interface Theme {
   name: ThemeName;
   c: Palette;
+  x: ReturnType<typeof nativeExtras>;
   space: typeof spacing;
   radius: typeof radius;
   touch: typeof touchTarget;
   motion: typeof motion;
-  /** Platform shadow for raised surfaces (cards, sheets). */
+  /** Platform shadow for raised surfaces (cards, sheets). Tinted toward the brand navy, not pure black. */
   shadow: (level: 'sm' | 'md' | 'lg') => object;
 }
 
@@ -52,18 +95,19 @@ export function buildTheme(name: ThemeName): Theme {
   return {
     name,
     c: colors[name],
+    x: nativeExtras(name),
     space: spacing,
     radius,
     touch: touchTarget,
     motion,
     shadow: (level) => {
-      const map = { sm: [1, 2, 0.08, 1], md: [4, 12, 0.12, 4], lg: [12, 28, 0.18, 10] } as const;
+      const map = { sm: [1, 3, 0.06, 1], md: [6, 16, 0.1, 4], lg: [14, 30, 0.16, 10] } as const;
       const [y, blur, opacity, elevation] = map[level];
       return {
-        shadowColor: '#000',
+        shadowColor: dark ? '#000000' : '#0B2A66',
         shadowOffset: { width: 0, height: y },
         shadowRadius: blur,
-        shadowOpacity: dark ? opacity * 2.5 : opacity,
+        shadowOpacity: dark ? opacity * 3 : opacity,
         elevation,
       };
     },
@@ -72,7 +116,20 @@ export function buildTheme(name: ThemeName): Theme {
 
 const themes = { dark: buildTheme('dark'), light: buildTheme('light') };
 
+/**
+ * Follows the system appearance, or the user's choice in Settings → Appearance
+ * (applied app-wide through Appearance.setColorScheme in AppearanceProvider).
+ */
 export function useTheme(): Theme {
   const scheme = useColorScheme();
-  return scheme === 'light' ? themes.light : themes.dark;
+  const { preference } = useAppearance();
+  const resolved = preference === 'system' ? scheme : preference;
+  return resolved === 'light' ? themes.light : themes.dark;
 }
+
+/**
+ * Readable column for tablets (iPad, Android tablets): content stops at 680 pt and centres,
+ * instead of stretching cards across the whole screen. On phones it is simply full width.
+ */
+export const CONTENT_MAX_WIDTH = 680;
+export const contentFrame = { width: '100%', maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center' } as const;

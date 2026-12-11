@@ -1,37 +1,56 @@
 import React from 'react';
-import { FlatList, View } from 'react-native';
+import { FlatList, View, useWindowDimensions } from 'react-native';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { DOMAINS } from '@sinc/shared';
-import { domainIcon } from '@/components/domainIcon';
+import { domainIcon, domainTone } from '@/components/domainIcon';
 import { ScreenHeader } from '@/components/ScreenHeader';
-import { AppText, Card } from '@/components/ui';
-import { useTheme } from '@/theme';
-
-
+import { AppText, EnterItem, PressableScale } from '@/components/ui';
+import { contentFrame, useTheme } from '@/theme';
 
 export default function Domains() {
   const t = useTheme();
-  const brand = t.name === 'dark' ? t.c.brandBright : t.c.brand;
+  const { width } = useWindowDimensions();
+  const columns = width >= 700 ? 3 : 2;
   return (
     <View style={{ flex: 1 }}>
       <ScreenHeader title="Domains" subtitle="Communities organised around what you do" />
       <FlatList
         data={DOMAINS}
         keyExtractor={(d) => d.id}
-        contentContainerStyle={{ padding: t.space[4], paddingTop: 0, gap: t.space[3] }}
-        renderItem={({ item }) => (
-          <Card onPress={() => router.push({ pathname: '/domain/[domainId]', params: { domainId: item.id } })} accessibilityLabel={`${item.name}. ${item.description}`} style={{ flexDirection: 'row', gap: t.space[4], alignItems: 'center' }}>
-            <View style={{ width: 48, height: 48, borderRadius: t.radius.md, backgroundColor: t.c.brandSurface, alignItems: 'center', justifyContent: 'center' }}>
-              <Ionicons name={domainIcon[item.iconType]} size={24} color={brand} />
+        key={columns}
+        numColumns={columns}
+        columnWrapperStyle={{ gap: t.space[3] }}
+        contentContainerStyle={{ ...contentFrame, maxWidth: 960, padding: t.space[4], paddingTop: t.space[1], gap: t.space[3], paddingBottom: t.space[8] }}
+        renderItem={({ item, index }) => {
+          const tone = domainTone(t, index);
+          return (
+            <View style={{ flex: 1 }}>
+              <EnterItem index={index}>
+                <PressableScale
+                  onPress={() => router.push({ pathname: '/domain/[domainId]', params: { domainId: item.id } })}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${item.name}. ${item.description}`}
+                  bg={t.c.bgCard}
+                  pressedBg={t.c.bgCardHover}
+                  scaleTo={0.97}
+                  style={{ minHeight: 156, padding: t.space[4], borderRadius: t.radius.xl, borderWidth: 1, borderColor: t.x.hairline, gap: t.space[3], ...(t.shadow('sm') as object) }}
+                >
+                  <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                    <View style={{ width: 44, height: 44, borderRadius: t.radius.md, backgroundColor: tone.bg, alignItems: 'center', justifyContent: 'center' }}>
+                      <Ionicons name={domainIcon[item.iconType]} size={22} color={tone.fg} />
+                    </View>
+                    <Ionicons name="arrow-forward" size={16} color={t.c.textMuted} />
+                  </View>
+                  <View style={{ gap: 4 }}>
+                    <AppText variant="bodyStrong" numberOfLines={2}>{item.name}</AppText>
+                    <AppText variant="footnote" tone="secondary" numberOfLines={3}>{item.description}</AppText>
+                  </View>
+                </PressableScale>
+              </EnterItem>
             </View>
-            <View style={{ flex: 1, gap: 2 }}>
-              <AppText variant="bodyStrong">{item.name}</AppText>
-              <AppText variant="footnote" tone="secondary" numberOfLines={2}>{item.description}</AppText>
-            </View>
-            <Ionicons name="chevron-forward" size={18} color={t.c.textMuted} />
-          </Card>
-        )}
+          );
+        }}
       />
     </View>
   );

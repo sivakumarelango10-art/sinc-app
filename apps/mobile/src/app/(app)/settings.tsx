@@ -2,40 +2,77 @@ import React from 'react';
 import { Alert, Linking, ScrollView, View } from 'react-native';
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
-import { AppText, Button, Card } from '@/components/ui';
+import { AppText, Avatar, ListGroup, ListRow } from '@/components/ui';
+import { BrandMark } from '@/components/BrandMark';
 import { useAuth } from '@/providers/AuthProvider';
+import { useAppearance, type AppearancePreference } from '@/providers/AppearanceProvider';
 import { env } from '@/lib/env';
-import { useTheme } from '@/theme';
+import { contentFrame, useTheme } from '@/theme';
+
+const APPEARANCE: { value: AppearancePreference; label: string; icon: 'phone-portrait-outline' | 'sunny-outline' | 'moon-outline'; hint: string }[] = [
+  { value: 'system', label: 'Match device', icon: 'phone-portrait-outline', hint: 'Follows your phone’s light or dark setting' },
+  { value: 'light', label: 'Light', icon: 'sunny-outline', hint: 'Always light' },
+  { value: 'dark', label: 'Dark', icon: 'moon-outline', hint: 'Always dark' },
+];
 
 export default function Settings() {
   const t = useTheme();
-  const { user, signOut } = useAuth();
+  const { user, profile, signOut } = useAuth();
+  const { preference, setPreference } = useAppearance();
   const confirmSignOut = () =>
     Alert.alert('Sign out?', 'You will need to sign in again to use SINC on this device.', [
       { text: 'Cancel', style: 'cancel' },
       { text: 'Sign out', style: 'destructive', onPress: () => signOut() },
     ]);
+  const web = (path: string) => () => Linking.openURL(`${env.webUrl}${path}`);
 
   return (
-    <ScrollView contentContainerStyle={{ padding: t.space[4], gap: t.space[4] }}>
-      <Card style={{ gap: t.space[1] }}>
-        <AppText variant="overline" tone="muted">Account</AppText>
-        <AppText variant="bodyStrong">{user?.email}</AppText>
-        <AppText variant="footnote" tone="secondary">Privacy, notifications and account details can also be managed on the SINC website.</AppText>
-      </Card>
-      {env.webUrl ? (
-        <View style={{ gap: t.space[2] }}>
-          <Button title="Account settings on the web" variant="secondary" icon="open-outline" onPress={() => Linking.openURL(`${env.webUrl}/settings`)} />
-          <Button title="Privacy policy" variant="ghost" onPress={() => Linking.openURL(`${env.webUrl}/privacy`)} />
+    <ScrollView contentContainerStyle={{ ...contentFrame, padding: t.space[4], gap: t.space[6], paddingBottom: t.space[12] }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.space[3], padding: t.space[4], borderRadius: t.radius.xl, backgroundColor: t.c.bgCard, borderWidth: 1, borderColor: t.x.hairline }}>
+        <Avatar uri={profile?.avatar_url} name={profile?.name} size={52} />
+        <View style={{ flex: 1, minWidth: 0 }}>
+          <AppText variant="title3" numberOfLines={1}>
+            {profile?.name ?? 'Your account'}
+          </AppText>
+          <AppText variant="footnote" tone="muted" numberOfLines={1}>
+            {user?.email}
+          </AppText>
         </View>
+      </View>
+
+      <ListGroup title="Account">
+        <ListRow icon="person-outline" title="Edit profile" subtitle="Name, headline and bio" onPress={() => router.push('/edit-profile')} />
+        <ListRow icon="notifications-outline" title="Notifications" subtitle="Likes, comments, follows and messages" onPress={() => router.push('/notifications')} />
+      </ListGroup>
+
+      <ListGroup title="Appearance" footer="Saved on this device.">
+        {APPEARANCE.map((a) => (
+          <ListRow key={a.value} icon={a.icon} title={a.label} subtitle={a.hint} accessory="check" selected={preference === a.value} onPress={() => setPreference(a.value)} />
+        ))}
+      </ListGroup>
+
+      {env.webUrl ? (
+        <ListGroup title="On the web" footer="Privacy, notification and security settings are managed on the SINC website.">
+          <ListRow icon="globe-outline" title="Account settings" accessory="external" onPress={web('/settings')} />
+          <ListRow icon="shield-checkmark-outline" title="Privacy policy" accessory="external" onPress={web('/privacy')} />
+          <ListRow icon="document-text-outline" title="Terms of service" accessory="external" onPress={web('/terms')} />
+        </ListGroup>
       ) : null}
-      <Button title="Sign out" variant="secondary" icon="log-out-outline" onPress={confirmSignOut} />
-      <Card style={{ gap: t.space[2] }}>
-        <AppText variant="overline" tone="muted">Danger zone</AppText>
-        <AppText variant="footnote" tone="secondary">Permanently delete your account and everything in it.</AppText>
-        <Button title="Delete account" variant="danger" icon="trash-outline" onPress={() => router.push('/delete-account')} />
-      </Card>
-      <AppText variant="caption" tone="muted" style={{ textAlign: 'center' }}>SINC {Constants.expoConfig?.version ?? ''}</AppText>
+
+      <ListGroup>
+        <ListRow icon="log-out-outline" title="Sign out" onPress={confirmSignOut} accessory="none" />
+      </ListGroup>
+
+      <ListGroup title="Danger zone" footer="Deleting your account removes your profile, posts, comments and messages. This cannot be undone.">
+        <ListRow icon="trash-outline" title="Delete account" destructive onPress={() => router.push('/delete-account')} />
+      </ListGroup>
+
+      <View style={{ alignItems: 'center', gap: t.space[2], opacity: 0.8 }}>
+        <BrandMark size={22} />
+        <AppText variant="caption" tone="muted">
+          Version {Constants.expoConfig?.version ?? '—'}
+        </AppText>
+      </View>
     </ScrollView>
   );
 }

@@ -77,10 +77,34 @@ export async function fetchFeed(params: { userId: string; category: string; befo
   }));
 }
 
-export async function setLike(postId: string, userId: string, like: boolean): Promise<void> {
+/**
+ * Tells a post's author about a like or comment, exactly as the website does
+ * (src/lib/postInteractionService.ts → createNotification). RLS
+ * (notifications_insert_authenticated + is_valid_notification_event) checks that the event is
+ * real, so a forged notification is rejected. Best effort: a failure never blocks the action.
+ */
+async function notifyAuthor(authorId: string | undefined, actorId: string, postId: string, kind: 'like' | 'comment', content?: string) {
+  if (!authorId || authorId === actorId) return;
+  const excerpt = content ? `${content.slice(0, 30)}${content.length > 30 ? '...' : ''}` : '';
+  await supabase
+    .from('notifications')
+    .insert({
+      recipient_id: authorId,
+      actor_id: actorId,
+      type: kind === 'like' ? 'post_like' : 'post_comment',
+      title: kind === 'like' ? 'Post Liked' : 'New Comment',
+      message: kind === 'like' ? 'liked your post' : `commented: "${excerpt}"`,
+      entity_type: 'post',
+      entity_id: postId,
+    })
+    .then(() => undefined, () => undefined);
+}
+
+export async function setLike(postId: string, userId: string, like: boolean, authorId?: string): Promise<void> {
   if (like) {
     const { error } = await supabase.from('post_likes').insert({ post_id: postId, user_id: userId });
     if (error && error.code !== '23505') throw error; // already liked
+    if (!error) await notifyAuthor(authorId, userId, postId, 'like');
   } else {
     const { error } = await supabase.from('post_likes').delete().eq('post_id', postId).eq('user_id', userId);
     if (error) throw error;
@@ -136,9 +160,10 @@ export async function fetchComments(postId: string): Promise<Comment[]> {
   return (data ?? []) as unknown as Comment[];
 }
 
-export async function addComment(postId: string, userId: string, content: string): Promise<void> {
+export async function addComment(postId: string, userId: string, content: string, authorId?: string): Promise<void> {
   const { error } = await supabase.from('post_comments').insert({ post_id: postId, user_id: userId, content });
   if (error) throw error;
+  await notifyAuthor(authorId, userId, postId, 'comment', content);
 }
 
 export async function searchProfiles(term: string, excludeId: string): Promise<Author[]> {
@@ -160,6 +185,26 @@ export async function fetchProfile(userId: string) {
   return data as (Author & { bio: string | null; skills: string[] | null; domains: string[] | null }) | null;
 }
 
+/** Adds like/save counts and the viewer's own like/save state to raw post rows. */
+async function decorate(rows: Array<FeedPost & { post_likes: { count: number }[]; post_comments: { count: number }[] }>, viewerId: string): Promise<FeedPost[]> {
+  const ids = rows.map((r) => r.id);
+  const [likes, saves] = ids.length
+    ? await Promise.all([
+        supabase.from('post_likes').select('post_id').eq('user_id', viewerId).in('post_id', ids),
+        supabase.from('post_saves').select('post_id').eq('user_id', viewerId).in('post_id', ids),
+      ])
+    : [{ data: [] }, { data: [] }];
+  const liked = new Set((likes.data ?? []).map((l: { post_id: string }) => l.post_id));
+  const saved = new Set((saves.data ?? []).map((l: { post_id: string }) => l.post_id));
+  return rows.map(({ post_likes, post_comments, ...r }) => ({
+    ...r,
+    like_count: post_likes?.[0]?.count ?? 0,
+    comment_count: post_comments?.[0]?.count ?? 0,
+    liked_by_me: liked.has(r.id),
+    saved_by_me: saved.has(r.id),
+  }));
+}
+
 export async function fetchUserPosts(userId: string, viewerId: string): Promise<FeedPost[]> {
   const { data, error } = await supabase
     .from('posts')
@@ -168,10 +213,35 @@ export async function fetchUserPosts(userId: string, viewerId: string): Promise<
     .order('created_at', { ascending: false })
     .limit(30);
   if (error) throw error;
-  const rows = (data ?? []) as unknown as Array<FeedPost & { post_likes: { count: number }[]; post_comments: { count: number }[] }>;
-  const { data: likes } = rows.length ? await supabase.from('post_likes').select('post_id').eq('user_id', viewerId).in('post_id', rows.map((r) => r.id)) : { data: [] };
-  const liked = new Set((likes ?? []).map((l: { post_id: string }) => l.post_id));
-  return rows.map(({ post_likes, post_comments, ...r }) => ({ ...r, like_count: post_likes?.[0]?.count ?? 0, comment_count: post_comments?.[0]?.count ?? 0, liked_by_me: liked.has(r.id), saved_by_me: false }));
+  return decorate((data ?? []) as unknown as Parameters<typeof decorate>[0], viewerId);
+}
+
+/** The signed-in member's saved posts, newest save first (post_saves is readable only by its owner under RLS). */
+export async function fetchSavedPosts(userId: string): Promise<FeedPost[]> {
+  const { data: saves, error } = await supabase.from('post_saves').select('post_id, created_at').eq('user_id', userId).order('created_at', { ascending: false }).limit(50);
+  if (error) throw error;
+  const ids = (saves ?? []).map((s) => s.post_id);
+  if (!ids.length) return [];
+  const { data, error: e2 } = await supabase
+    .from('posts')
+    .select(`id, user_id, content, image_url, domain, created_at, ${AUTHOR}, post_likes(count), post_comments(count)`)
+    .in('id', ids);
+  if (e2) throw e2;
+  const order = new Map(ids.map((id, i) => [id, i]));
+  const rows = ((data ?? []) as unknown as Parameters<typeof decorate>[0]).sort((a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));
+  return decorate(rows, userId);
+}
+
+/** Recently joined members to suggest on the Search tab before the user types. */
+export async function fetchNewMembers(excludeId: string, limit = 12): Promise<Author[]> {
+  const { data, error } = await supabase
+    .from('profiles')
+    .select('id, name, username, role, avatar_url')
+    .neq('id', excludeId)
+    .order('created_at', { ascending: false })
+    .limit(limit);
+  if (error) throw error;
+  return (data ?? []) as Author[];
 }
 
 export async function fetchFollowCounts(userId: string) {
