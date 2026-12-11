@@ -176,9 +176,19 @@ The repository was also moved by the owner from `F:\SINC-APP\SINC-platform-maste
 - The web app ran on port 3100 against the hosted project: the login page loads with the backend configured,
   and anonymous REST reads return seeded `domains` while private tables return no rows.
 
+**Hosted flow check (API level, owner-approved test accounts):** two confirmed test accounts were
+created with the admin API (`sinc-test-1@example.com`, `sinc-test-2@example.com`; passwords only in the
+gitignored `.env.local` as `SINC_TEST_PASSWORD` / `SINC_TEST_PASSWORD_2`). Sessions were issued through
+the admin API (magic link + verify), then these checks passed against `kxwggglfcjkkvrlcgvya`:
+profile row created by the sign-up trigger; user 1 cannot read user 2's private details; user 1 can post;
+user 2 can read but not edit that post; `get_or_create_direct_conversation` returns the same conversation
+from both sides; user 1 can send a message and user 2 receives it; a signed-out client cannot read it;
+a direct insert into `conversation_members` is refused (42501); Realtime delivers the new message to user 2.
+One test post and one test conversation remain on the project.
+
 **Not done or not verified:**
-- Sign-up, sign-in, posting and opening a DM against the hosted project: not run. They need test accounts
-  on the hosted project (email confirmation is on), and creating accounts needs the owner's go-ahead.
+- Sign-in through the web form against the hosted project: not run by the agent (it does not type
+  passwords into sign-in forms). The owner can sign in with the test account below.
 - Edge Functions `delete-account` and `send-web-push`: not deployed (no Supabase access token; the Supabase MCP server was not signed in).
 - Auth URL configuration and the Google provider: owner steps in `DEPLOYMENT-GUIDE.md` §2.
 - Mobile on a device or emulator: not run.
