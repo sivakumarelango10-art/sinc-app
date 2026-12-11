@@ -16,6 +16,7 @@ const stamp = Date.now();
   for (const u of data.users.filter((x) => /^(delete-me|bystander)-\d+@sinc\.test$/.test(x.email ?? ''))) {
     await admin.auth.admin.deleteUser(u.id);
   }
+  await admin.from('content_reports').delete().is('reporter_id', null).is('target_user_id', null);
 }
 
 const victimEmail = `delete-me-${stamp}@sinc.test`;
@@ -87,6 +88,7 @@ await stale.auth.setSession({ access_token: token, refresh_token: vSession.sessi
 const { data: after } = await v.from('posts').select('id').eq('id', post.id);
 assert.equal((after ?? []).length, 0, 'deleted post not readable');
 
-// Clean up the bystander.
+// Clean up the bystander and the test report.
+await admin.from('content_reports').delete().eq('target_id', otherPost.id);
 await admin.auth.admin.deleteUser(other.id);
 console.log('PASS account_deletion: refusals, full deletion, storage cleanup, report retention, bystander intact');

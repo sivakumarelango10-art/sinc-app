@@ -3,7 +3,9 @@ import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { getFollowStatus, sendFollowRequest, respondToFollowRequest, removeFollow, subscribeToLocalState } from '../lib/socialService';
-import { rejectAndBlockUser, unblockUser, subscribeToBlockState } from '../lib/blockService';
+import { rejectAndBlockUser, unblockUser, blockUser, subscribeToBlockState } from '../lib/blockService';
+import ReportDialog from '../components/moderation/ReportDialog';
+import Dialog from '../components/moderation/Dialog';
 import RejectFollowRequestModal from '../components/RejectFollowRequestModal';
 import { createPost as createPostService, getPostsByAuthor, subscribeToPostState, FormattedPost } from '../lib/postService';
 import { FEED_CATEGORIES } from '../data/mockData';
@@ -459,6 +461,26 @@ export default function Profile({
     }
   };
 
+  const [showReport, setShowReport] = useState(false);
+  const [confirmBlock, setConfirmBlock] = useState(false);
+
+  const handleBlock = async () => {
+    if (!currentUser?.id || !activeUserId || loadingAction) return;
+    setConfirmBlock(false);
+    setLoadingAction(true);
+    try {
+      const res = await blockUser(currentUser.id, activeUserId);
+      if (res && res.success) {
+        setFollowInfo({ status: 'blocked_by_me', isBlocked: true, blockedByMe: true, request: null });
+        toast.success('Member blocked. You will no longer see their content.');
+      } else {
+        toast.error(res?.error || 'Failed to block this member.');
+      }
+    } finally {
+      setLoadingAction(false);
+    }
+  };
+
   const handleUnblock = async () => {
     if (!currentUser?.id || !activeUserId || loadingAction) return;
     setLoadingAction(true);
@@ -681,6 +703,30 @@ export default function Profile({
   return (
     <div className="main-content profile-page-content">
       <div className="content-card profile-content-card">
+        {showReport && activeUserId && (
+          <ReportDialog
+            open
+            targetType="profile"
+            targetId={activeUserId}
+            authorName={profileData?.name}
+            onClose={() => setShowReport(false)}
+            onBlockAuthor={() => setConfirmBlock(true)}
+          />
+        )}
+        <Dialog
+          open={confirmBlock}
+          onClose={() => setConfirmBlock(false)}
+          title={`Block ${profileData?.name || 'this member'}?`}
+          description="They will not be able to message you or see your content, and you will not see theirs. They are not notified. You can unblock them in Settings."
+          footer={
+            <>
+              <button type="button" className="sinc-btn sinc-btn-ghost" onClick={() => setConfirmBlock(false)}>Cancel</button>
+              <button type="button" className="sinc-btn sinc-btn-danger" onClick={handleBlock}>Block</button>
+            </>
+          }
+        >
+          {null}
+        </Dialog>
         {/* 1. PINNED PROFILE HEADER */}
         <div
           className="profile-pinned-header-container"
@@ -695,6 +741,8 @@ export default function Profile({
             onAccept={handleAccept}
             onReject={handleReject}
             onUnblock={handleUnblock}
+            onReport={!isSelf && currentUser?.id ? () => setShowReport(true) : undefined}
+            onBlock={!isSelf && currentUser?.id ? () => setConfirmBlock(true) : undefined}
             onStartChat={handleStartChat}
             onOpenEdit={() => setIsWizardOpen(true)}
             onOpenCreatePost={() => onOpenCreatePost ? onOpenCreatePost() : setShowCreatePostModal(true)}

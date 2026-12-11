@@ -43,6 +43,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
+import DeleteAccountCard from '../components/settings/DeleteAccountCard';
 
 export interface SettingsProps {
   currentUser?: any;
@@ -910,6 +911,8 @@ export default function Settings({
                   </div>
                 </div>
               </div>
+
+              <DeleteAccountCard />
             </div>
           )}
 

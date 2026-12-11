@@ -20,8 +20,12 @@ import {
   CheckCircle2,
   AlertCircle,
   MoreHorizontal,
-  Copy
+  Copy,
+  Flag
 } from 'lucide-react';
+import ReportDialog from '../components/moderation/ReportDialog';
+import { blockUser } from '../lib/blockService';
+import { showToastSuccess, showToastError } from '../context/ToastContext';
 
 export interface FeedProps {
   selectedFeedCategory?: string;
@@ -80,6 +84,7 @@ export default function Feed({
   const [insightsPost, setInsightsPost] = useState<FormattedPost | null>(null);
   const [activeMenuPostId, setActiveMenuPostId] = useState<string | null>(null);
   const [copiedPostId, setCopiedPostId] = useState<string | null>(null);
+  const [reportTarget, setReportTarget] = useState<{ postId: string; authorId: string; authorName: string } | null>(null);
   const postRefs = useRef<Record<string, HTMLElement | null>>({});
   const categoryScrollRef = useRef<HTMLDivElement | null>(null);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
@@ -486,6 +491,20 @@ export default function Feed({
                                 <span>Post Insights</span>
                               </button>
                             )}
+
+                            {!isOwner && currentUser?.id && (
+                              <button
+                                type="button"
+                                className="dropdown-item"
+                                onClick={() => {
+                                  setActiveMenuPostId(null);
+                                  setReportTarget({ postId: post.id, authorId: post.user_id || post.author_id, authorName: post.author || 'this member' });
+                                }}
+                              >
+                                <Flag size={14} />
+                                <span>Report post</span>
+                              </button>
+                            )}
                           </div>
                         )}
                       </div>
@@ -592,6 +611,29 @@ export default function Feed({
             </div>
           )}
         </div>
+
+        {reportTarget && (
+          <ReportDialog
+            open
+            targetType="post"
+            targetId={reportTarget.postId}
+            authorName={reportTarget.authorName}
+            onClose={() => setReportTarget(null)}
+            onBlockAuthor={
+              currentUser?.id && reportTarget.authorId
+                ? async () => {
+                    const res = await blockUser(currentUser.id, reportTarget.authorId);
+                    if (res.success) {
+                      setPosts((prev) => prev.filter((p) => (p.user_id || p.author_id) !== reportTarget.authorId));
+                      showToastSuccess(`${reportTarget.authorName} is blocked`);
+                    } else {
+                      showToastError(res.error || 'Could not block this member');
+                    }
+                  }
+                : undefined
+            }
+          />
+        )}
 
         {/* Dedicated Post Insights Modal (Owner-Only) */}
         {insightsPost && currentUser && (

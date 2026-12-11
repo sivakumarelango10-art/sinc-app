@@ -12,6 +12,7 @@ import {
   PostInteractionSummary
 } from '../lib/postInteractionService';
 import InAppShareModal from './InAppShareModal';
+import ReportDialog from './moderation/ReportDialog';
 import PostLikersModal from './PostLikersModal';
 import { useToast } from '../context/ToastContext';
 
@@ -46,6 +47,7 @@ export default function PostCardInteractions({
   const [likeCount, setLikeCount] = useState<number>(initialSummary?.likeCount ?? post?.likes_count ?? 0);
   const [commentCount, setCommentCount] = useState<number>(initialSummary?.commentCount ?? post?.comments_count ?? 0);
   const [shareCount, setShareCount] = useState<number>(initialSummary?.shareCount ?? 0);
+  const [reportCommentId, setReportCommentId] = useState<string | null>(null);
   const [saveCount, setSaveCount] = useState<number>(initialSummary?.saveCount ?? 0);
   const [isLiked, setIsLiked] = useState<boolean>(initialSummary?.likedByMe ?? false);
   const [isSaved, setIsSaved] = useState<boolean>(initialSummary?.savedByMe ?? false);
@@ -450,6 +452,16 @@ export default function PostCardInteractions({
                         ✕
                       </button>
                     )}
+                    {!isAuthor && currentUser?.id && (
+                      <button
+                        type="button"
+                        className="sinc-inline-action"
+                        onClick={() => setReportCommentId(c.id)}
+                        aria-label={`Report comment by ${c.profile?.name || 'this member'}`}
+                      >
+                        Report
+                      </button>
+                    )}
                   </div>
                 );
               })}
@@ -494,6 +506,10 @@ export default function PostCardInteractions({
             </button>
           </form>
         </div>
+      )}
+
+      {reportCommentId && (
+        <ReportDialog open targetType="comment" targetId={reportCommentId} onClose={() => setReportCommentId(null)} />
       )}
 
       {/* In-App Share Modal */}

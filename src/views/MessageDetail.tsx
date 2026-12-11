@@ -7,6 +7,7 @@ import { useAuth } from '../context/AuthContext';
 
 import { markConversationAsRead } from '../messaging/services/conversationService';
 import { getPostById, FormattedPost } from '../lib/postService';
+import ReportDialog from '../components/moderation/ReportDialog';
 
 interface SharedPostCardProps {
   postId: string;
@@ -174,6 +175,7 @@ function MessageDetailBody({ conversation, onBack, onNavigateToPostView }: Messa
   }, [conversationId, currentUserId]);
 
   const initialOtherUser = conversation?.otherUser || {};
+  const [reportMessageId, setReportMessageId] = useState<string | null>(null);
   const [resolvedProfile, setResolvedProfile] = useState<any>(
     initialOtherUser.name && initialOtherUser.name !== 'User' ? initialOtherUser : null
   );
@@ -401,7 +403,17 @@ function MessageDetailBody({ conversation, onBack, onNavigateToPostView }: Messa
                         : 'Just now'}
                     </span>
                     {msg.type === 'sent' && (
-                      <span style={{ fontSize: '11px', fontWeight: 700 }}>✓✓</span>
+                      <span style={{ fontSize: '11px', fontWeight: 700 }} aria-label="Sent">✓</span>
+                    )}
+                    {msg.type === 'received' && /^[0-9a-f-]{36}$/i.test(String(msg.id)) && (
+                      <button
+                        type="button"
+                        className="sinc-inline-action"
+                        onClick={() => setReportMessageId(msg.id)}
+                        aria-label="Report message"
+                      >
+                        Report
+                      </button>
                     )}
                   </div>
                 </div>
@@ -435,6 +447,9 @@ function MessageDetailBody({ conversation, onBack, onNavigateToPostView }: Messa
           onChangeText={(val) => setTyping(val.length > 0)}
         />
       </div>
+      {reportMessageId && (
+        <ReportDialog open targetType="message" targetId={reportMessageId} onClose={() => setReportMessageId(null)} />
+      )}
     </div>
   );
 }
