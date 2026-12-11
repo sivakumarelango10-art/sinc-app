@@ -3,6 +3,7 @@ export * from './validation/content';
 export * from './catalog/domains';
 export * from './catalog/reports';
 export * from './catalog/stories';
+export * from './brand';
 export * from './format';
 export * as designTokens from './tokens/tokens';
 export { contrastRatio } from './tokens/contrast';

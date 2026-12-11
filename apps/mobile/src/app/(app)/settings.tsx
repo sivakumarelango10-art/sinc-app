@@ -3,7 +3,7 @@ import { Alert, Linking, ScrollView, View } from 'react-native';
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { AppText, Avatar, ListGroup, ListRow } from '@/components/ui';
-import { BrandMark } from '@/components/BrandMark';
+import { BrandLogo } from '@/components/BrandLogo';
 import { useAuth } from '@/providers/AuthProvider';
 import { useAppearance, type AppearancePreference } from '@/providers/AppearanceProvider';
 import { env } from '@/lib/env';
@@ -68,7 +68,7 @@ export default function Settings() {
       </ListGroup>
 
       <View style={{ alignItems: 'center', gap: t.space[2], opacity: 0.8 }}>
-        <BrandMark size={22} />
+        <BrandLogo size={22} />
         <AppText variant="caption" tone="muted">
           Version {Constants.expoConfig?.version ?? '—'}
         </AppText>

@@ -69,13 +69,16 @@
   object-fit: contain;
   user-select: none;
 }
-.sinc-logo-emblem { display: block; flex-shrink: 0; }
-.sinc-logo-wordmark { position: relative; display: block; flex-shrink: 0; }
-/* Exactly one wordmark is visible. These selectors must outrank `.sinc-logo picture` above. */
-.sinc-logo .sinc-logo-wordmark--on-light { display: none; }
-.sinc-logo .sinc-logo-wordmark--on-dark { display: block; }
-[data-theme='light'] .sinc-logo .sinc-logo-wordmark--on-light { display: block; }
-[data-theme='light'] .sinc-logo .sinc-logo-wordmark--on-dark { display: none; }
+.sinc-logo-mark { display: block; flex-shrink: 0; }
+/* Wordmark: brand typeface, theme text colour, so it reads on light and dark surfaces alike. */
+.sinc-logo-wordmark {
+  display: block;
+  flex-shrink: 0;
+  line-height: 1;
+  font-family: var(--font-jakarta, 'Plus Jakarta Sans'), system-ui, sans-serif;
+  color: var(--sinc-text-primary);
+  white-space: nowrap;
+}
 
 /* 4. Header ---------------------------------------------------------------- */
 .sinc-app-shell .top-header {

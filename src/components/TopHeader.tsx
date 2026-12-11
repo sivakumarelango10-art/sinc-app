@@ -13,7 +13,7 @@ import {
   PanelLeftOpen
 } from 'lucide-react';
 import Link from 'next/link';
-import SincLogo from './common/SincLogo';
+import BrandLogo from './brand/BrandLogo';
 
 export interface TopHeaderProps {
   activeTab?: string;
@@ -115,7 +115,7 @@ export default function TopHeader({
           onClick={(e) => { e.preventDefault(); onSelectTab('home'); }}
           aria-label="SINC home"
         >
-          <SincLogo variant="lockup" size={34} alt="SINC" className="topheader-logo" />
+          <BrandLogo variant="lockup" size={34} className="topheader-logo" />
         </Link>
       </div>
 

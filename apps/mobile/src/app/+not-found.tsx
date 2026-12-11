@@ -1,7 +1,7 @@
 import { Stack, router } from 'expo-router';
 import { View } from 'react-native';
 import { AppText, Button } from '@/components/ui';
-import { BrandMark } from '@/components/BrandMark';
+import { BrandLogo } from '@/components/BrandLogo';
 import { useTheme } from '@/theme';
 
 export default function NotFound() {
@@ -9,7 +9,7 @@ export default function NotFound() {
   return (
     <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: t.space[4], backgroundColor: t.c.bgApp, padding: t.space[6] }}>
       <Stack.Screen options={{ title: 'Not found' }} />
-      <BrandMark size={40} wordmark={false} />
+      <BrandLogo size={40} wordmark={false} />
       <View style={{ alignItems: 'center', gap: t.space[1] }}>
         <AppText variant="title2" style={{ textAlign: 'center' }}>
           This page doesn't exist

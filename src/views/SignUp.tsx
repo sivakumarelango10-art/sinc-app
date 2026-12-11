@@ -4,7 +4,7 @@ import AuthInput from '../components/AuthInput';
 import PasswordInput from '../components/PasswordInput';
 import AuthButton from '../components/AuthButton';
 import GoogleSignInButton from '../components/GoogleSignInButton';
-import SincLogo from '../components/common/SincLogo';
+import BrandLogo from '../components/brand/BrandLogo';
 import { validatePassword, PASSWORD_POLICY_HINT } from '../lib/passwordPolicy';
 
 export default function SignUp() {
@@ -102,7 +102,7 @@ export default function SignUp() {
           <div className="sinc-welcome-emblem-wrap">
             <div className="sinc-welcome-emblem-glow" aria-hidden="true" />
             <div className="sinc-welcome-emblem">
-              <SincLogo size={80} alt="SINC Official Emblem" priority={true} />
+              <BrandLogo size={80} alt="SINC" priority={true} />
             </div>
           </div>
           <h1 className="sinc-welcome-title">SINC</h1>

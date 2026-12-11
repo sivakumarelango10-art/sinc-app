@@ -2,7 +2,7 @@ import React from 'react';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from './ui';
-import { BrandMark } from './BrandMark';
+import { BrandLogo } from './BrandLogo';
 import { contentFrame, useTheme } from '@/theme';
 
 /**
@@ -17,7 +17,7 @@ export function ScreenHeader({ title, subtitle, right, brand = false, children }
       <View style={{ ...contentFrame, paddingHorizontal: t.space[4], paddingBottom: t.space[3], minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: t.space[3] }}>
         <View style={{ flex: 1, minWidth: 0 }}>
           {brand ? (
-            <BrandMark size={30} />
+            <BrandLogo size={30} />
           ) : (
             <>
               <AppText variant="title1" accessibilityRole="header" numberOfLines={1}>

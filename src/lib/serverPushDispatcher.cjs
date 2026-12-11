@@ -197,8 +197,9 @@ async function sendPushNotification({
   const payload = JSON.stringify({
     title: title || 'SINC Notification',
     body: message || 'You have a new update on SINC.',
-    icon: '/images/sinc-official-logo-transparent.png',
-    badge: '/images/sinc-official-logo-transparent.png',
+    // Keep in step with BRAND.web in packages/shared/src/brand.ts (this file is plain CommonJS).
+    icon: '/brand/icon-192.png',
+    badge: '/brand/favicon-48.png',
     data: {
       url: url || '/notifications',
       entityType: entityType || null,

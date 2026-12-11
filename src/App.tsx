@@ -7,7 +7,7 @@ import TopHeader from './components/TopHeader';
 import SidebarNavigation from './components/SidebarNavigation';
 import DomainShortcutRail from './components/DomainShortcutRail';
 import BottomNav from './components/BottomNav';
-import SincLogo from './components/common/SincLogo';
+import BrandLogo from './components/brand/BrandLogo';
 import SincIntro from './components/common/SincIntro';
 import ErrorBoundary from './components/common/ErrorBoundary';
 
@@ -401,7 +401,7 @@ export function MainAppContent() {
       return (
         <div className="app-shell" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'var(--bg-app, #080E18)', padding: '24px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '20px', maxWidth: '420px', textAlign: 'center' }}>
-            <SincLogo size={72} alt="SINC Logo" priority={true} />
+            <BrandLogo size={72} alt="SINC" priority={true} />
             <div style={{ color: '#f8fafc', fontSize: '18px', fontWeight: 600 }}>Connection taking longer than expected</div>
             <div style={{ color: '#94a3b8', fontSize: '14px', lineHeight: 1.5 }}>
               Initialization timed out. You can retry connecting or proceed directly to sign in.
@@ -450,7 +450,7 @@ export function MainAppContent() {
     return (
       <div className="app-shell" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'var(--bg-app, #080E18)' }}>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px' }}>
-          <SincLogo size={72} alt="SINC Logo" priority={true} />
+          <BrandLogo size={72} alt="SINC" priority={true} />
         </div>
       </div>
     );
@@ -489,7 +489,7 @@ export function MainAppContent() {
   }
 
   // 4. LOGO_ANIMATION state (POST_LOGIN_LOGO or AUTHENTICATED_ENTRY_LOGO)
-  // Mutually exclusive: display ONLY the animated logo overlay. The static SincLogo is completely unmounted.
+  // Mutually exclusive: display ONLY the animated logo overlay. The static BrandLogo is completely unmounted.
   if (animState === 'POST_LOGIN_LOGO' || animState === 'AUTHENTICATED_ENTRY_LOGO') {
     return (
       <div

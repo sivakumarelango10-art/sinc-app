@@ -9,6 +9,7 @@ import '../styles/stories.css';
 import QueryProvider from '@/providers/QueryProvider';
 import { AuthProvider } from '@/context/AuthContext';
 import { ThemeProvider } from '@/context/ThemeContext';
+import { BRAND } from '@sinc/shared';
 import { ToastProvider } from '@/context/ToastContext';
 import SocketInitializer from '@/components/common/SocketInitializer';
 import ErrorBoundary from '@/components/common/ErrorBoundary';
@@ -22,36 +23,36 @@ const jakarta = Plus_Jakarta_Sans({
   variable: '--font-jakarta',
 });
 
-const description =
-  'SINC is the Society for Innovation, Network & Collaboration: a professional network where builders, designers and researchers share work, join domain communities and message each other.';
+const description = BRAND.description;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: {
-    default: 'SINC — Society for Innovation, Network & Collaboration',
-    template: '%s · SINC',
+    default: `${BRAND.name} — ${BRAND.fullName}`,
+    template: `%s · ${BRAND.name}`,
   },
   description,
-  applicationName: 'SINC',
+  applicationName: BRAND.name,
   icons: {
     icon: [
-      { url: '/brand/favicon-32.png', sizes: '32x32', type: 'image/png' },
-      { url: '/brand/favicon-48.png', sizes: '48x48', type: 'image/png' },
+      { url: BRAND.web.favicon32, sizes: '32x32', type: 'image/png' },
+      { url: BRAND.web.favicon48, sizes: '48x48', type: 'image/png' },
     ],
-    apple: { url: '/brand/apple-touch-icon.png', sizes: '180x180' },
+    apple: { url: BRAND.web.appleTouchIcon, sizes: '180x180' },
   },
   manifest: '/manifest.webmanifest',
   openGraph: {
     type: 'website',
-    siteName: 'SINC',
-    title: 'SINC — Where ambition finds its people',
+    siteName: BRAND.name,
+    title: `${BRAND.name} — ${BRAND.tagline}`,
     description,
-    images: [{ url: '/images/sinc-corporate-logo.png', width: 1254, height: 1254, alt: 'SINC emblem' }],
+    images: [{ ...BRAND.web.ogImage, alt: `${BRAND.name} logo` }],
   },
   twitter: {
-    card: 'summary',
-    title: 'SINC — Where ambition finds its people',
+    card: 'summary_large_image',
+    title: `${BRAND.name} — ${BRAND.tagline}`,
     description,
+    images: [BRAND.web.ogImage.url],
   },
   robots: { index: true, follow: true },
 };

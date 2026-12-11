@@ -3,6 +3,7 @@ import { FlatList, RefreshControl, View } from 'react-native';
 import { router } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Image } from 'expo-image';
+import { brandMark } from '@/brand';
 import { Ionicons } from '@expo/vector-icons';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { compactNumber } from '@sinc/shared';
@@ -130,7 +131,7 @@ export function ProfileView({ userId, coverActions, topInset = 0 }: { userId: st
     <View style={{ marginBottom: t.space[3] }}>
       <LinearGradient colors={t.x.heroGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ height: 150 + topInset, justifyContent: 'flex-end', overflow: 'hidden' }}>
         {/* Official emblem as a faint watermark: square box, contentFit contain, so it is never stretched. */}
-        <Image source={require('../../assets/logo.png')} contentFit="contain" accessible={false} pointerEvents="none" style={{ position: 'absolute', right: -36, bottom: -44, width: 190, height: 190, opacity: 0.16 }} />
+        <Image source={brandMark} contentFit="contain" accessible={false} pointerEvents="none" style={{ position: 'absolute', right: -36, bottom: -44, width: 190, height: 190, opacity: 0.16 }} />
         {coverActions ? <View style={{ position: 'absolute', top: topInset + t.space[3], right: t.space[4], flexDirection: 'row', gap: t.space[2] }}>{coverActions}</View> : null}
       </LinearGradient>
 

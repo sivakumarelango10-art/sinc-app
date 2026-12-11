@@ -3,7 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import AuthInput from '../components/AuthInput';
 import PasswordInput from '../components/PasswordInput';
 import AuthButton from '../components/AuthButton';
-import SincLogo from '../components/common/SincLogo';
+import BrandLogo from '../components/brand/BrandLogo';
 import { validatePassword, PASSWORD_POLICY_HINT } from '../lib/passwordPolicy';
 
 export default function ForgotPassword() {
@@ -114,7 +114,7 @@ export default function ForgotPassword() {
         <div className="sinc-welcome-emblem-wrap" style={{ marginBottom: '16px' }}>
           <div className="sinc-welcome-emblem-glow" aria-hidden="true" />
           <div className="sinc-welcome-emblem">
-            <SincLogo size={80} alt="SINC Official Emblem" priority={true} />
+            <BrandLogo size={80} alt="SINC" priority={true} />
           </div>
         </div>
 

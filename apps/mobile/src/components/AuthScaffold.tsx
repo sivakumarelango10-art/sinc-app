@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { Image } from 'expo-image';
+import { brandMark } from '@/brand';
 import { LinearGradient } from 'expo-linear-gradient';
 import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -40,7 +41,7 @@ function Emblem() {
           glow,
         ]}
       />
-      <Image source={require('../../assets/logo.png')} style={{ width: 84, height: 84 }} contentFit="contain" accessibilityLabel="SINC logo" />
+      <Image source={brandMark} style={{ width: 84, height: 84 }} contentFit="contain" accessibilityLabel="SINC logo" />
     </View>
   );
 }
