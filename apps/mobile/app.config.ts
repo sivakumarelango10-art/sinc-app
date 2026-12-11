@@ -19,7 +19,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   scheme: 'sinc',
   userInterfaceStyle: 'automatic',
   icon: './assets/icon.png',
-  newArchEnabled: true,
+  // The New Architecture is the only architecture from SDK 55 onward.
   ios: {
     bundleIdentifier: IOS_BUNDLE_ID,
     supportsTablet: true,
@@ -34,7 +34,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       foregroundImage: './assets/adaptive-icon.png',
       backgroundColor: '#070C15',
     },
-    edgeToEdgeEnabled: true,
+    // Edge-to-edge is always on from SDK 54 / Android 16; no flag needed.
     // Only what the app actually uses. No location, contacts, camera or microphone.
     permissions: [],
     blockedPermissions: ['android.permission.RECORD_AUDIO'],

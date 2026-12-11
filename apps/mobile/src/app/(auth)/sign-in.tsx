@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { TextInput, View } from 'react-native';
+import { View, type TextInputInstance } from 'react-native';
 import { Link } from 'expo-router';
 import { fieldErrors, signInSchema } from '@sinc/shared';
 import { AuthScaffold } from '@/components/AuthScaffold';
@@ -14,7 +14,7 @@ export default function SignIn() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const passwordRef = useRef<TextInput>(null);
+  const passwordRef = useRef<TextInputInstance>(null);
 
   async function submit() {
     setFormError(null);

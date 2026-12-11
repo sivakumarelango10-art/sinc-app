@@ -27,7 +27,7 @@ export default function Messages() {
           data={q.data}
           keyExtractor={(c) => c.id}
           ItemSeparatorComponent={() => <Divider inset={76} />}
-          refreshControl={<RefreshControl refreshing={q.isRefetching} onRefresh={() => q.refetch()} tintColor={t.c.brandBright} />}
+          refreshControl={<RefreshControl refreshing={q.isRefetching} onRefresh={() => { void q.refetch(); }} tintColor={t.c.brandBright} />}
           contentContainerStyle={{ flexGrow: 1 }}
           renderItem={({ item }) => {
             const mine = item.lastMessage?.sender_id === user?.id;

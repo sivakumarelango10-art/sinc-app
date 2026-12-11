@@ -64,10 +64,10 @@ export default function HomeFeed() {
           keyExtractor={(p) => p.id}
           renderItem={renderItem}
           contentContainerStyle={{ padding: t.space[4], paddingTop: 0, gap: t.space[3], flexGrow: 1 }}
-          refreshControl={<RefreshControl refreshing={feed.isRefetching && !feed.isFetchingNextPage} onRefresh={() => feed.refetch()} tintColor={t.c.brandBright} />}
+          refreshControl={<RefreshControl refreshing={feed.isRefetching && !feed.isFetchingNextPage} onRefresh={() => { void feed.refetch(); }} tintColor={t.c.brandBright} />}
           onEndReachedThreshold={0.4}
           onEndReached={() => feed.hasNextPage && !feed.isFetchingNextPage && feed.fetchNextPage()}
-          ListFooterComponent={feed.isFetchingNextPage ? <LoadingState label="Loading more" /> : null}
+          ListFooterComponent={feed.isFetchingNextPage ? <LoadingState label="Loading more" /> : undefined}
           ListEmptyComponent={
             <EmptyState
               icon="newspaper-outline"

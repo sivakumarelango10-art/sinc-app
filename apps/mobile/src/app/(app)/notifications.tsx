@@ -36,7 +36,7 @@ export default function Notifications() {
       keyExtractor={(n) => n.id}
       ItemSeparatorComponent={() => <Divider inset={68} />}
       contentContainerStyle={{ flexGrow: 1 }}
-      refreshControl={<RefreshControl refreshing={q.isRefetching} onRefresh={() => q.refetch()} tintColor={t.c.brandBright} />}
+      refreshControl={<RefreshControl refreshing={q.isRefetching} onRefresh={() => { void q.refetch(); }} tintColor={t.c.brandBright} />}
       renderItem={({ item }) => (
         <View style={{ flexDirection: 'row', gap: t.space[3], padding: t.space[4], backgroundColor: item.is_read ? 'transparent' : t.c.brandSurface }} accessible accessibilityLabel={`${item.title}. ${item.message}. ${relativeTime(item.created_at)}`}>
           <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: t.c.bgCard, alignItems: 'center', justifyContent: 'center' }}>

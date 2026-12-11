@@ -12,6 +12,7 @@ import {
   View,
   type PressableProps,
   type StyleProp,
+  type TextInputInstance,
   type TextInputProps,
   type TextProps,
   type TextStyle,
@@ -41,8 +42,7 @@ export function AppText({
     success: t.c.success,
     onBrand: t.c.textOnBrand,
   }[tone];
-  const base: TextStyle = { ...textStyle(variant), color };
-  if (variant === 'overline') base.textTransform = 'uppercase';
+  const base: TextStyle = { ...textStyle(variant), color, ...(variant === 'overline' ? { textTransform: 'uppercase' as const } : null) };
   return <Text maxFontSizeMultiplier={1.6} {...rest} style={[base, style]} />;
 }
 
@@ -117,7 +117,7 @@ export function Button({
   );
 }
 
-export const TextField = forwardRef<TextInput, TextInputProps & { label: string; error?: string; hint?: string; secureToggle?: boolean }>(
+export const TextField = forwardRef<TextInputInstance, TextInputProps & { label: string; error?: string; hint?: string; secureToggle?: boolean }>(
   function TextField({ label, error, hint, secureToggle, secureTextEntry, style, ...rest }, ref) {
     const t = useTheme();
     const [focused, setFocused] = useState(false);
