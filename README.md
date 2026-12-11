@@ -15,8 +15,8 @@ Android and iOS apps, all on one Supabase backend.
 
 ```bash
 npm ci
-npm run db:start          # local Supabase in Docker (ports 563xx) with sample accounts
 cp .env.example .env.local  # put in the local API URL and anon key from `npx supabase status`
+npm run db:start && npm run db:seed   # local Supabase (ports 563xx) + sample accounts
 npm run dev               # http://localhost:3000
 ```
 
@@ -44,7 +44,7 @@ CI (`.github/workflows/ci.yml`) runs the web checks and build, plus the mobile t
 src/                 Web app (App Router in src/app, screens in src/views)
 apps/mobile/         Expo app for Android and iOS
 packages/shared/     Code shared by both apps
-supabase/            Migrations (schema owner), config, seed, Edge Function
+supabase/            Migrations (schema owner), config, Edge Functions
 backend/             Socket.IO gateway (optional), legacy NestJS API (unused by clients)
 tests/               unit, db, integration and e2e scripts
 docs/                Documentation (below)

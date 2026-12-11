@@ -2,16 +2,9 @@
 // Supabase stack as a freshly signed-up test user, so a wrong column or FK embed name fails here
 // instead of in the app. Usage: npm run test:db  (requires `npm run db:start`).
 import { readFileSync } from 'node:fs';
-import { execSync } from 'node:child_process';
-import { createClient } from '@supabase/supabase-js';
+import { adminClient, ensureUser, getLocalStack, signedInClient } from '../../scripts/local-supabase.mjs';
 
-const status = JSON.parse(execSync('npx supabase status -o json', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }));
-const url = status.API_URL;
-const anon = status.ANON_KEY || status.PUBLISHABLE_KEY;
-if (!url || !anon || !/127\.0\.0\.1|localhost/.test(url)) {
-  console.error('Local Supabase stack not found; refusing to run against a non-local URL.');
-  process.exit(1);
-}
+const stack = getLocalStack();
 
 const files = ['apps/mobile/src/features/api.ts', 'apps/mobile/src/features/messaging.ts', 'apps/mobile/src/providers/AuthProvider.tsx'];
 const queries = [];
@@ -26,16 +19,9 @@ for (const f of files) {
   }
 }
 
-const supabase = createClient(url, anon, { auth: { persistSession: false } });
-// One reusable local-only QA account (no accumulation of users across runs).
-const email = 'qa-queries@sinc.test';
-const password = crypto.randomUUID();
-let { error: authError } = await supabase.auth.signInWithPassword({ email, password });
-if (authError) ({ error: authError } = await supabase.auth.signUp({ email, password, options: { data: { full_name: 'QA Query Check' } } }));
-if (authError) {
-  console.error('Sign-in / sign-up on the local stack failed:', authError.message);
-  process.exit(1);
-}
+// One local QA account; its password is random on every run and never stored.
+const qa = await ensureUser(adminClient(stack), 'qa-queries@sinc.test', 'QA Query Check');
+const supabase = await signedInClient(stack, 'qa-queries@sinc.test', qa.password);
 
 let failed = 0;
 for (const q of queries) {

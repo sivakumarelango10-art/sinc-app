@@ -71,14 +71,17 @@ Details and open items: `SECURITY-AUDIT.md`.
 ## Local workflow
 
 ```bash
-npm run db:start        # applies all migrations, then supabase/seed.sql (local sample accounts)
+npm run db:start        # applies all migrations
+npm run db:seed         # local sample accounts and posts (random password -> .env.local)
 npm run db:reset        # rebuild the local DB from scratch (local data only)
 npm run db:types        # regenerate packages/shared/src/types/database.ts
 npm run test:db         # RLS regression tests + mobile query validation against the local DB
 ```
 
-Seed accounts (local only): `ada@sinc.test`, `grace@sinc.test` and `linus@sinc.test`, password
-a password set locally. `supabase db push` never runs seed files.
+Seed accounts (local only): `ada@sinc.test`, `grace@sinc.test` and `linus@sinc.test`. `npm run db:seed`
+sets a new random password on every run and writes it to the gitignored `.env.local` as
+`SINC_SEED_PASSWORD`. Test scripts create their own accounts with random passwords through the
+local admin API (`scripts/local-supabase.mjs`), so no credential is stored in the repository.
 
 ## Writing a migration
 
