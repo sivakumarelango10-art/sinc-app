@@ -31,6 +31,7 @@ import { getEducationByUserId } from '../lib/educationService';
 import ProfileProjects from '../components/profile/ProfileProjects';
 import ProfileExperience from '../components/profile/ProfileExperience';
 import ProfileEducation from '../components/profile/ProfileEducation';
+import { categoryLabel } from '@sinc/shared';
 import { Lock, FileText, FolderGit2, Briefcase, GraduationCap, Info } from 'lucide-react';
 
 export interface ProfileProps {
@@ -869,9 +870,9 @@ export default function Profile({
                       return (
                         <div key={post.id} className="profile-post-item-card">
                           <div className="profile-post-item-top">
-                            <span className="profile-post-domain-badge">
-                              {post.domain_id || post.domain || 'Tech'}
-                            </span>
+                            {categoryLabel(post.domain_id || post.domain) && (
+                              <span className="profile-post-domain-badge">{categoryLabel(post.domain_id || post.domain)}</span>
+                            )}
                             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                               {isOwner && (
                                 <button

@@ -2,7 +2,7 @@ import { supabase, isSupabaseConfigured } from '../../lib/supabase';
 import type { Conversation, Message } from '@/types';
 
 // Shared local reactive state
-export let localConversations: Conversation[] = [
+export const localConversations: Conversation[] = [
   {
     id: 'c-u1-u6',
     type: 'direct',
@@ -58,7 +58,7 @@ export let localConversations: Conversation[] = [
   }
 ];
 
-export let localMessages: Record<string, Message[]> = {
+export const localMessages: Record<string, Message[]> = {
   '1': [
     { id: 'm-10', conversation_id: '1', sender_id: 'u2', text: 'Hi Alex, welcome to the platform!', type: 'received', created_at: new Date(Date.now() - 7200000).toISOString() },
     { id: 'm-11', conversation_id: '1', sender_id: 'u1', text: 'Thanks! Exciting to be here.', type: 'sent', created_at: new Date(Date.now() - 3600000).toISOString() }
@@ -79,7 +79,7 @@ export let localMessages: Record<string, Message[]> = {
   ]
 };
 
-export let localConversationMembers: Record<string, Record<string, { last_read_at: string }>> = {
+export const localConversationMembers: Record<string, Record<string, { last_read_at: string }>> = {
   'c-u1-u6': {
     'u1': { last_read_at: new Date(Date.now() - 300000).toISOString() },
     'u6': { last_read_at: new Date(Date.now() - 100000).toISOString() }
@@ -185,8 +185,8 @@ export const subscribeToRealtimeMessages = (
   onNewMessage?: (msg: any) => void
 ): (() => void) => {
   if (!conversationId) return () => {};
-  let userId = typeof currentUserId === 'string' ? currentUserId : null;
-  let callback = typeof currentUserId === 'function' ? currentUserId : onNewMessage;
+  const userId = typeof currentUserId === 'string' ? currentUserId : null;
+  const callback = typeof currentUserId === 'function' ? currentUserId : onNewMessage;
 
   if (isSupabaseConfigured && conversationId && !conversationId.startsWith('c-')) {
     try {

@@ -1,5 +1,4 @@
 import { supabase, isSupabaseConfigured } from '../../lib/supabase';
-import { users as mockUsers } from '../../data/mockData';
 import { notifyMessagingStateChange, localConversations, localMessages, localConversationMembers } from './realtimeService';
 import { checkBlockStatus } from '../../lib/blockService';
 
@@ -80,7 +79,7 @@ export const getConversations = async (currentUserId: string | null | undefined)
         );
 
         // 4. Fetch profiles for other users
-        let profilesMap = new Map<string, any>();
+        const profilesMap = new Map<string, any>();
         if (otherUserIds.length > 0) {
           const { data: profiles, error: profErr } = await supabase
             .from('profiles')
@@ -177,7 +176,7 @@ export const getConversations = async (currentUserId: string | null | undefined)
   return localConversations.map((c) => {
     const msgs = localMessages[c.id] || [];
     const lastMsg = msgs.length > 0 ? msgs[msgs.length - 1] : null;
-    const other: any = c.otherUser || mockUsers.find((u) => u.id !== currentUserId && c.members?.includes(u.id)) || {
+    const other: any = c.otherUser || {
       name: c.name || 'User',
       username: 'user'
     };
@@ -341,7 +340,7 @@ export const getOrCreateDirectConversation = async (
   );
 
   if (!existing) {
-    const targetInfo = targetUserObj || mockUsers.find((u) => u.id === targetUserId) || {
+    const targetInfo = targetUserObj || {
       id: targetUserId,
       name: 'User',
       username: 'user'

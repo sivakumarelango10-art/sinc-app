@@ -12,7 +12,7 @@ export interface ProfileItemUpdateModalProps {
   onSuccess?: (result: any) => void;
 }
 
-export default function ProfileItemUpdateModal({
+function ProfileItemUpdateModalBody({
   isOpen,
   onClose,
   itemType,
@@ -21,7 +21,6 @@ export default function ProfileItemUpdateModal({
   initialUpdate = null,
   onSuccess
 }: ProfileItemUpdateModalProps) {
-  if (!isOpen || !item) return null;
 
   const isEditing = Boolean(initialUpdate?.id);
   const details = extractItemDetails(itemType, item);
@@ -352,4 +351,10 @@ export default function ProfileItemUpdateModal({
       </div>
     </div>
   );
+}
+
+/** Renders nothing while closed; the body mounts fresh (with fresh state) on each open. */
+export default function ProfileItemUpdateModal(props: ProfileItemUpdateModalProps) {
+  if (!props.isOpen || !props.item) return null;
+  return <ProfileItemUpdateModalBody {...props} />;
 }

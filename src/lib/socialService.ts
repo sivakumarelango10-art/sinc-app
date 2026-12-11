@@ -1,5 +1,4 @@
 import { supabase, isSupabaseConfigured } from './supabase';
-import { users as mockUsers } from '../data/mockData';
 import { createNotification } from '../notifications/services/notificationService';
 import { checkBlockStatus, isBlockedSync } from './blockService';
 
@@ -27,7 +26,7 @@ let localFollowRequests: any[] = [
   { id: 'fr-3', follower_user_id: 'u1', following_user_id: 'u6', status: 'accepted', created_at: new Date().toISOString() }
 ];
 
-let localConversations: any[] = [
+const localConversations: any[] = [
   {
     id: 'c-u1-u6',
     members: ['u1', 'u6'],
@@ -78,7 +77,7 @@ let localConversations: any[] = [
   }
 ];
 
-let localMessages: Record<string, any[]> = {
+const localMessages: Record<string, any[]> = {
   '1': [
     { id: 'm-10', conversation_id: '1', sender_id: 'u2', text: 'Hi Alex, welcome to the platform!', type: 'received', created_at: new Date(Date.now() - 7200000).toISOString() },
     { id: 'm-11', conversation_id: '1', sender_id: 'u1', text: 'Thanks! Exciting to be here.', type: 'sent', created_at: new Date(Date.now() - 3600000).toISOString() }
@@ -154,20 +153,8 @@ export const searchProfiles = async (query: string = '', currentUserId: string =
     }
   }
 
-  // Fallback to mock users only if Supabase is unconfigured or in mock mode
-  const filteredMock = mockUsers.filter((u: any) => {
-    if (u.id === currentUserId) return false;
-    if (isBlockedSync(currentUserId, u.id)) return false;
-    if (!qClean) return true;
-    const matchName = u.name?.toLowerCase().includes(qClean);
-    const matchUsername = u.username?.toLowerCase().includes(qClean);
-    const matchRole = (u.role || u.profession || '').toLowerCase().includes(qClean);
-    const matchSkill = u.skills?.some((s: string) => s.toLowerCase().includes(qClean));
-    const matchDomain = u.domains?.some((d: string) => d.toLowerCase().includes(qClean));
-    return matchName || matchUsername || matchRole || matchSkill || matchDomain;
-  });
-
-  return filteredMock;
+  // No backend configured: return no results rather than inventing people.
+  return [];
 };
 
 // ==========================================
@@ -696,7 +683,7 @@ export const getOrCreateConversation = async (
   );
 
   if (!existing) {
-    const targetInfo = targetUserObj || mockUsers.find((u: any) => u.id === targetUserId) || {
+    const targetInfo = targetUserObj || {
       id: targetUserId,
       name: 'User',
       username: 'user',
@@ -760,7 +747,7 @@ export const getConversationsList = async (currentUserId: string = 'u1'): Promis
 
   // Local fallback
   return localConversations.map((c) => {
-    const other = c.otherUser || mockUsers.find((u: any) => u.id !== currentUserId && c.members?.includes(u.id)) || {
+    const other = c.otherUser || {
       name: c.name || 'User',
       username: 'user'
     };

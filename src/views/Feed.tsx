@@ -12,6 +12,7 @@ import UpdatesStories, { UpdateGroup } from '../components/UpdatesStories';
 import TrendingTopicsWidget from '../components/TrendingTopicsWidget';
 import WhoToFollowWidget, { WhoToFollowUser } from '../components/WhoToFollowWidget';
 import QuickPostComposer from '../components/QuickPostComposer';
+import { categoryLabel as topicLabel } from '@sinc/shared';
 import {
   Link as LinkIcon,
   BarChart2,
@@ -444,9 +445,9 @@ export default function Feed({
                     </div>
 
                     <div className="post-header-actions">
-                      <span className="post-domain-badge">
-                        {post.domain || 'Tech'}
-                      </span>
+                      {topicLabel(post.domain) && (
+                        <span className="post-domain-badge">{topicLabel(post.domain)}</span>
+                      )}
 
                       {/* Post Options Dropdown Menu */}
                       <div className="post-overflow-menu-wrapper">

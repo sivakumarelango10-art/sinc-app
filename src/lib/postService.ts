@@ -97,9 +97,9 @@ export const formatPostRow = (p: any, mediaRows: any[] = []): FormattedPost => {
     role: userProf.role || p.role || 'Member',
     avatar_url: userProf.avatar_url || p.avatar_url || p.avatarUrl || null,
     avatarUrl: userProf.avatar_url || p.avatar_url || p.avatarUrl || null,
-    domain: p.domain || p.domain_id || 'tech',
-    domain_id: p.domain || p.domain_id || 'tech',
-    title: p.title || p.content?.substring(0, 50) || 'Post',
+    domain: p.domain || p.domain_id || '',
+    domain_id: p.domain || p.domain_id || '',
+    title: p.title || '',
     content: p.content || '',
     post_type: computedPostType,
     mediaType: computedPostType,
@@ -272,7 +272,7 @@ export const createPost = async ({
   }
 
   // Step B: Upload media items (with progress reporting)
-  let uploadedMedia: any[] = [];
+  const uploadedMedia: any[] = [];
   if (mediaItems && mediaItems.length > 0) {
     const total = mediaItems.length;
     for (let i = 0; i < total; i++) {

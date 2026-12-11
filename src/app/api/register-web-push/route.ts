@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyServerAuth } from '@/lib/serverAuth';
+// The dispatcher is shared CommonJS (also used by Node test runners), so it is required, not imported.
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 const { registerLocalSubscription } = require('../../../lib/serverPushDispatcher.cjs');
 
 export async function POST(req: NextRequest) {

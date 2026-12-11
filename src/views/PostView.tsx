@@ -5,6 +5,7 @@ import PostCardInteractions from '../components/PostCardInteractions';
 import PostInsightsModal from '../components/PostInsightsModal';
 import PostMedia from '../components/PostMedia';
 import ProfileItemPostEmbed from '../components/profile/ProfileItemPostEmbed';
+import { categoryLabel } from '@sinc/shared';
 import { parseProfileItemRef } from '../lib/profileItemPostService';
 
 function formatTimeAgo(isoString?: string | null): string {
@@ -176,7 +177,7 @@ export default function PostView({ postId, initialPost = null, onBack, onNavigat
                   borderRadius: '10px'
                 }}
               >
-                {post.domain || 'tech'}
+                {categoryLabel(post.domain) ?? 'Post'}
               </span>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 {currentUser?.id && (post.user_id === currentUser.id || post.author_id === currentUser.id) && (

@@ -26,6 +26,12 @@
     "paths": {
       "@/*": [
         "./src/*"
+      ],
+      "@sinc/shared": [
+        "./packages/shared/src/index.ts"
+      ],
+      "@sinc/shared/*": [
+        "./packages/shared/src/*"
       ]
     },
     "strictNullChecks": true
@@ -35,11 +41,13 @@
     "src/**/*.ts",
     "src/**/*.tsx",
     ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts"
+    ".next/dev/types/**/*.ts",
+    "packages/shared/src/**/*.ts"
   ],
   "exclude": [
     "node_modules",
     "dist",
-    "frontend"
+    "frontend",
+    "apps"
   ]
 }

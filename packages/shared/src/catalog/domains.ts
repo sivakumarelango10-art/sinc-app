@@ -90,3 +90,8 @@ export function categoryForDomainValue(value?: string | null): FeedCategory | un
 export function getDomain(id: string): DomainDefinition | undefined {
   return DOMAINS.find((d) => d.id === id);
 }
+
+/** Display label for a stored `posts.domain` value, or null when the post has no known topic. */
+export function categoryLabel(value?: string | null): string | null {
+  return categoryForDomainValue(value)?.name ?? null;
+}

@@ -6,7 +6,13 @@ import DomainSearchResults from '../components/DomainSearchResults';
 import JobSearchResults from '../components/JobSearchResults';
 import EmptySearchState from '../components/EmptySearchState';
 
-import { domains as allDomains, opportunities as allOpportunities } from '../data/mockData';
+import { domains as allDomains } from '../data/mockData';
+import { categoryLabel } from '@sinc/shared';
+import type { OpportunityItem } from '../components/JobSearchResults';
+
+// Job listings have no backend table yet. Until one exists, the Jobs tab shows an honest
+// "coming soon" state instead of the fabricated listings it used to render.
+const allOpportunities: OpportunityItem[] = [];
 import { searchProfiles } from '../lib/socialService';
 import { getPostsByDomain, FormattedPost } from '../lib/postService';
 import { useAuth } from '../context/AuthContext';
@@ -235,11 +241,11 @@ export default function Search({ onSelectDomain, onSelectProfile, onNavigateToPo
                     onClick={() => onNavigateToPostView && onNavigateToPostView(post.id, { activeTab: 'search', initialPost: post })}
                   >
                     <div className="card-top-row">
-                      <span className="search-domain-tag">{post.domain || 'Tech'}</span>
+                      {categoryLabel(post.domain) && <span className="search-domain-tag">{categoryLabel(post.domain)}</span>}
                       <span className="post-time">{formatTimeAgo(post.created_at)}</span>
                     </div>
-                    <h4>{post.title}</h4>
-                    <p className="post-snippet">{post.content?.substring(0, 110)}...</p>
+                    {post.title && <h4>{post.title}</h4>}
+                    <p className="post-snippet">{post.content?.length > 110 ? `${post.content.substring(0, 110).trimEnd()}…` : post.content}</p>
                     <div className="card-footer-row">
                       <span className="post-author-name">By {post.author}</span>
                       <span className="card-explore-btn">View Post →</span>
@@ -331,11 +337,11 @@ export default function Search({ onSelectDomain, onSelectProfile, onNavigateToPo
               onClick={() => onNavigateToPostView && onNavigateToPostView(post.id, { activeTab: 'search', initialPost: post })}
             >
               <div className="card-top-row">
-                <span className="search-domain-tag">{post.domain || 'Tech'}</span>
+                {categoryLabel(post.domain) && <span className="search-domain-tag">{categoryLabel(post.domain)}</span>}
                 <span className="post-time">{formatTimeAgo(post.created_at)}</span>
               </div>
-              <h4>{post.title}</h4>
-              <p className="post-snippet">{post.content?.substring(0, 160)}...</p>
+              {post.title && <h4>{post.title}</h4>}
+              <p className="post-snippet">{post.content?.length > 160 ? `${post.content.substring(0, 160).trimEnd()}…` : post.content}</p>
               <div className="card-footer-row">
                 <span className="post-author-name">By {post.author}</span>
                 <span className="card-explore-btn">Open Post →</span>
@@ -362,6 +368,16 @@ export default function Search({ onSelectDomain, onSelectProfile, onNavigateToPo
     }
 
     if (searchMode === 'job') {
+      if (allOpportunities.length === 0) {
+        return (
+          <div className="sinc-empty-state" role="status">
+            <h3 className="sinc-empty-state-title">Job listings are coming soon</h3>
+            <p className="sinc-empty-state-body">
+              Opportunities are shared in each domain&rsquo;s <strong>Work &amp; Jobs</strong> channel for now.
+            </p>
+          </div>
+        );
+      }
       if (!searchQuery.trim()) {
         return (
           <JobSearchResults

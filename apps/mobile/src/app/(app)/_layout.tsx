@@ -1,0 +1,29 @@
+import { Stack } from 'expo-router';
+import { textStyle, useTheme } from '@/theme';
+
+export default function AppLayout() {
+  const t = useTheme();
+  return (
+    <Stack
+      screenOptions={{
+        headerStyle: { backgroundColor: t.c.bgSurface },
+        headerTintColor: t.name === 'dark' ? t.c.brandBright : t.c.brand,
+        headerTitleStyle: { ...textStyle('title3'), color: t.c.textPrimary },
+        headerShadowVisible: false,
+        contentStyle: { backgroundColor: t.c.bgApp },
+        headerBackButtonDisplayMode: 'minimal',
+      }}
+    >
+      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      <Stack.Screen name="compose" options={{ presentation: 'modal', title: 'New post' }} />
+      <Stack.Screen name="post/[id]" options={{ title: 'Post' }} />
+      <Stack.Screen name="user/[id]" options={{ title: 'Profile' }} />
+      <Stack.Screen name="conversation/[id]" options={{ title: 'Messages' }} />
+      <Stack.Screen name="domain/[domainId]/index" options={{ title: 'Domain' }} />
+      <Stack.Screen name="domain/[domainId]/[channelId]" options={{ title: 'Channel' }} />
+      <Stack.Screen name="notifications" options={{ title: 'Notifications' }} />
+      <Stack.Screen name="settings" options={{ title: 'Settings' }} />
+      <Stack.Screen name="edit-profile" options={{ presentation: 'modal', title: 'Edit profile' }} />
+    </Stack>
+  );
+}

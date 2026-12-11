@@ -1,6 +1,5 @@
 import { supabase, isSupabaseConfigured } from './supabase';
 import { createNotification } from '../notifications/services/notificationService';
-import { users as mockUsers } from '../data/mockData';
 import { getOrCreateDirectConversation } from '../messaging/services/conversationService';
 import { sendMessage } from '../messaging/services/messageService';
 
@@ -515,18 +514,6 @@ export const getAppProfiles = async (currentUserId: string, searchQuery: string 
       }
     } catch (e) {
       console.warn('[PostInteractionService] getAppProfiles exception:', e);
-    }
-  }
-
-  if (list.length === 0) {
-    list = mockUsers.filter((u) => u.id !== currentUserId);
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase().trim();
-      list = list.filter(
-        (u) =>
-          (u.name && u.name.toLowerCase().includes(q)) ||
-          (u.username && u.username.toLowerCase().includes(q))
-      );
     }
   }
 

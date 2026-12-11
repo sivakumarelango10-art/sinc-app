@@ -12,6 +12,7 @@
 
 import crypto from 'crypto';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
+import { createClient } from '@supabase/supabase-js';
 type JWTVerifyGetKey = ReturnType<typeof createRemoteJWKSet>;
 
 export type ServerAuthResult =
@@ -559,7 +560,6 @@ export function getServerSupabaseAdminClient(): any | null {
   }
 
   try {
-    const { createClient } = require('@supabase/supabase-js');
     cachedServerAdminClient = createClient(url.trim(), secretKey.trim(), {
       auth: {
         persistSession: false,

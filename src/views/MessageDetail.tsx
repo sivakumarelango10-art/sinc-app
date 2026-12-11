@@ -161,28 +161,9 @@ export interface MessageDetailProps {
   onNavigateToPostView?: (postId: string, options?: any) => void;
 }
 
-export default function MessageDetail({ conversation, onBack, onNavigateToPostView }: MessageDetailProps) {
+function MessageDetailBody({ conversation, onBack, onNavigateToPostView }: MessageDetailProps) {
   const { user } = useAuth();
   const currentUserId = user?.id;
-
-  if (conversation?.error) {
-    console.error('[CHAT ROUTE ERROR GUARD]', conversation.error);
-    return (
-      <div className="main-content">
-        <div className="content-card" style={{ padding: '24px' }}>
-          <button className="back-btn" onClick={onBack} style={{ marginBottom: '16px' }}>
-            Back
-          </button>
-          <div style={{ color: '#ef4444', fontWeight: 600, fontSize: '15px' }}>
-            Unable to open conversation
-          </div>
-          <div style={{ color: '#64748b', fontSize: '13px', marginTop: '8px' }}>
-            {conversation.error}
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   const conversationId = conversation?.id;
 
@@ -456,4 +437,28 @@ export default function MessageDetail({ conversation, onBack, onNavigateToPostVi
       </div>
     </div>
   );
+}
+
+/** Error guard lives outside the hook-using body so hooks always run in the same order. */
+export default function MessageDetail(props: MessageDetailProps) {
+  const { conversation, onBack } = props;
+  if (conversation?.error) {
+    console.error('[CHAT ROUTE ERROR GUARD]', conversation.error);
+    return (
+      <div className="main-content">
+        <div className="content-card" style={{ padding: '24px' }}>
+          <button className="back-btn" onClick={onBack} style={{ marginBottom: '16px' }}>
+            Back
+          </button>
+          <div style={{ color: '#ef4444', fontWeight: 600, fontSize: '15px' }}>
+            Unable to open conversation
+          </div>
+          <div style={{ color: '#64748b', fontSize: '13px', marginTop: '8px' }}>
+            {conversation.error}
+          </div>
+        </div>
+      </div>
+    );
+  }
+  return <MessageDetailBody {...props} />;
 }

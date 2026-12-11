@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { getSavedPosts } from '../lib/savedPostsService';
 import PostMedia from '../components/PostMedia';
 import PostCardInteractions from '../components/PostCardInteractions';
+import { categoryLabel } from '@sinc/shared';
 import PostInsightsModal from '../components/PostInsightsModal';
 
 export interface SavedPostsProps {
@@ -293,7 +294,7 @@ export default function SavedPosts({
                       borderRadius: '8px'
                     }}
                   >
-                    {post.domain_id || post.domain || 'Tech'}
+                    {categoryLabel(post.domain_id || post.domain) ?? 'Post'}
                   </span>
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>

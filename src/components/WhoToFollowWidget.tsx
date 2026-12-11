@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { isSupabaseConfigured } from '../lib/supabase';
-import { users as defaultUsers } from '../data/mockData';
 import { getBatchFollowStatuses, sendFollowRequest, searchProfiles } from '../lib/socialService';
 import { isBlockedSync } from '../lib/blockService';
 import { Users, UserPlus, Check, Clock } from 'lucide-react';
@@ -33,14 +32,7 @@ export default function WhoToFollowWidget({ onNavigateToProfile }: WhoToFollowWi
     async function loadCandidates() {
       let candidates: WhoToFollowUser[] = [];
 
-      if (!isSupabaseConfigured) {
-        // Pure local offline demo fallback only
-        candidates = defaultUsers.filter((u) => {
-          if (currentUserId && u.id === currentUserId) return false;
-          if (currentUserId && isBlockedSync(currentUserId, u.id)) return false;
-          return true;
-        });
-      } else {
+      if (isSupabaseConfigured) {
         // Production: fetch authoritative profiles from database with no mock fallback
         try {
           const liveProfiles = await searchProfiles('', currentUserId);

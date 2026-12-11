@@ -77,7 +77,7 @@ import { useConversations } from './messaging/hooks/useConversations';
 import { useNotifications } from './notifications/hooks/useNotifications';
 import { checkIsDomainMember } from './lib/domainUtils';
 import { getOrCreateDirectConversation, markConversationAsRead } from './messaging/services/conversationService';
-import { domains, users, FEED_CATEGORIES } from './data/mockData';
+import { domains, FEED_CATEGORIES } from './data/mockData';
 import { parseRoute, pushRoute, replaceRoute } from './lib/routeUtils';
 import { useToast } from './context/ToastContext';
 
@@ -268,12 +268,8 @@ export function MainAppContent() {
     return found ? { ...(selectedConversation as any), ...found } : selectedConversation;
   }, [conversations, selectedConversation]);
 
-  // Resolve active profile user by merging with mock data if available
-  const activeProfileUser = React.useMemo(() => {
-    if (!selectedProfileUser) return null;
-    const found = (users as any[]).find((u: any) => u.id === (selectedProfileUser as any)?.id);
-    return found ? { ...(selectedProfileUser as any), ...found } : selectedProfileUser;
-  }, [selectedProfileUser]);
+  // The profile view loads authoritative data itself; no demo-data merge.
+  const activeProfileUser = selectedProfileUser ?? null;
 
   const handleViewAllUpdates = (itemType: string, item: any) => {
     setActiveUpdatesContext({
@@ -801,7 +797,7 @@ export function MainAppContent() {
   const handleNotificationNavigate = (notif: any) => {
     if (!notif) return;
     if (notif.entity_type === 'user' || notif.type === 'follow_request' || notif.type === 'follow_accepted' || notif.type === 'view_profile') {
-      const targetUser = notif.actor || users.find((u) => u.id === notif.actor_id || u.id === notif.entity_id) || { id: notif.actor_id, name: 'User' };
+      const targetUser = notif.actor || { id: notif.actor_id, name: 'User' };
       setSelectedProfileUser(targetUser);
       setActiveTab('profile');
       setProfileSubView('view');
