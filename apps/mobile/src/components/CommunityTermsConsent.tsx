@@ -28,7 +28,8 @@ export function useCommunityTerms() {
       .select('community_terms_accepted_at')
       .eq('id', user.id)
       .maybeSingle()
-      .then(({ data }) => setNeeded(!(data as { community_terms_accepted_at?: string | null } | null)?.community_terms_accepted_at), () => setNeeded(true));
+      // Column missing (migration not deployed yet): skip the client step; the database enforces it once deployed.
+      .then(({ data, error }) => setNeeded(error ? false : !(data as { community_terms_accepted_at?: string | null } | null)?.community_terms_accepted_at), () => setNeeded(false));
   }, [user]);
 
   const record = async () => {

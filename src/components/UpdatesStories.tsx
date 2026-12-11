@@ -82,7 +82,9 @@ function StoryComposer({ open, onClose, onPosted }: { open: boolean; onClose: ()
       .select('community_terms_accepted_at')
       .eq('id', currentUser.id)
       .maybeSingle()
-      .then(({ data }) => setTermsNeeded(!(data as { community_terms_accepted_at?: string | null } | null)?.community_terms_accepted_at));
+      // If the column is not deployed yet (migration 20261211000008 pending), skip the client step;
+      // once it is deployed the database enforces acceptance for every story.
+      .then(({ data, error }) => setTermsNeeded(error ? false : !(data as { community_terms_accepted_at?: string | null } | null)?.community_terms_accepted_at));
   }, [open, currentUser?.id]);
 
   useEffect(() => {
