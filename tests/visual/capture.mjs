@@ -18,7 +18,8 @@ const BASE = arg('base', 'http://localhost:3100');
 if (!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE)) throw new Error('capture.mjs only runs against localhost');
 const OUT = arg('out', 'reports/visual/latest');
 const WIDTHS = arg('widths', '1920,1440,1280,1024,768,430,390,375,360').split(',').map(Number);
-const ONLY = arg('only', '');
+// Comma-separated route prefixes. In Git Bash set MSYS_NO_PATHCONV=1, or /login is rewritten to a Windows path.
+const ONLY = arg('only', '').split(',').filter(Boolean);
 
 const readEnv = (file) => (fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '');
 const envText = readEnv('.env') + '\n' + readEnv('.env.local');
@@ -81,9 +82,15 @@ for (const [auth, routes] of [[true, signedIn], [false, signedOut]]) {
       errors.push(`HTTP ${res.status()} ${u.pathname}${u.search.slice(0, 160)} ${detail}`);
     });
     for (const route of routes) {
-      if (ONLY && !route.startsWith(ONLY)) continue;
+      if (ONLY.length && !ONLY.some((o) => route.startsWith(o))) continue;
       errors.length = 0;
-      await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+      try {
+        await page.goto(BASE + route, { waitUntil: 'domcontentloaded', timeout: 45000 });
+      } catch (e) {
+        // Record the failure and keep going, so one slow page doesn't lose the whole run.
+        results.push({ route, width, landedOn: null, overflowX: 0, errors: [`navigation failed: ${e.message.split('\n')[0]}`] });
+        continue;
+      }
       await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
       await page.waitForTimeout(700);
       const m = await page.evaluate(() => ({

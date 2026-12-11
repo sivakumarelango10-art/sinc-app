@@ -24,13 +24,14 @@
     "test:perf": "node tests/performance/perf_remediation_runner.cjs",
     "test:socket": "node tests/unit/test_socket_gateway_security.cjs",
     "test:db": "node tests/db/run.mjs && node tests/db/mobile_queries.mjs && node tests/db/account_deletion.mjs",
-    "db:seed": "node scripts/seed-local.mjs"
+    "db:seed": "node scripts/seed-local.mjs",
+    "brand": "node scripts/generate-brand-assets.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
     "@tanstack/react-query": "^5.104.5",
-    "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "dotenv": "^16.6.1",
     "jose": "^6.2.13",
     "lucide-react": "^1.57.0",
     "next": "^16.5.1",

@@ -118,7 +118,7 @@ All public tables are protected by PostgreSQL Row Level Security:
 To audit the live Supabase database for any unprotected tables or overly permissive policies, run the read-only audit script in the Supabase SQL Editor:
 
 ```sql
--- Located at backend/database/rls-audit.sql (or supabase/rls-audit.sql)
+-- Located at supabase/rls-audit.sql
 ```
 
 The script reports:

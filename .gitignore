@@ -67,7 +67,8 @@ apps/mobile/ios/
 .claude/settings.local.json
 
 # Visual test screenshots (regenerate with tests/visual/capture.mjs)
-reports/visual/
+/reports/
+/tests/e2e/screenshots/
 
 # Vercel CLI link (local only)
 .vercel/
