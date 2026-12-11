@@ -8,6 +8,7 @@ import { PostCard } from './PostCard';
 import { fetchFollowCounts, fetchProfile, fetchUserPosts } from '@/features/api';
 import { getOrCreateDirectConversation } from '@/features/messaging';
 import { useAuth } from '@/providers/AuthProvider';
+import { useModeration } from '@/providers/ModerationProvider';
 import { usePostMutations } from '@/hooks/usePostMutations';
 import { friendlyError } from '@/lib/errors';
 import { useTheme } from '@/theme';
@@ -16,6 +17,7 @@ export function ProfileView({ userId, header }: { userId: string; header?: React
   const t = useTheme();
   const { user } = useAuth();
   const isMe = user?.id === userId;
+  const moderation = useModeration();
   const { toggleLike, toggleSave } = usePostMutations();
 
   const profile = useQuery({ queryKey: ['profile', userId], queryFn: () => fetchProfile(userId) });
@@ -68,7 +70,11 @@ export function ProfileView({ userId, header }: { userId: string; header?: React
               <Button title="Settings" variant="secondary" icon="settings-outline" style={{ flex: 1 }} onPress={() => router.push('/settings')} />
             </View>
           ) : (
-            <Button title="Message" icon="paper-plane-outline" loading={message.isPending} onPress={() => message.mutate()} />
+            <View style={{ flexDirection: 'row', gap: t.space[2] }}>
+              <Button title="Message" icon="paper-plane-outline" loading={message.isPending} onPress={() => message.mutate()} style={{ flex: 1 }} />
+              <Button title="Report" variant="secondary" icon="flag-outline" onPress={() => moderation.report({ type: 'profile', id: userId, authorId: userId, authorName: p.name })} accessibilityLabel={`Report ${p.name ?? 'this member'}`} />
+              <Button title="Block" variant="secondary" icon="ban-outline" onPress={() => moderation.block(userId, p.name)} accessibilityLabel={`Block ${p.name ?? 'this member'}`} />
+            </View>
           )}
           {message.isError ? <AppText tone="danger" variant="footnote">{friendlyError(message.error)}</AppText> : null}
           {p.skills && p.skills.length ? (

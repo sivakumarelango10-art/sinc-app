@@ -23,6 +23,7 @@ export default function AppLayout() {
       <Stack.Screen name="domain/[domainId]/[channelId]" options={{ title: 'Channel' }} />
       <Stack.Screen name="notifications" options={{ title: 'Notifications' }} />
       <Stack.Screen name="settings" options={{ title: 'Settings' }} />
+      <Stack.Screen name="delete-account" options={{ title: 'Delete account' }} />
       <Stack.Screen name="edit-profile" options={{ presentation: 'modal', title: 'Edit profile' }} />
     </Stack>
   );

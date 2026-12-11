@@ -1,5 +1,5 @@
 import React from 'react';
-import { FlatList, KeyboardAvoidingView, Platform, View } from 'react-native';
+import { FlatList, KeyboardAvoidingView, Platform, Pressable, View } from 'react-native';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useHeaderHeight } from '@react-navigation/elements';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -8,6 +8,7 @@ import { AppText, Avatar, EmptyState, ErrorState, LoadingState } from '@/compone
 import { Composer } from '@/components/Composer';
 import { fetchDomainMessages, sendDomainMessage } from '@/features/messaging';
 import { useAuth } from '@/providers/AuthProvider';
+import { useModeration } from '@/providers/ModerationProvider';
 import { useRealtimeInvalidate } from '@/hooks/useRealtimeInvalidate';
 import { friendlyError } from '@/lib/errors';
 import { useTheme } from '@/theme';
@@ -16,6 +17,7 @@ export default function DomainChannel() {
   const t = useTheme();
   const { domainId, channelId } = useLocalSearchParams<{ domainId: string; channelId: string }>();
   const { user } = useAuth();
+  const moderation = useModeration();
   const qc = useQueryClient();
   const headerHeight = useHeaderHeight();
   const key = ['domain-messages', domainId, channelId];
@@ -38,8 +40,17 @@ export default function DomainChannel() {
           data={q.data}
           keyExtractor={(m) => m.id}
           contentContainerStyle={{ padding: t.space[4], gap: t.space[4], flexGrow: 1 }}
-          renderItem={({ item }) => (
-            <View style={{ flexDirection: 'row', gap: t.space[3] }}>
+          renderItem={({ item }) => {
+            const canModerate = item.user_id !== user?.id;
+            const menu = () => moderation.openMenu({ type: 'domain_message', id: item.id, authorId: item.user_id, authorName: item.author?.name });
+            return (
+            <Pressable
+              onLongPress={canModerate ? menu : undefined}
+              delayLongPress={350}
+              accessibilityActions={canModerate ? [{ name: 'moderate', label: 'Report or block' }] : undefined}
+              onAccessibilityAction={canModerate ? (e) => e.nativeEvent.actionName === 'moderate' && menu() : undefined}
+              style={{ flexDirection: 'row', gap: t.space[3] }}
+            >
               <Avatar uri={item.author?.avatar_url} name={item.author?.name} size={36} />
               <View style={{ flex: 1, gap: 2 }}>
                 <View style={{ flexDirection: 'row', gap: t.space[2], alignItems: 'baseline' }}>
@@ -48,8 +59,9 @@ export default function DomainChannel() {
                 </View>
                 <AppText>{item.content}</AppText>
               </View>
-            </View>
-          )}
+            </Pressable>
+            );
+          }}
           ListEmptyComponent={<View style={{ transform: [{ scaleY: -1 }] }}><EmptyState icon="chatbubbles-outline" title="Start the conversation" body={channel?.description} /></View>}
         />
       )}

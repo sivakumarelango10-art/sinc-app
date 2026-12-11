@@ -14,6 +14,7 @@ import {
 } from '@expo-google-fonts/plus-jakarta-sans';
 import { AuthProvider, useAuth } from '@/providers/AuthProvider';
 import { QueryProvider } from '@/providers/QueryProvider';
+import { ModerationProvider } from '@/providers/ModerationProvider';
 import { useTheme } from '@/theme';
 import { ConfigMissing } from '@/components/ConfigMissing';
 import { env } from '@/lib/env';
@@ -68,7 +69,9 @@ export default function RootLayout() {
         {env.isConfigured ? (
           <QueryProvider>
             <AuthProvider>
-              <RootNavigator />
+              <ModerationProvider>
+                <RootNavigator />
+              </ModerationProvider>
             </AuthProvider>
           </QueryProvider>
         ) : (

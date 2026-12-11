@@ -8,6 +8,8 @@ import { categoryForDomainValue, compactNumber, relativeTime } from '@sinc/share
 import { AppText, Avatar, Card } from './ui';
 import { textStyle, useTheme } from '@/theme';
 import { firstImage, type FeedPost } from '@/features/api';
+import { useAuth } from '@/providers/AuthProvider';
+import { useModeration } from '@/providers/ModerationProvider';
 
 function Action({ icon, label, count, active, onPress, color }: { icon: keyof typeof Ionicons.glyphMap; label: string; count?: number; active?: boolean; onPress: () => void; color: string }) {
   const t = useTheme();
@@ -31,6 +33,9 @@ export const PostCard = memo(function PostCard({ post, onToggleLike, onToggleSav
   const category = categoryForDomainValue(post.domain);
   const image = firstImage(post.image_url);
   const brand = t.name === 'dark' ? t.c.brandBright : t.c.brand;
+  const { user } = useAuth();
+  const moderation = useModeration();
+  const isMine = !!user && post.user_id === user.id;
 
   return (
     <Card style={{ gap: t.space[3] }}>
@@ -51,6 +56,17 @@ export const PostCard = memo(function PostCard({ post, onToggleLike, onToggleSav
           <View style={{ paddingHorizontal: t.space[2], paddingVertical: 3, borderRadius: t.radius.full, backgroundColor: t.c.brandSurface }}>
             <AppText variant="caption" tone="brand">{category.name}</AppText>
           </View>
+        ) : null}
+        {!isMine ? (
+          <Pressable
+            onPress={() => moderation.openMenu({ type: 'post', id: post.id, authorId: post.user_id, authorName: post.author?.name })}
+            accessibilityRole="button"
+            accessibilityLabel="Post options"
+            hitSlop={8}
+            style={{ minWidth: t.touch.min, minHeight: t.touch.min, alignItems: 'center', justifyContent: 'center', marginRight: -t.space[2] }}
+          >
+            <Ionicons name="ellipsis-horizontal" size={20} color={t.c.textMuted} />
+          </Pressable>
         ) : null}
       </Pressable>
 

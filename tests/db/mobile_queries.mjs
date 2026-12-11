@@ -33,5 +33,24 @@ for (const q of queries) {
     console.log(`PASS ${q.table}: ${q.select.slice(0, 90)}`);
   }
 }
+// Writes used by apps/mobile/src/features/moderation.ts (same columns), then cleaned up.
+{
+  const admin = adminClient(stack);
+  const { data: me } = await supabase.auth.getUser();
+  const { data: target } = await admin.from('posts').select('id, user_id').neq('user_id', me.user.id).limit(1).maybeSingle();
+  if (target) {
+    const rep = await supabase.from('content_reports').insert({ target_type: 'post', target_id: target.id, reason: 'spam', details: null });
+    const blk = await supabase.from('blocked_users').insert({ blocker_user_id: me.user.id, blocked_user_id: target.user_id });
+    for (const [name, res] of [['content_reports insert', rep], ['blocked_users insert', blk]]) {
+      if (res.error && res.error.code !== '23505') { failed++; console.log(`FAIL ${name}: ${res.error.message}`); }
+      else console.log(`PASS ${name}`);
+    }
+    await admin.from('content_reports').delete().eq('reporter_id', me.user.id);
+    await admin.from('blocked_users').delete().eq('blocker_user_id', me.user.id);
+    queries.push({}, {});
+  } else {
+    console.log('SKIP moderation writes: no post by another member (run npm run db:seed)');
+  }
+}
 console.log(`${queries.length - failed}/${queries.length} mobile queries valid against the local schema`);
 process.exit(failed ? 1 : 0);

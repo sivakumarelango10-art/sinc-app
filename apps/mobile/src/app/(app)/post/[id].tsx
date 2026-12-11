@@ -1,5 +1,5 @@
 import React from 'react';
-import { FlatList, KeyboardAvoidingView, Platform, View } from 'react-native';
+import { FlatList, KeyboardAvoidingView, Platform, Pressable, View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { useHeaderHeight } from '@react-navigation/elements';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -9,6 +9,7 @@ import { PostCard } from '@/components/PostCard';
 import { Composer } from '@/components/Composer';
 import { addComment, fetchComments, fetchPost } from '@/features/api';
 import { useAuth } from '@/providers/AuthProvider';
+import { useModeration } from '@/providers/ModerationProvider';
 import { usePostMutations } from '@/hooks/usePostMutations';
 import { friendlyError } from '@/lib/errors';
 import { useTheme } from '@/theme';
@@ -17,6 +18,7 @@ export default function PostDetail() {
   const t = useTheme();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { user } = useAuth();
+  const moderation = useModeration();
   const qc = useQueryClient();
   const headerHeight = useHeaderHeight();
   const { toggleLike, toggleSave } = usePostMutations();
@@ -46,8 +48,17 @@ export default function PostDetail() {
             <AppText variant="overline" tone="muted">Comments</AppText>
           </View>
         }
-        renderItem={({ item }) => (
-          <View style={{ flexDirection: 'row', gap: t.space[3] }}>
+        renderItem={({ item }) => {
+          const canModerate = !!item.author?.id && item.author.id !== user?.id;
+          const menu = () => moderation.openMenu({ type: 'comment', id: item.id, authorId: item.author?.id, authorName: item.author?.name });
+          return (
+          <Pressable
+            onLongPress={canModerate ? menu : undefined}
+            delayLongPress={350}
+            accessibilityActions={canModerate ? [{ name: 'moderate', label: 'Report or block' }] : undefined}
+            onAccessibilityAction={canModerate ? (e) => e.nativeEvent.actionName === 'moderate' && menu() : undefined}
+            style={{ flexDirection: 'row', gap: t.space[3] }}
+          >
             <Avatar uri={item.author?.avatar_url} name={item.author?.name} size={34} />
             <View style={{ flex: 1, backgroundColor: t.c.bgCard, borderRadius: t.radius.md, padding: t.space[3], gap: 2 }}>
               <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: t.space[2] }}>
@@ -56,8 +67,9 @@ export default function PostDetail() {
               </View>
               <AppText>{item.content}</AppText>
             </View>
-          </View>
-        )}
+          </Pressable>
+          );
+        }}
         ListEmptyComponent={comments.isPending ? <LoadingState /> : <AppText tone="muted">No comments yet. Start the discussion.</AppText>}
       />
       {add.isError ? <AppText tone="danger" variant="footnote" style={{ paddingHorizontal: t.space[4] }}>{friendlyError(add.error)}</AppText> : null}

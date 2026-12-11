@@ -1,6 +1,7 @@
 import React from 'react';
 import { Alert, Linking, ScrollView, View } from 'react-native';
 import Constants from 'expo-constants';
+import { router } from 'expo-router';
 import { AppText, Button, Card } from '@/components/ui';
 import { useAuth } from '@/providers/AuthProvider';
 import { env } from '@/lib/env';
@@ -28,7 +29,12 @@ export default function Settings() {
           <Button title="Privacy policy" variant="ghost" onPress={() => Linking.openURL(`${env.webUrl}/privacy`)} />
         </View>
       ) : null}
-      <Button title="Sign out" variant="danger" icon="log-out-outline" onPress={confirmSignOut} />
+      <Button title="Sign out" variant="secondary" icon="log-out-outline" onPress={confirmSignOut} />
+      <Card style={{ gap: t.space[2] }}>
+        <AppText variant="overline" tone="muted">Danger zone</AppText>
+        <AppText variant="footnote" tone="secondary">Permanently delete your account and everything in it.</AppText>
+        <Button title="Delete account" variant="danger" icon="trash-outline" onPress={() => router.push('/delete-account')} />
+      </Card>
       <AppText variant="caption" tone="muted" style={{ textAlign: 'center' }}>SINC {Constants.expoConfig?.version ?? ''}</AppText>
     </ScrollView>
   );
