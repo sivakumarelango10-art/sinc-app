@@ -1,0 +1,64 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+.env.staging
+.env.*
+backend/api/.env
+backend/api/.env.*
+
+
+# Supabase CLI home cache
+.supabase_home/
+
+# Next.js build output
+.next/
+out/
+build/
+frontend/.next/
+*.tsbuildinfo
+scratch/
+
+# Keep sanitized environment templates (names only, no values)
+!.env.example
+!backend/api/.env.example
+!apps/*/.env.example
+
+# Test & tool output
+test-results/
+playwright-report/
+coverage/
+
+# Expo / React Native
+.expo/
+apps/mobile/android/
+apps/mobile/ios/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
