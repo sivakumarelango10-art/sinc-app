@@ -78,8 +78,8 @@ https://sinc-platform-sepia.vercel.app, deployed with the Vercel CLI from a clea
 (merge of PR #2, `256b34f`). Production env vars set: `NEXT_PUBLIC_SUPABASE_URL`,
 `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_URL`, `NEXT_PUBLIC_SITE_URL`. Not set:
 `SUPABASE_SECRET_KEY`, the VAPID keys and `PUSH_IDEMPOTENCY_STORE`. Web push stays off until VAPID keys exist;
-add those three together. The GitHub repo is not connected, so pushes do not redeploy
-(`vercel git connect` turns that on). The older Vercel project `sincommunity` (www.sincommunity.in, Vite)
+add those three together. The GitHub repo `sivakumarelango10-art/sinc-app` is connected (11 Dec 2026):
+pushes to `main` deploy to production, and other branches and PRs get preview deployments. The older Vercel project `sincommunity` (www.sincommunity.in, Vite)
 was not touched. Moving that domain to `sinc-platform` is an owner decision, because it serves the
 older app on the old Supabase project.
 
