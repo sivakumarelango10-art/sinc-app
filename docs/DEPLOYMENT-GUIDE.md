@@ -149,3 +149,29 @@ See `MOBILE-RELEASE-CHECKLIST.md` before the first submission.
 - **Database:** write a forward migration that reverts the change. Do not delete migration files
   that have been applied. For data loss, restore with PITR.
 - **Mobile:** ship a fixed build. With EAS Update configured, publish a JS-only fix to the affected channel.
+
+## Brand assets
+
+Logo, favicons, PWA icons, the social image, the app icon, the adaptive icon and the splash screen are all generated from `brand/source/sinc-emblem.png`:
+
+```bash
+npm run brand     # rewrites public/brand/* and apps/mobile/assets/*
+```
+
+Commit the generated files. The web deploy picks them up on the next push. App icons and the splash screen change in the next EAS build (store builds embed them). See [LOGO-ASSET-GUIDE.md](LOGO-ASSET-GUIDE.md).
+
+## Verification run (12 Dec 2026)
+
+Production checked from scratch, with throwaway accounts deleted afterwards:
+- **Database:** `supabase db push --dry-run` reports up to date.
+- **Edge Functions:** `delete-account` and `send-web-push` are active, with `verify_jwt` on and the VAPID secrets present.
+- **Database rules:**
+  - 0 public tables without RLS; 107 policies
+  - `updates-media` private
+  - `purge-expired-updates` scheduled
+  - 15 blocked phrases; report queue empty
+- **Stories:** the terms are required first; the owner can't extend the 24 h lifetime; the public URL returns 400, a viewer's signed URL 200; views and the viewer list work; reporting works.
+- **Account deletion:** account, rows and files are removed.
+- **Content filter:** refuses blocked phrases; members can't read the list.
+- **Push function:** 401 without a token, 400 for a bad payload.
+- **Website:** `main` deployed (Vercel success); `/`, `/login`, `/privacy`, `/terms`, `/child-safety`, the manifest and the icons return 200.

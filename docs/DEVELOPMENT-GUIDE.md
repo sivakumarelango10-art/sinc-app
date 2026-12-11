@@ -38,6 +38,28 @@ A phone on your LAN cannot reach `127.0.0.1`. Use your computer's LAN IP in
 hosted staging project. Without the two Supabase variables, the app shows a configuration
 screen instead of crashing.
 
+## Android emulator (Windows, storage on F:)
+
+Drive C: has too little free space for an emulator (the data partition alone is 6–7 GB), so the AVD **`SINC_Pixel_API_36`** keeps its disk images on **`F:\Android\AVD\SINC_Pixel_API_36.avd`**:
+- Pixel 7, Android 16 / API 36, Google Play image.
+- Only the small pointer file `%USERPROFILE%\.android\avd\SINC_Pixel_API_36.ini` lives on C:.
+- Android Studio's Device Manager lists it like any other device.
+- No global environment variables were changed. The existing `Medium_Phone_API_36.0` AVD is untouched.
+
+```powershell
+& "$env:LOCALAPPDATA\Android\Sdk\emulator\emulator.exe" -avd SINC_Pixel_API_36
+```
+
+Run the app against the local Supabase stack. Inside the emulator the host machine is `10.0.2.2`:
+
+```bash
+cd apps/mobile
+EXPO_PUBLIC_SUPABASE_URL=http://10.0.2.2:56321 npx expo start --max-workers 2
+# then open exp://10.0.2.2:8081 in Expo Go on the emulator (adb shell am start -d exp://10.0.2.2:8081)
+```
+
+`--max-workers 2` keeps Metro's memory down. With Docker's WSL VM, the emulator and Metro together, this machine ran out of committed memory at the default worker count. Emulator QA screenshots are kept under `F:\Android\qa\` (outside the repo).
+
 ## Everyday commands (repo root)
 
 | Command | What it does |

@@ -45,5 +45,5 @@ Light mode values are unchanged; they were already balanced.
 
 ## Not verified
 
-- **Not every route in both themes.** Many older web views still use legacy CSS (`src/index.css`, ~6,500 lines). It mostly reads the generated variables, but has not been audited line by line.
+- **Not every route in both themes.** Many older web views still use legacy CSS (`src/index.css`, ~10,000 lines). It mostly reads the generated variables, but has not been audited line by line.
 - Not tested on physical iOS or Android devices.

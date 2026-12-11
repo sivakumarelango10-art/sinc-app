@@ -98,3 +98,4 @@ Not changed, noted: `updates` has two equivalent SELECT policies (`updates_selec
 | S18 | No filtering of objectionable text in public content | Store requirement | Migration 0009: server-side whole-word phrase filter (posts, comments, stories, channel messages); term list readable only by the service role | Fixed (text only; media not scanned) |
 | S19 | Deleting a story on the web left its media file in storage | Low (privacy) | `deleteUpdate` removes the media file after the row | Fixed |
 | S20 | Push code fell back to an invented contact (`notifications@sinc.network`) as the VAPID subject | Low | Subject must be configured (function secret: the site URL); no invented default | Fixed. The push function is deployed with VAPID secrets |
+| S21 | `dotenv` was used by the socket gateway and the reset scripts without being declared (resolved only through another package) | Low (supply chain / reproducibility) | Declared in `package.json` | Fixed |

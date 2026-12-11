@@ -260,3 +260,29 @@ Details:
   - native device test: the emulator needs ~7.4 GB free on C:, and 5.7 GB was available
   - image and video moderation
   - owner-only items: legal names, contact emails, bundle IDs and signing, store forms
+
+## Update: cleanup, company identity, branding and native testing (12 Dec 2026)
+
+- **Branding:**
+  - The owner-supplied logo matches the triadic emblem (`brand/source/`). The website had been using a different "corporate" emblem; that is now fixed.
+  - One master file and one generator (`npm run brand`) produce every web and mobile logo asset; `BrandLogo` (web and mobile) and `BRAND` (`@sinc/shared`) are the only references.
+  - Typeset "SINC" wordmark until official wordmark artwork exists.
+  - See [BRAND-GUIDELINES.md](BRAND-GUIDELINES.md) and [LOGO-ASSET-GUIDE.md](LOGO-ASSET-GUIDE.md).
+- **Company identity:** a new README with the company story, plus [COMPANY-STORY.md](COMPANY-STORY.md). Unknown company facts are placeholders.
+- **Cleanup:**
+  - exact duplicates removed
+  - 77 committed report files and screenshots archived and git-ignored (183 untracked screenshots moved out to F:)
+  - 4 dead source files removed
+  - dependency fixes
+  - See [CODEBASE-AUDIT.md](CODEBASE-AUDIT.md).
+- **Storage:** a new Android emulator, `SINC_Pixel_API_36`, keeps its disk on `F:\Android\AVD`. QA artifacts are on `F:\Android\qa` and `F:\SINC-QA` (outside the repo).
+- **Native testing (Android 16 emulator, Expo Go):**
+  - sign-in, with errors shown correctly
+  - Home: stories tray, feed, brand header
+  - story viewer: progress, swipe down to close, seen state updated
+  - Settings → Dark, picked up from the account and switched
+  - Profile in dark mode
+  - system photo picker with no permission prompt
+  - story upload from a gallery file with real progress, stored as a JPEG in the private bucket
+- **Not run:** iOS (needs a Mac or EAS); a physical Android phone.
+- **Production:** re-verified from scratch (see DEPLOYMENT-GUIDE "Verification run").

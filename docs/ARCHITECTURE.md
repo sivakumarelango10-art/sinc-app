@@ -1,12 +1,13 @@
 # SINC architecture
 
-SINC is a professional community for technology domains. One Supabase project serves
-three clients: the web app, the Android app and the iOS app.
+SINC (Society for Innovation, Network & Collaboration) is a professional community platform.
+One Supabase project serves three clients: the website, the Android app and the iOS app.
+Last reviewed 12 Dec 2026.
 
 ```
                 ┌──────────────────────────┐
-                │  packages/shared          │  validation (zod), domain catalog,
-                │  @sinc/shared             │  format helpers, design tokens, DB types
+                │  packages/shared          │  brand config, design tokens, validation,
+                │  @sinc/shared             │  domain + story catalogs, generated DB types
                 └─────────┬────────┬────────┘
                           │        │
          ┌────────────────▼─┐   ┌──▼─────────────────────┐
@@ -20,9 +21,10 @@ three clients: the web app, the Android app and the iOS app.
             │  server-side only)   │
             ▼                      ▼
      ┌──────────────────────────────────────┐      ┌────────────────────┐
-     │ Supabase: Postgres + RLS, Auth,      │◄─────┤ Socket gateway     │
-     │ Storage, Realtime, Edge Function     │      │ backend/socket-    │
-     │ send-web-push                         │      │ gateway (optional) │
+     │ Supabase: Postgres 17 + RLS, Auth,   │◄─────┤ Socket gateway     │
+     │ Storage, Realtime, pg_cron, Edge     │      │ backend/socket-    │
+     │ Functions delete-account,            │      │ gateway (optional) │
+     │ send-web-push                         │      │                    │
      └──────────────────────────────────────┘      └────────────────────┘
 ```
 
@@ -31,20 +33,22 @@ three clients: the web app, the Android app and the iOS app.
 | Path | What it is |
 |---|---|
 | `src/` | Web app (Next.js App Router). |
-| `src/app/` | Routes. Most `page.tsx` files render the shared shell `MainAppContent` from `src/App.tsx`. `privacy` and `terms` are standalone server pages. `api/` holds the three web-push routes. |
+| `src/app/` | Routes. Most `page.tsx` files render the shared shell `MainAppContent` from `src/App.tsx`. `privacy`, `terms` and `child-safety` are standalone server pages. `api/` holds the three web-push routes. |
 | `src/views/` | Screen components (Feed, Profile, Messages, Search, Settings, …). |
-| `src/components/` | Shared UI. `legal/` serves the public pages. |
+| `src/components/` | Shared UI. `brand/BrandLogo.tsx` is the only logo component; `moderation/` holds the report dialog and the terms gate; `legal/` serves the public pages. |
 | `src/lib/` | Supabase client, services (posts, social, location, push), `serverAuth.ts` (server-only). |
 | `src/messaging/`, `src/notifications/` | Feature modules: hooks plus services. |
 | `src/styles/tokens.css` | Generated from `packages/shared`. Do not edit by hand. |
 | `src/styles/refinements.css` | Base rendering, focus ring, empty and loading states, public-page styles. |
 | `apps/mobile/` | Expo Router app for Android and iOS. |
 | `packages/shared/` | Source-only TypeScript package that both apps consume. |
-| `supabase/` | CLI config (`config.jsonc`), SQL migrations (the only schema owner), Edge Function. |
+| `brand/source/` | Logo master (`sinc-emblem.png`) and supplied originals; `npm run brand` generates every web and mobile logo asset from it. |
+| `supabase/` | CLI config (`config.jsonc`), SQL migrations (the only schema owner), Edge Functions `delete-account` and `send-web-push`. |
 | `backend/socket-gateway/` | Optional Socket.IO relay for typing and presence. |
 | `backend/api/` | Earlier NestJS + Prisma API. Not used by either client. Prisma migrations are deliberately disabled; SQL migrations own the schema. |
-| `tests/` | Unit tests (`node:test` plus legacy runners), integration and e2e scripts. |
-| `scripts/generate-tokens.mjs` | Token → CSS generator with a WCAG AA contrast gate. |
+| `tests/` | `unit/` (CI), `db/` (RLS and query suites against local Supabase), `visual/` (Playwright route capture), `integration/` and `e2e/` (older scripts, run manually). |
+| `scripts/` | `generate-tokens.mjs` (tokens → CSS with a WCAG AA gate), `generate-brand-assets.mjs` (logo assets), `seed-local.mjs`, `moderation.mjs` (report console), `local-supabase.mjs`. |
+| `docs/archive/` | Historical material: old Vite frontend, earlier verification reports and screenshots. Not used by the build. |
 
 ## Web app
 
@@ -78,13 +82,15 @@ three clients: the web app, the Android app and the iOS app.
 `@sinc/shared` ships TypeScript source and has no build step. Both bundlers transpile it.
 
 - `validation/`: auth and content schemas (password policy, length limits). Use them on both clients so the rules cannot drift.
+- `brand.ts`: `BRAND` (name, full name, tagline, wordmark, logo asset paths, contact placeholders).
 - `catalog/domains.ts`: the 12 domains, 3 channels, feed categories and label helpers.
+- `catalog/reports.ts`, `catalog/stories.ts`: report reasons and targets; story limits, topics, media validation and path helpers.
 - `tokens/`: colors (dark and light), spacing, radius, type scale, elevation, motion, breakpoints, touch target.
-- `types/database.ts`: currently a placeholder (`any`). Run `npm run db:types` against a local stack to generate real types.
+- `types/database.ts`: generated from the local schema with `npm run db:types`.
 
 ## Realtime
 
-- **Supabase Realtime:** postgres change streams for messages, domain messages and notifications. Both clients use it.
+- **Supabase Realtime:** postgres change streams for messages, domain messages, notifications and `updates` (stories). Both clients use it; on mobile every subscription gets its own channel.
 - **Socket gateway:** typing indicators and presence only. Every handshake must carry a valid
   Supabase JWT (ES256 through JWKS, HS256 fallback). Conversation rooms check membership.
 
@@ -95,3 +101,21 @@ three clients: the web app, the Android app and the iOS app.
   route. Delivery includes authorization, block and visibility checks, plus an idempotency store.
 - **Native push:** not implemented yet. It needs `expo-notifications`, FCM and APNs credentials, and a
   `device_tokens` table. See `MOBILE-RELEASE-CHECKLIST.md`.
+
+## Stories (Updates)
+
+24-hour posts in `updates`, seen state in `update_views`, media in the private `updates-media` bucket. Lifetime, media ownership, caption length and terms acceptance are enforced by triggers; media is readable only through the `can_view_update_media` storage policy (signed URLs). `pg_cron` purges expired stories hourly. See [STORIES-IMPLEMENTATION.md](STORIES-IMPLEMENTATION.md).
+
+## Safety and moderation
+
+- Visibility in RLS (`can_view_post`, `can_view_user_content`, `is_blocked`).
+- `content_reports` for posts, comments, profiles, messages, domain messages and stories; `scripts/moderation.mjs` to review them.
+- A server-side phrase filter (`reject_blocked_terms` trigger, `moderation_blocked_terms` table) on posts, comments, stories and domain messages.
+- `profiles.community_terms_accepted_at` is set by a one-time agreement before the first post or story.
+- The `delete-account` Edge Function deletes a member's account, rows and files.
+
+See [MODERATION.md](MODERATION.md) and [SECURITY-AUDIT.md](SECURITY-AUDIT.md).
+
+## Brand
+
+One source file (`brand/source/sinc-emblem.png`) generates all logo assets for both apps; one component per platform (`BrandLogo`) renders them; `BRAND` in `@sinc/shared` holds names and paths. See [BRAND-GUIDELINES.md](BRAND-GUIDELINES.md) and [LOGO-ASSET-GUIDE.md](LOGO-ASSET-GUIDE.md).

@@ -21,7 +21,7 @@ Legend: ✅ done and verified · ⚠️ built, needs owner action or a device te
 
 | Requirement | Status | Evidence |
 |---|---|---|
-| Minimal permissions | ✅ | No camera, microphone, location or contacts. The photo picker uses PHPicker / Android Photo Picker (no library permission). `cameraPermission: false`, `microphonePermission: false`, `RECORD_AUDIO` blocked |
+| Minimal permissions | ✅ | No camera, microphone, location or contacts. The photo picker uses PHPicker / Android Photo Picker (no library permission). `cameraPermission: false`, `microphonePermission: false`, `RECORD_AUDIO` blocked. **Verified on Android 16 (emulator):** the system picker opened with no permission prompt and stated that the app only gets the photos the member selects |
 | Permission purpose strings | ✅ | `photosPermission` text explains the story use (`app.config.ts`) |
 | Secure media | ✅ | Private bucket + per-story storage policy + signed URLs (migration 0008, applied to the hosted project on 11 Dec 2026) |
 | Secure token storage | ✅ | Sessions in iOS Keychain / Android Keystore (chunked SecureStore), PKCE |
@@ -50,7 +50,7 @@ Legend: ✅ done and verified · ⚠️ built, needs owner action or a device te
 4. Fill in the placeholders on `/child-safety` and set the Play child-safety contact.
 5. Set real bundle identifiers, the EAS project, signing, and the reviewer demo account.
 6. Fill in the App Privacy label, the Play Data safety form and content ratings.
-7. Run the app on physical iPhone and Android devices (see MOBILE-RELEASE-CHECKLIST.md). An emulator test on this machine failed: the Android emulator needs ~7.4 GB free on C: and 5.7 GB was available.
+7. Run the app on a physical iPhone and an Android phone (see MOBILE-RELEASE-CHECKLIST.md). Done so far: Android 16 emulator (`SINC_Pixel_API_36`, stored on F:) running in Expo Go. Covered: sign-in, Home, stories (view, swipe-to-close, seen state), dark mode, the system photo picker, and native story upload with progress. iOS has not been run (needs a Mac or EAS).
 
 ## Sources
 
