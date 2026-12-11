@@ -23,7 +23,7 @@ export function ProfileView({ userId, header }: { userId: string; header?: React
   const posts = useQuery({ queryKey: ['posts', 'user', userId], queryFn: () => fetchUserPosts(userId, user!.id), enabled: !!user });
 
   const message = useMutation({
-    mutationFn: () => getOrCreateDirectConversation(user!.id, userId),
+    mutationFn: () => getOrCreateDirectConversation(userId),
     onSuccess: (id) => router.push({ pathname: '/conversation/[id]', params: { id, name: profile.data?.name ?? 'Messages' } }),
   });
 

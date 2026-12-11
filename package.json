@@ -19,11 +19,12 @@
     "db:start": "supabase start",
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
-    "db:types": "supabase gen types typescript --local > packages/shared/src/types/database.ts",
+    "db:types": "supabase gen types typescript --local --schema public > packages/shared/src/types/database.ts",
     "mobile": "npm --prefix apps/mobile run start",
     "test:legacy-e2e": "node tests/e2e/verify_quick_2s_intro.cjs && node tests/e2e/verify_sidebar_bottom_nav_master.cjs",
     "test:perf": "node tests/performance/perf_remediation_runner.cjs",
-    "test:socket": "node tests/unit/test_socket_gateway_security.cjs"
+    "test:socket": "node tests/unit/test_socket_gateway_security.cjs",
+    "test:db": "node tests/db/run.mjs && node tests/db/mobile_queries.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.112.4",

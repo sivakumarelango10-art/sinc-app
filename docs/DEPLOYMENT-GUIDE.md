@@ -7,7 +7,7 @@ Steps that change production or cost money are marked **[owner approval]**.
 
 | Environment | Web | Supabase | Mobile channel |
 |---|---|---|---|
-| Local | `npm run dev` | `npm run db:start` (Docker, ports 553xx) | Expo Go / dev build |
+| Local | `npm run dev` | `npm run db:start` (Docker, ports 563xx) | Expo Go / dev build |
 | Staging | Vercel preview deployments | A separate Supabase project (recommended) | EAS `preview` |
 | Production | Vercel production | Project `vctwzlsatqsuinmosnzo` | EAS `production` |
 

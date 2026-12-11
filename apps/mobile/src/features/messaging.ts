@@ -4,7 +4,7 @@ import type { Author } from './api';
 export interface ConversationSummary {
   id: string;
   other: Author | null;
-  lastMessage: { content: string; created_at: string; sender_id: string } | null;
+  lastMessage: { content: string; created_at: string | null; sender_id: string } | null;
   updated_at: string | null;
 }
 
@@ -66,21 +66,11 @@ export async function sendMessage(conversationId: string, senderId: string, cont
 }
 
 /** Finds the existing 1:1 conversation with `otherId`, or creates it. */
-export async function getOrCreateDirectConversation(userId: string, otherId: string): Promise<string> {
-  const { data: mine } = await supabase.from('conversation_members').select('conversation_id').eq('user_id', userId);
-  const ids = (mine ?? []).map((m) => m.conversation_id as string);
-  if (ids.length) {
-    const { data: shared } = await supabase.from('conversation_members').select('conversation_id').eq('user_id', otherId).in('conversation_id', ids).limit(1);
-    if (shared?.[0]) return shared[0].conversation_id as string;
-  }
-  const { data: conv, error } = await supabase.from('conversations').insert({}).select('id').single();
+export async function getOrCreateDirectConversation(otherId: string): Promise<string> {
+  // Server-side function: reuses an existing DM or creates one atomically (RLS blocks direct inserts).
+  const { data, error } = await supabase.rpc('get_or_create_direct_conversation', { p_other_user_id: otherId });
   if (error) throw error;
-  const { error: mErr } = await supabase.from('conversation_members').insert([
-    { conversation_id: conv.id, user_id: userId },
-    { conversation_id: conv.id, user_id: otherId },
-  ]);
-  if (mErr) throw mErr;
-  return conv.id as string;
+  return data as string;
 }
 
 export interface DomainMessage {
@@ -94,7 +84,7 @@ export interface DomainMessage {
 export async function fetchDomainMessages(domainId: string, channelId: string): Promise<DomainMessage[]> {
   const { data, error } = await supabase
     .from('domain_messages')
-    .select('id, user_id, content, created_at, author:profiles!domain_messages_user_id_fkey(id, name, username, role, avatar_url)')
+    .select('id, user_id, content, created_at, author:profiles!domain_messages_user_fkey(id, name, username, role, avatar_url)')
     .eq('domain_id', domainId)
     .eq('channel_id', channelId)
     .order('created_at', { ascending: false })

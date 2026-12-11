@@ -635,76 +635,14 @@ export const getOrCreateConversation = async (
   targetUserId: string,
   targetUserObj: any = null
 ): Promise<any> => {
-  if (!currentUserId || !targetUserId) return null;
-
-  if (isSupabaseConfigured && dbTablesExist) {
-    try {
-      const { data: userMemberships } = await supabase
-        .from('conversation_members')
-        .select('conversation_id')
-        .eq('user_id', currentUserId);
-
-      if (userMemberships && userMemberships.length > 0) {
-        const convIds = userMemberships.map((m: any) => m.conversation_id);
-        const { data: sharedMemberships } = await supabase
-          .from('conversation_members')
-          .select('conversation_id')
-          .eq('user_id', targetUserId)
-          .in('conversation_id', convIds);
-
-        if (sharedMemberships && sharedMemberships.length > 0) {
-          const existingConvId = sharedMemberships[0].conversation_id;
-          return { id: existingConvId, targetUserId, otherUser: targetUserObj };
-        }
-      }
-
-      const { data: newConv, error: convErr } = await supabase
-        .from('conversations')
-        .insert([{}])
-        .select()
-        .single();
-
-      if (!convErr && newConv) {
-        await supabase.from('conversation_members').insert([
-          { conversation_id: newConv.id, user_id: currentUserId },
-          { conversation_id: newConv.id, user_id: targetUserId }
-        ]);
-        return { id: newConv.id, targetUserId, otherUser: targetUserObj };
-      }
-    } catch (e) {
-      console.warn('Supabase getOrCreateConversation error, falling back to local state.', e);
-    }
+  if (!currentUserId || !targetUserId || !isSupabaseConfigured) return null;
+  // Server-side function: reuses an existing DM or creates one atomically (RLS blocks direct inserts).
+  const { data, error } = await supabase.rpc('get_or_create_direct_conversation', { p_other_user_id: targetUserId });
+  if (error || !data) {
+    console.warn('getOrCreateConversation failed:', error?.message);
+    return null;
   }
-
-  // Local fallback
-  const pairKey = [currentUserId, targetUserId].sort().join('-');
-  let existing = localConversations.find(
-    (c) => c.members.includes(currentUserId) && c.members.includes(targetUserId)
-  );
-
-  if (!existing) {
-    const targetInfo = targetUserObj || {
-      id: targetUserId,
-      name: 'User',
-      username: 'user',
-      role: 'Member'
-    };
-
-    existing = {
-      id: `c-${pairKey}`,
-      members: [currentUserId, targetUserId],
-      otherUser: targetInfo,
-      lastMessage: 'Conversation started',
-      time: 'Just now',
-      unread: false,
-      updated_at: new Date().toISOString()
-    };
-    localConversations.unshift(existing);
-    localMessages[existing.id] = [];
-    notifyListeners();
-  }
-
-  return existing;
+  return { id: data as string, targetUserId, otherUser: targetUserObj };
 };
 
 export const getConversationsList = async (currentUserId: string = 'u1'): Promise<any[]> => {

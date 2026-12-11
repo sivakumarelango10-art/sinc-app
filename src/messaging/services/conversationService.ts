@@ -232,91 +232,17 @@ export const getOrCreateDirectConversation = async (
           }
         : targetUserObj;
 
-      // 1. Find conversation_members for currentUserId
-      const { data: userMemberships } = await supabase
-        .from('conversation_members')
-        .select('conversation_id')
-        .eq('user_id', currentUserId);
+      // Find or create the one-to-one conversation atomically on the server. Direct inserts
+      // into conversations / conversation_members are not allowed by RLS.
+      const { data: conversationId, error: rpcError } = await supabase.rpc('get_or_create_direct_conversation', {
+        p_other_user_id: targetUserId
+      });
 
-      if (userMemberships && userMemberships.length > 0) {
-        const convIds = userMemberships.map((m: any) => m.conversation_id);
-
-        // 2. Find conversation_members for targetUserId in convIds
-        const { data: sharedMemberships } = await supabase
-          .from('conversation_members')
-          .select('conversation_id')
-          .eq('user_id', targetUserId)
-          .in('conversation_id', convIds);
-
-        if (sharedMemberships && sharedMemberships.length > 0) {
-          const sharedConvId = sharedMemberships[0].conversation_id;
-
-          // 3. Verify conversation exists in public.conversations
-          const { data: convRow } = await supabase
-            .from('conversations')
-            .select('id, created_at, updated_at, last_message_id')
-            .eq('id', sharedConvId)
-            .maybeSingle();
-
-          if (convRow) {
-            return {
-              id: convRow.id,
-              targetUserId,
-              name: resolvedOtherUser?.name || 'User',
-              avatarUrl: resolvedOtherUser?.avatarUrl || resolvedOtherUser?.avatar_url || null,
-              otherUser: resolvedOtherUser
-            };
-          }
-        }
+      if (rpcError || !conversationId) {
+        console.error('[CONVERSATION RPC ERROR]', { message: rpcError?.message, code: rpcError?.code });
+        return { error: rpcError?.message || 'Could not open the conversation' };
       }
-
-      // 4. Generate client-side UUID to avoid SELECT RLS race conditions
-      const newConvId = crypto.randomUUID();
-      const createdAt = new Date().toISOString();
-
-      const { error: convInsertError } = await supabase
-        .from('conversations')
-        .insert([
-          {
-            id: newConvId,
-            created_at: createdAt,
-            updated_at: createdAt
-          }
-        ]);
-
-      if (convInsertError) {
-        console.error('[CONVERSATION INSERT ERROR]', {
-          message: convInsertError.message,
-          code: convInsertError.code,
-          details: convInsertError.details,
-          hint: convInsertError.hint
-        });
-        return { error: convInsertError.message || 'Failed to insert conversation row' };
-      }
-
-      // 5. Insert BOTH rows into conversation_members without triggering SELECT RLS on target member
-      const { error: membersError } = await supabase
-        .from('conversation_members')
-        .insert([
-          {
-            conversation_id: newConvId,
-            user_id: currentUserId
-          },
-          {
-            conversation_id: newConvId,
-            user_id: targetUserId
-          }
-        ]);
-
-      if (membersError) {
-        console.error('[MEMBERSHIP INSERT ERROR]', {
-          message: membersError.message,
-          code: membersError.code,
-          details: membersError.details,
-          hint: membersError.hint
-        });
-        return { error: membersError.message || 'Failed to insert conversation members' };
-      }
+      const newConvId = conversationId as string;
 
       notifyMessagingStateChange();
 

@@ -12,7 +12,7 @@
 ```bash
 npm ci
 cp .env.example .env.local          # fill in the values (see below)
-npm run db:start                    # local Supabase on ports 553xx
+npm run db:start                    # local Supabase on ports 563xx
 npm run dev                         # http://localhost:3000
 ```
 
@@ -20,9 +20,9 @@ npm run dev                         # http://localhost:3000
 `NEXT_PUBLIC_SUPABASE_URL` and the publishable (anon) key into `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 in `.env.local`. `.env.local` is gitignored. Never paste keys into tracked files, issues or chat.
 
-The local stack uses ports 55320–55329 (Studio at http://127.0.0.1:55323, mail at
-http://127.0.0.1:55324). These ports avoid clashing with other Supabase projects that use the
-default 543xx ports.
+The local stack uses ports 56320–56329 (Studio at http://127.0.0.1:56323, mail at
+http://127.0.0.1:56324). These ports avoid clashing with other Supabase projects that use the
+default 543xx ports, and skip the port ranges Windows reserves for Hyper-V (check with `netsh interface ipv4 show excludedportrange protocol=tcp`).
 
 ## First run (mobile)
 
@@ -34,7 +34,7 @@ npx expo start
 ```
 
 A phone on your LAN cannot reach `127.0.0.1`. Use your computer's LAN IP in
-`EXPO_PUBLIC_SUPABASE_URL` (for example `http://192.168.1.20:55321`), or point the app at a
+`EXPO_PUBLIC_SUPABASE_URL` (for example `http://192.168.1.20:56321`), or point the app at a
 hosted staging project. Without the two Supabase variables, the app shows a configuration
 screen instead of crashing.
 
