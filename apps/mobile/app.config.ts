@@ -24,9 +24,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     bundleIdentifier: IOS_BUNDLE_ID,
     supportsTablet: true,
     config: { usesNonExemptEncryption: false },
-    infoPlist: {
-      NSPhotoLibraryUsageDescription: 'SINC uses your photo library only when you choose a photo to attach to a post or set as your profile picture.',
-    },
   },
   android: {
     package: ANDROID_PACKAGE,
@@ -51,14 +48,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
         resizeMode: 'contain',
         backgroundColor: '#070C15',
         dark: { image: './assets/splash-icon.png', backgroundColor: '#070C15' },
-      },
-    ],
-    [
-      'expo-image-picker',
-      {
-        photosPermission: 'SINC uses your photo library only when you choose a photo to attach to a post or set as your profile picture.',
-        cameraPermission: false,
-        microphonePermission: false,
       },
     ],
   ],
