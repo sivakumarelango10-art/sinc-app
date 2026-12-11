@@ -1,5 +1,23 @@
 import { supabase, isSupabaseConfigured } from './supabase';
 
+
+// ---------------------------------------------------------------------------
+// Column mapping. The UI uses its own field names; `profile_experience` stores some of them under
+// different column names (see migration 20261211000007). Writes go through toDb, reads through fromDb.
+// ---------------------------------------------------------------------------
+const RENAMED_COLUMNS: ReadonlyArray<[string, string]> = [['job_title', 'role']];
+const toDb = (payload: Record<string, any>): Record<string, any> => {
+  const out: Record<string, any> = { ...payload };
+  for (const [uiKey, column] of RENAMED_COLUMNS) {
+    if (uiKey in out) {
+      out[column] = out[uiKey];
+      delete out[uiKey];
+    }
+  }
+  return out;
+};
+const fromDb = (row: any): any => (row ? { ...row, job_title: row.job_title ?? row.role } : row);
+
 const EXPERIENCE_CACHE_PREFIX = 'sync_user_experiences_';
 
 export interface Experience {
@@ -95,7 +113,7 @@ export async function getExperiencesByUserId(userId: string): Promise<Experience
       .order('start_date', { ascending: false });
 
     if (!error && Array.isArray(data)) {
-      const sorted = sortExperiences(data);
+      const sorted = sortExperiences(data.map(fromDb));
       saveLocalExperiences(userId, sorted);
       return sorted;
     }
@@ -143,7 +161,7 @@ export async function createExperience(userId: string, experienceData: Experienc
 
   const { data, error } = await supabase
     .from('profile_experience')
-    .insert([newEntry])
+    .insert([toDb(newEntry)])
     .select()
     .single();
 
@@ -161,7 +179,7 @@ export async function createExperience(userId: string, experienceData: Experienc
     window.dispatchEvent(new CustomEvent('sync_experience_updated', { detail: { userId, experience: data } }));
   }
 
-  return data;
+  return fromDb(data);
 }
 
 /**
@@ -205,7 +223,7 @@ export async function updateExperience(userId: string, experienceId: string, upd
 
   const { data, error } = await supabase
     .from('profile_experience')
-    .update(cleanUpdates)
+    .update(toDb(cleanUpdates))
     .eq('id', experienceId)
     .eq('user_id', userId)
     .select()
@@ -224,7 +242,7 @@ export async function updateExperience(userId: string, experienceId: string, upd
     window.dispatchEvent(new CustomEvent('sync_experience_updated', { detail: { userId, experience: data } }));
   }
 
-  return data;
+  return fromDb(data);
 }
 
 /**

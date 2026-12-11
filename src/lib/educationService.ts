@@ -1,6 +1,24 @@
 import { supabase, isSupabaseConfigured } from './supabase';
 import type { EducationItem } from '@/types';
 
+
+// ---------------------------------------------------------------------------
+// Column mapping. The UI uses its own field names; `profile_education` stores some of them under
+// different column names (see migration 20261211000007). Writes go through toDb, reads through fromDb.
+// ---------------------------------------------------------------------------
+const RENAMED_COLUMNS: ReadonlyArray<[string, string]> = [['start_date', 'start_year'], ['end_date', 'end_year']];
+const toDb = (payload: Record<string, any>): Record<string, any> => {
+  const out: Record<string, any> = { ...payload };
+  for (const [uiKey, column] of RENAMED_COLUMNS) {
+    if (uiKey in out) {
+      out[column] = out[uiKey];
+      delete out[uiKey];
+    }
+  }
+  return out;
+};
+const fromDb = (row: any): any => (row ? { ...row, start_date: row.start_date ?? row.start_year, end_date: row.end_date ?? row.end_year } : row);
+
 const EDUCATION_CACHE_PREFIX = 'sync_user_education_';
 
 /**
@@ -75,10 +93,10 @@ export async function getEducationByUserId(userId: string | null | undefined): P
         .from('profile_education')
         .select('*')
         .eq('user_id', userId)
-        .order('start_date', { ascending: false });
+        .order('created_at', { ascending: false });
 
       if (!error && Array.isArray(data)) {
-        const sorted = sortEducation(data);
+        const sorted = sortEducation(data.map(fromDb));
         saveLocalEducation(userId, sorted);
         return sorted;
       }
@@ -129,7 +147,7 @@ export async function createEducation(arg1: any, arg2?: any): Promise<any> {
 
   const { data, error } = await supabase
     .from('profile_education')
-    .insert([newEntry])
+    .insert([toDb(newEntry)])
     .select()
     .single();
 
@@ -141,7 +159,7 @@ export async function createEducation(arg1: any, arg2?: any): Promise<any> {
   const list = getLocalEducation(userId);
   saveLocalEducation(userId, [data, ...list.filter(e => e.id !== data.id)]);
   notifyEducationListeners();
-  return data;
+  return fromDb(data);
 }
 
 export type { EducationItem };
@@ -171,7 +189,7 @@ export async function updateEducation(arg1: any, arg2: any, arg3?: any): Promise
 
   let query = supabase
     .from('profile_education')
-    .update(cleanedData)
+    .update(toDb(cleanedData))
     .eq('id', educationId);
 
   if (passedUserId) {
@@ -192,7 +210,7 @@ export async function updateEducation(arg1: any, arg2: any, arg3?: any): Promise
     saveLocalEducation(userId, updatedList);
   }
   notifyEducationListeners();
-  return data;
+  return fromDb(data);
 }
 
 /**

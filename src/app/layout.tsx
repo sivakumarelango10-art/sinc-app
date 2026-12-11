@@ -4,6 +4,7 @@ import { Plus_Jakarta_Sans } from 'next/font/google';
 import '../index.css';
 import '../styles/tokens.css';
 import '../styles/refinements.css';
+import '../styles/system.css';
 import QueryProvider from '@/providers/QueryProvider';
 import { AuthProvider } from '@/context/AuthContext';
 import { ThemeProvider } from '@/context/ThemeContext';
@@ -31,7 +32,13 @@ export const metadata: Metadata = {
   },
   description,
   applicationName: 'SINC',
-  icons: { icon: '/favicon.svg', apple: '/images/sinc-official-logo-transparent.png' },
+  icons: {
+    icon: [
+      { url: '/brand/favicon-32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/brand/favicon-48.png', sizes: '48x48', type: 'image/png' },
+    ],
+    apple: { url: '/brand/apple-touch-icon.png', sizes: '180x180' },
+  },
   manifest: '/manifest.webmanifest',
   openGraph: {
     type: 'website',

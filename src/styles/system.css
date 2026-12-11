@@ -1,0 +1,694 @@
+/* ==========================================================================
+   SINC design system layer
+   Loaded after index.css, tokens.css and refinements.css. Builds only on the generated brand
+   tokens in tokens.css (colors, radii, type, motion), so light and dark themes stay in step.
+
+   Contents
+   1. Layout tokens            6. Bottom tab bar (phones and tablets only)
+   2. Base and focus           7. Screen transition and motion
+   3. Brand mark               8. Command palette
+   4. Header                   9. Shared components (buttons, chips, cards, avatars)
+   5. Sidebar                 10. Page refinements (feed, profile, domains, auth)
+   ========================================================================== */
+
+/* 1. Layout tokens ------------------------------------------------------- */
+:root {
+  --shell-header-h: 64px;
+  --shell-sidebar-w: 256px;
+  --shell-rail-w: 76px;
+  --shell-gutter: clamp(12px, 2.4vw, 28px);
+  --content-narrow: 680px;
+  --content-wide: 1120px;
+
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+
+  --elev-1: 0 1px 2px rgba(2, 8, 20, 0.18), 0 1px 1px rgba(2, 8, 20, 0.12);
+  --elev-2: 0 6px 16px -6px rgba(2, 8, 20, 0.35), 0 2px 4px rgba(2, 8, 20, 0.16);
+  --elev-3: 0 24px 48px -12px rgba(2, 8, 20, 0.55), 0 8px 16px -8px rgba(2, 8, 20, 0.3);
+
+  --brand-gradient: linear-gradient(135deg, #2f80ff 0%, #2470f0 45%, #4b49e6 100%);
+  --brand-tint: color-mix(in srgb, var(--sinc-brand) 14%, transparent);
+  --brand-tint-strong: color-mix(in srgb, var(--sinc-brand) 22%, transparent);
+  --header-surface: color-mix(in srgb, var(--sinc-bg-surface) 86%, transparent);
+}
+
+[data-theme="light"] {
+  --elev-1: 0 1px 2px rgba(15, 30, 60, 0.06), 0 1px 1px rgba(15, 30, 60, 0.04);
+  --elev-2: 0 8px 20px -10px rgba(15, 30, 60, 0.18), 0 2px 4px rgba(15, 30, 60, 0.05);
+  --elev-3: 0 28px 56px -16px rgba(15, 30, 60, 0.28), 0 10px 20px -12px rgba(15, 30, 60, 0.14);
+  --brand-tint: color-mix(in srgb, var(--sinc-brand) 10%, transparent);
+  --brand-tint-strong: color-mix(in srgb, var(--sinc-brand) 16%, transparent);
+  --header-surface: color-mix(in srgb, #ffffff 88%, transparent);
+}
+
+/* 2. Base and focus -------------------------------------------------------- */
+.sinc-app-shell {
+  font-family: var(--sinc-font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.sinc-app-shell :is(button, a, [role='button'], [tabindex]):focus-visible {
+  outline: 2px solid var(--sinc-focus-ring);
+  outline-offset: 2px;
+}
+
+/* 3. Brand mark ------------------------------------------------------------ */
+.sinc-logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  line-height: 0;
+}
+.sinc-logo picture,
+.sinc-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+.sinc-logo-emblem { display: block; flex-shrink: 0; }
+.sinc-logo-wordmark { position: relative; display: block; flex-shrink: 0; }
+/* Exactly one wordmark is visible. These selectors must outrank `.sinc-logo picture` above. */
+.sinc-logo .sinc-logo-wordmark--on-light { display: none; }
+.sinc-logo .sinc-logo-wordmark--on-dark { display: block; }
+[data-theme='light'] .sinc-logo .sinc-logo-wordmark--on-light { display: block; }
+[data-theme='light'] .sinc-logo .sinc-logo-wordmark--on-dark { display: none; }
+
+/* 4. Header ---------------------------------------------------------------- */
+.sinc-app-shell .top-header {
+  height: var(--shell-header-h);
+  min-height: var(--shell-header-h);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 0 var(--shell-gutter);
+  background: var(--header-surface);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 1px solid var(--sinc-border-subtle);
+  position: relative;
+  z-index: 40;
+}
+.sinc-app-shell .top-header-left { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+.sinc-app-shell .top-header-center { display: flex; justify-content: center; min-width: 0; margin: 0; }
+.sinc-app-shell .top-header-right { display: flex; align-items: center; gap: var(--space-2); justify-self: end; }
+
+.sinc-app-shell .brand-logo-container {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 8px 6px 4px;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: background-color var(--sinc-duration-fast) var(--sinc-ease-standard);
+}
+.sinc-app-shell .brand-logo-container:hover { background: var(--brand-tint); }
+
+.sinc-app-shell .sidebar-toggle-btn,
+.sinc-app-shell .header-action-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--sinc-text-secondary);
+  position: relative;
+  cursor: pointer;
+  transition: background-color var(--sinc-duration-fast) var(--sinc-ease-standard),
+              color var(--sinc-duration-fast) var(--sinc-ease-standard),
+              transform var(--sinc-duration-fast) var(--sinc-ease-standard);
+}
+.sinc-app-shell .sidebar-toggle-btn:hover,
+.sinc-app-shell .header-action-btn:hover { background: var(--sinc-bg-card-hover); color: var(--sinc-text-primary); }
+.sinc-app-shell .header-action-btn.active { background: var(--brand-tint); color: var(--sinc-brand-bright, var(--sinc-brand)); }
+.sinc-app-shell .sidebar-toggle-btn:active,
+.sinc-app-shell .header-action-btn:active { transform: scale(0.94); }
+
+.sinc-app-shell .header-badge-count {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--sinc-danger);
+  color: #fff;
+  font: 700 10px/17px var(--sinc-font-sans);
+  text-align: center;
+  box-shadow: 0 0 0 2px var(--sinc-bg-surface);
+}
+.sinc-app-shell .header-divider { display: none; }
+
+.global-search-trigger {
+  width: 100%;
+  max-width: 560px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--sinc-border);
+  background: var(--sinc-bg-input);
+  color: var(--sinc-text-muted);
+  font: 500 14px/1 var(--sinc-font-sans);
+  text-align: left;
+  cursor: text;
+  transition: border-color var(--sinc-duration-fast) var(--sinc-ease-standard),
+              box-shadow var(--sinc-duration-fast) var(--sinc-ease-standard),
+              background-color var(--sinc-duration-fast) var(--sinc-ease-standard);
+}
+.global-search-trigger:hover { border-color: var(--sinc-border-strong); background: var(--sinc-bg-card); }
+.global-search-trigger .global-search-icon { position: static; flex-shrink: 0; color: var(--sinc-text-muted); }
+.global-search-placeholder { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.global-search-trigger .global-search-shortcut {
+  position: static;
+  flex-shrink: 0;
+  padding: 4px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--sinc-border);
+  background: var(--sinc-bg-surface);
+  color: var(--sinc-text-secondary);
+  font: 600 11.5px/1 var(--sinc-font-sans);
+  letter-spacing: 0.02em;
+}
+
+.sinc-app-shell .header-search-mobile { display: none !important; }
+
+.sinc-app-shell .header-user-trigger {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+}
+.sinc-app-shell .header-user-trigger:hover,
+.sinc-app-shell .header-user-trigger.active { border-color: var(--sinc-border-strong); }
+.sinc-app-shell .header-user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--brand-gradient);
+  color: #fff;
+}
+.sinc-app-shell .header-user-avatar .avatar-initials { font: 700 13px/1 var(--sinc-font-sans); letter-spacing: 0.02em; }
+.sinc-app-shell .header-user-avatar .avatar-img { width: 100%; height: 100%; object-fit: cover; }
+
+.sinc-app-shell .header-dropdown-menu {
+  border-radius: 14px;
+  border: 1px solid var(--sinc-border);
+  background: var(--sinc-bg-elevated);
+  box-shadow: var(--elev-3);
+  padding: 6px;
+  min-width: 248px;
+  animation: sinc-pop-in 160ms var(--sinc-ease-out) both;
+  transform-origin: top right;
+}
+.sinc-app-shell .header-dropdown-menu .dropdown-item { border-radius: 9px; height: 38px; gap: 10px; font-weight: 600; }
+
+@media (max-width: 767px) {
+  .sinc-app-shell .top-header { grid-template-columns: auto 1fr auto; gap: var(--space-2); padding: 0 12px; }
+  .sinc-app-shell .top-header-center { display: none !important; }
+  .sinc-app-shell .header-search-mobile { display: inline-flex !important; }
+}
+
+/* 5. Sidebar ------------------------------------------------------------------ */
+.sinc-app-shell .sidebar-navigation {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-3) !important;
+  background: var(--sinc-bg-surface);
+  border-right: 1px solid var(--sinc-border-subtle);
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.sinc-app-shell .sidebar-action-container { padding: 0 0 var(--space-2); }
+.sinc-app-shell .sidebar-create-post-btn {
+  width: 100%;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--brand-gradient);
+  color: #fff;
+  font: 700 14.5px/1 var(--sinc-font-sans);
+  letter-spacing: 0.005em;
+  box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--sinc-brand) 80%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  cursor: pointer;
+  transition: transform var(--sinc-duration-fast) var(--sinc-ease-standard), filter var(--sinc-duration-fast) var(--sinc-ease-standard), box-shadow var(--sinc-duration-normal) var(--sinc-ease-standard);
+}
+.sinc-app-shell .sidebar-create-post-btn:hover { filter: brightness(1.07); transform: translateY(-1px); }
+.sinc-app-shell .sidebar-create-post-btn:active { transform: translateY(0) scale(0.98); }
+
+.sinc-app-shell .sidebar-nav-list { display: flex; flex-direction: column; gap: 2px; }
+.sinc-app-shell .sidebar-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--sinc-text-secondary);
+  font: 600 14.5px/1 var(--sinc-font-sans);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--sinc-duration-fast) var(--sinc-ease-standard), color var(--sinc-duration-fast) var(--sinc-ease-standard);
+}
+.sinc-app-shell .sidebar-nav-item:hover { background: var(--sinc-bg-card-hover); color: var(--sinc-text-primary); }
+.sinc-app-shell .sidebar-nav-item.active { background: var(--brand-tint); color: var(--sinc-text-primary); }
+.sinc-app-shell .sidebar-nav-item.active::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--sinc-brand);
+}
+.sinc-app-shell .sidebar-nav-item.active .nav-icon { color: var(--sinc-brand-bright, var(--sinc-brand)); }
+.sinc-app-shell .nav-item-icon-wrapper { position: relative; display: inline-flex; width: 22px; justify-content: center; flex-shrink: 0; }
+.sinc-app-shell .nav-item-text { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sinc-app-shell .nav-pill-badge {
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--sinc-brand);
+  color: #fff;
+  font: 700 11px/20px var(--sinc-font-sans);
+  text-align: center;
+}
+.sinc-app-shell .nav-icon-badge { display: none; }
+.sinc-app-shell .nav-active-pill { display: none; }
+.sinc-app-shell .sidebar-nav-divider { height: 1px; margin: 10px 8px; background: var(--sinc-border-subtle); }
+
+.sinc-app-shell .sidebar-footer {
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--sinc-border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sinc-app-shell .sidebar-user-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--sinc-duration-fast) var(--sinc-ease-standard);
+}
+.sinc-app-shell .sidebar-user-card:hover { background: var(--sinc-bg-card-hover); }
+.sinc-app-shell .sidebar-user-avatar {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--brand-gradient);
+  color: #fff;
+}
+.sinc-app-shell .sidebar-user-avatar .avatar-initials { font: 700 13px/1 var(--sinc-font-sans); }
+.sinc-app-shell .sidebar-user-avatar .avatar-img { width: 100%; height: 100%; object-fit: cover; }
+.sinc-app-shell .sidebar-user-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sinc-app-shell .sidebar-user-name { font: 700 13.5px/1.2 var(--sinc-font-sans); color: var(--sinc-text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sinc-app-shell .sidebar-user-handle { font: 500 12px/1.2 var(--sinc-font-sans); color: var(--sinc-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sinc-app-shell .sidebar-logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 38px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--sinc-text-muted);
+  font: 600 13.5px/1 var(--sinc-font-sans);
+  cursor: pointer;
+  transition: background-color var(--sinc-duration-fast) var(--sinc-ease-standard), color var(--sinc-duration-fast) var(--sinc-ease-standard);
+}
+.sinc-app-shell .sidebar-logout-btn:hover { background: color-mix(in srgb, var(--sinc-danger) 12%, transparent); color: var(--sinc-danger); }
+
+/* Desktop: persistent sidebar, expanded or icon rail */
+@media (min-width: 1024px) {
+  .sinc-app-shell .sidebar-navigation,
+  .sinc-app-shell .sidebar-navigation.sidebar-collapsed {
+    position: relative !important;
+    transform: none !important;
+    width: var(--shell-sidebar-w) !important;
+    min-width: var(--shell-sidebar-w) !important;
+    max-width: var(--shell-sidebar-w) !important;
+    height: 100%;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    box-shadow: none !important;
+    z-index: 5;
+    border-right-color: var(--sinc-border-subtle) !important;
+    transition: width var(--sinc-duration-normal) var(--sinc-ease-spring), min-width var(--sinc-duration-normal) var(--sinc-ease-spring), max-width var(--sinc-duration-normal) var(--sinc-ease-spring) !important;
+  }
+  .sinc-app-shell .sidebar-navigation.is-rail {
+    width: var(--shell-rail-w) !important;
+    min-width: var(--shell-rail-w) !important;
+    max-width: var(--shell-rail-w) !important;
+    padding: var(--space-4) 12px !important;
+  }
+  .sinc-app-shell .sidebar-navigation.is-rail :is(.nav-item-text, .nav-pill-badge, .sidebar-create-post-btn span, .sidebar-user-info, .sidebar-logout-btn span) { display: none; }
+  .sinc-app-shell .sidebar-navigation.is-rail :is(.sidebar-nav-item, .sidebar-logout-btn) { justify-content: center; padding: 0; }
+  .sinc-app-shell .sidebar-navigation.is-rail .sidebar-user-card { justify-content: center; padding: 6px 0; }
+  .sinc-app-shell .sidebar-navigation.is-rail .sidebar-nav-item.active::before { left: -12px; }
+  .sinc-app-shell .sidebar-navigation.is-rail .nav-icon-badge {
+    display: block;
+    position: absolute;
+    top: -6px;
+    right: -9px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--sinc-brand);
+    color: #fff;
+    font: 700 9.5px/16px var(--sinc-font-sans);
+    text-align: center;
+  }
+  .sinc-app-shell .sidebar-backdrop { display: none !important; }
+}
+
+/* Phones and tablets: off-canvas drawer */
+@media (max-width: 1023px) {
+  .sinc-app-shell .sidebar-navigation,
+  .sinc-app-shell .sidebar-navigation.sidebar-collapsed {
+    position: fixed !important;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 288px !important;
+    min-width: 0 !important;
+    max-width: 86vw !important;
+    z-index: 1000;
+    padding: calc(var(--space-4) + env(safe-area-inset-top, 0px)) var(--space-3) calc(var(--space-4) + env(safe-area-inset-bottom, 0px)) !important;
+    box-shadow: var(--elev-3) !important;
+    opacity: 1 !important;
+    transform: translateX(0) !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transition: transform 280ms var(--sinc-ease-spring), visibility 0s linear 0s !important;
+  }
+  .sinc-app-shell .sidebar-navigation.sidebar-collapsed {
+    transform: translateX(-104%) !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition: transform 240ms var(--sinc-ease-standard), visibility 0s linear 240ms !important;
+  }
+  .sinc-app-shell .sidebar-backdrop {
+    display: block !important;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: var(--sinc-bg-overlay);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 240ms var(--sinc-ease-standard), visibility 0s linear 240ms;
+  }
+  .sinc-app-shell .sidebar-backdrop.backdrop-visible {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transition: opacity 240ms var(--sinc-ease-standard), visibility 0s linear 0s;
+  }
+}
+
+/* The unlabeled domain rail is opt-in (Settings); keep it out of the way on small screens. */
+@media (max-width: 1279px) {
+  .sinc-app-shell .left-rail { display: none !important; }
+}
+
+/* 6. Bottom tab bar ------------------------------------------------------------ */
+@media (min-width: 1024px) {
+  .sinc-app-shell .bottom-nav-container { display: none !important; }
+}
+.sinc-app-shell .bottom-nav {
+  backdrop-filter: saturate(160%) blur(16px);
+  -webkit-backdrop-filter: saturate(160%) blur(16px);
+  box-shadow: var(--elev-3);
+}
+
+/* 7. Screen transition and motion ----------------------------------------------- */
+.sinc-screen {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  animation: sinc-screen-in 280ms var(--sinc-ease-out) both;
+}
+@keyframes sinc-screen-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes sinc-pop-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes sinc-fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sinc-screen,
+  .sinc-app-shell .header-dropdown-menu,
+  .cmdk-overlay,
+  .cmdk-panel { animation: none !important; }
+  .sinc-app-shell .sidebar-navigation,
+  .sinc-app-shell .sidebar-backdrop { transition: none !important; }
+}
+
+/* 8. Command palette ---------------------------------------------------------------- */
+.cmdk-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: max(9vh, 56px) 16px 16px;
+  background: var(--sinc-bg-overlay);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: sinc-fade-in 140ms var(--sinc-ease-out) both;
+}
+.cmdk-panel {
+  width: 100%;
+  max-width: 640px;
+  max-height: min(560px, 78vh);
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  border: 1px solid var(--sinc-border);
+  background: var(--sinc-bg-elevated);
+  box-shadow: var(--elev-3);
+  overflow: hidden;
+  animation: sinc-pop-in 180ms var(--sinc-ease-spring) both;
+}
+.cmdk-input-row { display: flex; align-items: center; gap: 12px; padding: 0 16px; border-bottom: 1px solid var(--sinc-border-subtle); }
+.cmdk-input-icon { color: var(--sinc-text-muted); flex-shrink: 0; }
+.cmdk-input {
+  flex: 1;
+  min-width: 0;
+  height: 58px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--sinc-text-primary);
+  font: 500 16px/1 var(--sinc-font-sans);
+}
+.cmdk-input::placeholder { color: var(--sinc-text-muted); }
+.cmdk-kbd,
+.cmdk-footer kbd {
+  display: inline-block;
+  padding: 3px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--sinc-border);
+  background: var(--sinc-bg-surface);
+  color: var(--sinc-text-secondary);
+  font: 600 11px/1.2 var(--sinc-font-sans);
+}
+.cmdk-list { flex: 1; overflow-y: auto; padding: 8px; overscroll-behavior: contain; }
+.cmdk-group + .cmdk-group { margin-top: 6px; }
+.cmdk-group-title { padding: 10px 10px 6px; font: var(--sinc-text-overline); letter-spacing: var(--sinc-tracking-overline); text-transform: uppercase; color: var(--sinc-text-muted); }
+.cmdk-empty { padding: 10px 12px; color: var(--sinc-text-muted); font: 500 13.5px/1.4 var(--sinc-font-sans); }
+.cmdk-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  color: var(--sinc-text-primary);
+  cursor: pointer;
+  user-select: none;
+}
+.cmdk-item.is-active { background: var(--brand-tint); }
+.cmdk-item-icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--sinc-bg-surface);
+  border: 1px solid var(--sinc-border-subtle);
+  color: var(--sinc-text-secondary);
+}
+.cmdk-item.is-active .cmdk-item-icon { color: var(--sinc-brand-bright, var(--sinc-brand)); border-color: transparent; background: var(--brand-tint-strong); }
+.cmdk-avatar { width: 32px; height: 32px; border-radius: 9px; object-fit: cover; }
+.cmdk-avatar--initials { display: grid; place-items: center; background: var(--brand-gradient); color: #fff; font: 700 12px/1 var(--sinc-font-sans); }
+.cmdk-item-label { flex: 1; min-width: 0; font: 600 14.5px/1.3 var(--sinc-font-sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cmdk-item-hint { flex-shrink: 0; color: var(--sinc-text-muted); font: 500 12.5px/1 var(--sinc-font-sans); }
+.cmdk-enter { color: var(--sinc-text-muted); flex-shrink: 0; }
+.cmdk-footer { display: flex; gap: 18px; padding: 10px 16px; border-top: 1px solid var(--sinc-border-subtle); color: var(--sinc-text-muted); font: 500 12px/1 var(--sinc-font-sans); }
+.cmdk-footer kbd { margin-right: 4px; }
+@media (max-width: 600px) {
+  .cmdk-overlay { padding: 12px; align-items: flex-start; }
+  .cmdk-panel { max-height: 86vh; border-radius: 16px; }
+  .cmdk-footer { display: none; }
+  .cmdk-item-hint { display: none; }
+}
+
+/* 9. Shared components ---------------------------------------------------------------- */
+.sinc-app-shell button:not(:disabled):active { transition-duration: 60ms; }
+
+/* Avatars with initials: always centered, sized to their circle */
+.sinc-app-shell :is(.post-author-avatar, .profile-main-avatar, .notif-avatar, .active-chat-avatar) {
+  display: grid !important;
+  place-items: center;
+}
+
+/* Cards share one surface, border and elevation */
+.sinc-app-shell :is(.post-card, .content-card, .profile-section-card, .profile-completion-card, .domain-card-v2, .settings-panel-card) {
+  border-color: var(--sinc-border-subtle);
+  box-shadow: var(--elev-1);
+}
+
+/* Category chips: consistent pill sizing */
+.sinc-app-shell :is(.feed-category-chip, .category-chip, .updates-category-chip) {
+  transition: background-color var(--sinc-duration-fast) var(--sinc-ease-standard), border-color var(--sinc-duration-fast) var(--sinc-ease-standard), color var(--sinc-duration-fast) var(--sinc-ease-standard);
+}
+
+/* 10. Page refinements ----------------------------------------------------------------- */
+
+/* Feed post card: long names never push the handle onto two lines */
+.sinc-app-shell .post-author-details { min-width: 0; }
+.sinc-app-shell .post-author-details :is(.post-author-name, h3, h4, strong) {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Profile header */
+.sinc-app-shell .profile-main-avatar {
+  width: 112px !important;
+  height: 112px !important;
+  position: relative;
+  z-index: 2;
+  border: 4px solid var(--sinc-bg-card) !important;
+  background: var(--brand-gradient) !important;
+  box-shadow: var(--elev-2) !important;
+}
+.sinc-app-shell .profile-main-avatar .avatar-initials {
+  font: 800 38px/1 var(--sinc-font-sans) !important;
+  letter-spacing: 0.01em;
+  color: #fff;
+}
+@media (max-width: 767px) {
+  .sinc-app-shell .profile-main-avatar { width: 88px !important; height: 88px !important; }
+  .sinc-app-shell .profile-main-avatar .avatar-initials { font-size: 30px !important; }
+}
+
+/* Profile completion: a calm checklist rather than warnings */
+.sinc-app-shell .profile-completion-card {
+  padding: var(--space-5) !important;
+  border-radius: 16px !important;
+  border: 1px solid var(--sinc-border-subtle) !important;
+  background: var(--sinc-bg-card) !important;
+}
+.sinc-app-shell .profile-completion-header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); }
+.sinc-app-shell .completion-title-wrap { display: flex; align-items: flex-start; gap: var(--space-3); }
+.sinc-app-shell .completion-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--brand-tint);
+  color: var(--sinc-brand-bright, var(--sinc-brand));
+}
+.sinc-app-shell .completion-title { margin: 0; font: 700 16px/1.3 var(--sinc-font-sans); color: var(--sinc-text-primary); }
+.sinc-app-shell .completion-caption { margin: 2px 0 0; font: 500 13px/1.45 var(--sinc-font-sans); color: var(--sinc-text-muted); }
+.sinc-app-shell .completion-percentage { font: 800 22px/1 var(--sinc-font-sans); color: var(--sinc-brand-bright, var(--sinc-brand)); letter-spacing: -0.02em; }
+.sinc-app-shell .completion-progress-track { height: 6px !important; margin: var(--space-4) 0 !important; border-radius: 999px !important; background: var(--sinc-border-subtle) !important; overflow: hidden; }
+.sinc-app-shell .completion-progress-fill { height: 100%; border-radius: 999px; background: var(--brand-gradient) !important; min-width: 6px; transition: width 600ms var(--sinc-ease-spring); }
+.sinc-app-shell .completion-subtext { display: block; margin-bottom: var(--space-2); font: var(--sinc-text-overline); letter-spacing: var(--sinc-tracking-overline); text-transform: uppercase; color: var(--sinc-text-muted); }
+.sinc-app-shell .incomplete-sections-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.sinc-app-shell .incomplete-sec-pill {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px !important;
+  border-radius: 999px !important;
+  border: 1px dashed var(--sinc-border-strong) !important;
+  background: transparent !important;
+  color: var(--sinc-text-secondary) !important;
+  font: 600 13px/1 var(--sinc-font-sans) !important;
+  cursor: pointer;
+  transition: border-color var(--sinc-duration-fast) var(--sinc-ease-standard), color var(--sinc-duration-fast) var(--sinc-ease-standard), background-color var(--sinc-duration-fast) var(--sinc-ease-standard);
+}
+.sinc-app-shell .incomplete-sec-pill:hover { border-style: solid !important; border-color: var(--sinc-brand) !important; color: var(--sinc-text-primary) !important; background: var(--brand-tint) !important; }
+.sinc-app-shell .incomplete-sec-pill .sec-alert-icon { color: var(--sinc-brand-bright, var(--sinc-brand)); }
+
+/* Domain cards: each domain has its own glyph on a brand tint */
+.sinc-app-shell .domain-card-icon-circle {
+  background: var(--brand-tint) !important;
+  color: var(--sinc-brand-bright, var(--sinc-brand)) !important;
+  border: 1px solid color-mix(in srgb, var(--sinc-brand) 30%, transparent) !important;
+}
+.sinc-app-shell .domain-card-v2 { transition: transform var(--sinc-duration-normal) var(--sinc-ease-spring), border-color var(--sinc-duration-fast) var(--sinc-ease-standard), box-shadow var(--sinc-duration-normal) var(--sinc-ease-standard); }
+.sinc-app-shell .domain-card-v2:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--sinc-brand) 40%, var(--sinc-border)); box-shadow: var(--elev-2); }
+@media (prefers-reduced-motion: reduce) {
+  .sinc-app-shell .domain-card-v2:hover,
+  .sinc-app-shell .sidebar-create-post-btn:hover { transform: none; }
+}

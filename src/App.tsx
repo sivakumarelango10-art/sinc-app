@@ -79,6 +79,8 @@ import { checkIsDomainMember } from './lib/domainUtils';
 import { getOrCreateDirectConversation, markConversationAsRead } from './messaging/services/conversationService';
 import { domains, FEED_CATEGORIES } from './data/mockData';
 import { parseRoute, pushRoute, replaceRoute } from './lib/routeUtils';
+import { useMediaQuery, DESKTOP_QUERY } from './lib/useMediaQuery';
+import CommandPalette from './components/CommandPalette';
 import { useToast } from './context/ToastContext';
 
 function isUuid(str: string): boolean {
@@ -184,7 +186,8 @@ export function MainAppContent() {
     try {
       const stored = localStorage.getItem('sinc_left_sidebar_open');
       if (stored !== null) return stored !== 'false';
-      if (typeof window !== 'undefined' && window.innerWidth <= 768) {
+      // Below the desktop breakpoint the sidebar is a drawer: start closed.
+      if (typeof window !== 'undefined' && window.innerWidth < 1024) {
         return false;
       }
       return true;
@@ -195,10 +198,11 @@ export function MainAppContent() {
 
   const [showVerticalRail, setShowVerticalRail] = useState(() => {
     try {
+      // Off by default: the labeled sidebar is the primary navigation. Members can turn it on in Settings.
       const stored = localStorage.getItem('sinc_show_vertical_rail');
-      return stored !== null ? stored !== 'false' : true;
+      return stored !== null ? stored !== 'false' : false;
     } catch (e) {
-      return true;
+      return false;
     }
   });
 
@@ -210,6 +214,26 @@ export function MainAppContent() {
       return true;
     }
   });
+
+  const isDesktop = useMediaQuery(DESKTOP_QUERY);
+  const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
+
+  // ⌘K / Ctrl+K anywhere, or "/" when not typing, opens the command palette.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const typing = !!target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsCommandPaletteOpen((open) => !open);
+      } else if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        setIsCommandPaletteOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   useEffect(() => {
     const handleNavPrefsSync = () => {
@@ -1165,7 +1189,9 @@ export function MainAppContent() {
   // 2. If the main left sidebar is expanded (showing full labels), hide the floating bottom nav (mutually exclusive).
   // 3. If an active direct messaging conversation is open, hide the floating bottom nav (preserves existing messaging rule).
   const isDirectChatOpen = activeTab === 'messages' && Boolean(selectedConversation?.id);
-  const shouldShowBottomNav = showBottomNav && !isLeftSidebarOpen && !isDirectChatOpen;
+  // The bottom tab bar is a phone/tablet pattern: never shown at the desktop breakpoint.
+  const shouldShowBottomNav = showBottomNav && !isDesktop && !isLeftSidebarOpen && !isDirectChatOpen;
+  const screenKey = `${activeTab}:${profileSubView}:${domainSubView}:${messagesSubView}:${selectedProfileUser?.id || ''}`;
 
   return (
     <div className="sinc-app-shell">
@@ -1188,6 +1214,21 @@ export function MainAppContent() {
         onToggleSidebar={handleToggleLeftSidebar}
         isSidebarOpen={isLeftSidebarOpen}
         onLogout={logout}
+        onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
+      />
+
+      <CommandPalette
+        open={isCommandPaletteOpen}
+        onClose={() => setIsCommandPaletteOpen(false)}
+        onNavigate={(tabId) => handleTabChange(tabId)}
+        onOpenProfile={(profile) => handleSelectProfileFromSearch(profile, activeTab)}
+        onOpenDomain={(domain) => {
+          setActiveDomainId(domain.id);
+          setActiveTab('domains');
+          setDomainSubView('domain');
+          pushRoute({ tab: 'domains', domainSubView: 'domain', activeDomainId: domain.id });
+        }}
+        onFullSearch={() => handleTabChange('search')}
       />
 
       {/* Main Persistent Layout: Full Left Menu + Floating Vertical Rail + Viewport + Floating Bottom Nav */}
@@ -1247,7 +1288,9 @@ export function MainAppContent() {
           >
             <Suspense fallback={<PageLoadingFallback />}>
               <ErrorBoundary sectionName={activeTab}>
-                {renderScreen()}
+                <div className="sinc-screen" key={screenKey}>
+                  {renderScreen()}
+                </div>
               </ErrorBoundary>
             </Suspense>
           </div>

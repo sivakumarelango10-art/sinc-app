@@ -34,7 +34,7 @@ import ProfileProjects from '../components/profile/ProfileProjects';
 import ProfileExperience from '../components/profile/ProfileExperience';
 import ProfileEducation from '../components/profile/ProfileEducation';
 import { categoryLabel } from '@sinc/shared';
-import { Lock, FileText, FolderGit2, Briefcase, GraduationCap, Info } from 'lucide-react';
+import { Lock, FileText, FolderGit2, Briefcase, GraduationCap, Info, Sparkles, Plus } from 'lucide-react';
 
 export interface ProfileProps {
   targetUser?: any;
@@ -776,10 +776,13 @@ export default function Profile({
           <div className="profile-completion-card">
             <div className="profile-completion-header">
               <div className="completion-title-wrap">
-                <span className="completion-icon">📊</span>
-                <h3 className="completion-title">Profile Completion</h3>
+                <span className="completion-icon" aria-hidden="true"><Sparkles size={16} /></span>
+                <div>
+                  <h3 className="completion-title">Complete your profile</h3>
+                  <p className="completion-caption">Members with complete profiles get found and followed more often.</p>
+                </div>
               </div>
-              <span className="completion-percentage">{profileCompletion.percentage}%</span>
+              <span className="completion-percentage" aria-label={`${profileCompletion.percentage}% complete`}>{profileCompletion.percentage}%</span>
             </div>
 
             {/* Progress Bar */}
@@ -793,7 +796,7 @@ export default function Profile({
             {/* Incomplete Sections Warnings & Quick Action Buttons */}
             {profileCompletion.incompleteSections.length > 0 && (
               <div className="completion-incomplete-wrap">
-                <span className="completion-subtext">Incomplete sections:</span>
+                <span className="completion-subtext">Still to add</span>
                 <div className="incomplete-sections-list">
                   {profileCompletion.incompleteSections.map((sec: any) => (
                     <button
@@ -802,8 +805,8 @@ export default function Profile({
                       onClick={() => handleOpenWizardAtStep(sec.step)}
                       className="incomplete-sec-pill"
                     >
-                      <span className="sec-alert-icon">⚠</span>
-                      <span>Complete {sec.name}</span>
+                      <Plus size={14} className="sec-alert-icon" aria-hidden="true" />
+                      <span>{sec.name}</span>
                     </button>
                   ))}
                 </div>

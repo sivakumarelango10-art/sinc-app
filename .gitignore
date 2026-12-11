@@ -65,3 +65,6 @@ apps/mobile/ios/
 
 # Claude Code per-user settings
 .claude/settings.local.json
+
+# Visual test screenshots (regenerate with tests/visual/capture.mjs)
+reports/visual/

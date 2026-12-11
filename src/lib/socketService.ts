@@ -12,11 +12,13 @@ import { useSocketStore } from '../stores/useSocketStore';
 let socket: Socket | null = null;
 let currentAuth: { userId: string; token: string } | null = null;
 
-const SOCKET_URL =
-  process.env.NEXT_PUBLIC_SOCKET_URL ||
-  (typeof window !== 'undefined' ? `${window.location.protocol}//${window.location.hostname}:3001` : 'http://localhost:3001');
+// The gateway is optional (.env.example: "Leave empty to disable"). Without a configured URL the
+// client must not guess one: guessing <host>:3001 made every visitor's browser retry a socket
+// that does not exist.
+const SOCKET_URL = (process.env.NEXT_PUBLIC_SOCKET_URL || '').trim();
 
 export function initSocketClient(userId: string, token?: string | null): Socket | null {
+  if (!SOCKET_URL) return null; // typing and presence indicators are simply absent
   if (typeof window === 'undefined' || !userId) return null;
 
   if (!token) {

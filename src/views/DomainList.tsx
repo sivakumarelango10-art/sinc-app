@@ -1,29 +1,10 @@
 import React, { useState } from 'react';
+import DomainGlyph from '../components/common/DomainGlyph';
 import { useAuth } from '../context/AuthContext';
 import { domains as defaultDomains } from '../data/mockData';
 import { setUserDomainMemberships } from '../lib/profileService';
 import { checkIsDomainMember } from '../lib/domainUtils';
-import {
-  Compass,
-  Search,
-  Users,
-  MessageSquare,
-  Check,
-  Plus,
-  ArrowRight,
-  Sparkles,
-  Layers,
-  Code,
-  TrendingUp,
-  Share2,
-  Palette,
-  Utensils,
-  Cpu,
-  Binary,
-  Shield,
-  DollarSign,
-  Briefcase
-} from 'lucide-react';
+import { Search, MessageSquare, Check, Plus, ArrowRight } from 'lucide-react';
 import type { DomainItem } from '@/types';
 
 interface DomainListProps {
@@ -60,33 +41,6 @@ export default function DomainList({ domains = defaultDomains, onSelectDomain }:
       console.warn('Failed to update domain membership:', err);
     } finally {
       setMembershipLoading((prev) => ({ ...prev, [domainId]: false }));
-    }
-  };
-
-  const renderDomainIcon = (iconType?: string) => {
-    switch (iconType) {
-      case 'code':
-        return <Code size={20} className="domain-icon-svg" />;
-      case 'trending-up':
-        return <TrendingUp size={20} className="domain-icon-svg" />;
-      case 'palette':
-        return <Palette size={20} className="domain-icon-svg" />;
-      case 'share-2':
-        return <Share2 size={20} className="domain-icon-svg" />;
-      case 'utensils':
-        return <Utensils size={20} className="domain-icon-svg" />;
-      case 'cpu':
-        return <Cpu size={20} className="domain-icon-svg" />;
-      case 'binary':
-        return <Binary size={20} className="domain-icon-svg" />;
-      case 'shield':
-        return <Shield size={20} className="domain-icon-svg" />;
-      case 'dollar-sign':
-        return <DollarSign size={20} className="domain-icon-svg" />;
-      case 'briefcase':
-        return <Briefcase size={20} className="domain-icon-svg" />;
-      default:
-        return <Layers size={20} className="domain-icon-svg" />;
     }
   };
 
@@ -174,7 +128,7 @@ export default function DomainList({ domains = defaultDomains, onSelectDomain }:
                 {/* Domain Card Visual Top Banner */}
                 <div className="domain-card-banner">
                   <div className="domain-card-icon-circle">
-                    {renderDomainIcon(domain.iconType)}
+                    <DomainGlyph iconType={domain.iconType || domain.icon_type || domain.id} size={20} className="domain-icon-svg" />
                   </div>
                   <button
                     type="button"

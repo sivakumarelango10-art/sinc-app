@@ -1,6 +1,24 @@
 import { supabase, isSupabaseConfigured } from './supabase';
 import type { AchievementItem } from '@/types';
 
+
+// ---------------------------------------------------------------------------
+// Column mapping. The UI uses its own field names; `profile_achievements` stores some of them under
+// different column names (see migration 20261211000007). Writes go through toDb, reads through fromDb.
+// ---------------------------------------------------------------------------
+const RENAMED_COLUMNS: ReadonlyArray<[string, string]> = [['achievement_date', 'date']];
+const toDb = (payload: Record<string, any>): Record<string, any> => {
+  const out: Record<string, any> = { ...payload };
+  for (const [uiKey, column] of RENAMED_COLUMNS) {
+    if (uiKey in out) {
+      out[column] = out[uiKey];
+      delete out[uiKey];
+    }
+  }
+  return out;
+};
+const fromDb = (row: any): any => (row ? { ...row, achievement_date: row.achievement_date ?? row.date } : row);
+
 const ACHIEVEMENTS_CACHE_PREFIX = 'sync_user_achievements_';
 
 /**
@@ -69,10 +87,10 @@ export async function getAchievementsByUserId(userId: string | null | undefined)
         .from('profile_achievements')
         .select('*')
         .eq('user_id', userId)
-        .order('achievement_date', { ascending: false });
+        .order('created_at', { ascending: false });
 
       if (!error && Array.isArray(data)) {
-        const sorted = sortAchievements(data);
+        const sorted = sortAchievements(data.map(fromDb));
         saveLocalAchievements(userId, sorted);
         return sorted;
       }
@@ -121,7 +139,7 @@ export async function createAchievement(arg1: any, arg2?: any): Promise<any> {
 
   const { data, error } = await supabase
     .from('profile_achievements')
-    .insert([newEntry])
+    .insert([toDb(newEntry)])
     .select()
     .single();
 
@@ -133,7 +151,7 @@ export async function createAchievement(arg1: any, arg2?: any): Promise<any> {
   const list = getLocalAchievements(userId);
   saveLocalAchievements(userId, [data, ...list.filter(a => a.id !== data.id)]);
   notifyAchievementListeners();
-  return data;
+  return fromDb(data);
 }
 
 export type { AchievementItem };
@@ -163,7 +181,7 @@ export async function updateAchievement(arg1: any, arg2: any, arg3?: any): Promi
 
   let query = supabase
     .from('profile_achievements')
-    .update(cleanedData)
+    .update(toDb(cleanedData))
     .eq('id', achievementId);
 
   if (passedUserId) {
@@ -184,7 +202,7 @@ export async function updateAchievement(arg1: any, arg2: any, arg3?: any): Promi
     saveLocalAchievements(userId, updatedList);
   }
   notifyAchievementListeners();
-  return data;
+  return fromDb(data);
 }
 
 /**

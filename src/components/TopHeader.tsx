@@ -31,19 +31,20 @@ export interface TopHeaderProps {
   onSearchClick?: () => void;
   onNotificationClick?: () => void;
   isNotificationActive?: boolean;
+  /** Opens the global command palette (⌘K). */
+  onOpenCommandPalette?: () => void;
 }
 
 export default function TopHeader({
   activeTab = 'home',
   onSelectTab = () => {},
-  onSearch,
-  onSearchSubmit,
   onToggleSidebar = () => {},
   isSidebarOpen = false,
   currentUser,
   currentProfile,
   unreadNotificationsCount,
-  onLogout
+  onLogout,
+  onOpenCommandPalette
 }: TopHeaderProps) {
   const { user: authUser, logout: authLogout } = useAuth();
   const user = authUser || currentUser || currentProfile;
@@ -56,7 +57,10 @@ export default function TopHeader({
     ? (Number(unreadNotificationsCount) || 0)
     : (hookUnreadCount || 0);
 
-  const [headerSearchQuery, setHeaderSearchQuery] = useState('');
+  const [isMac, setIsMac] = useState(false);
+  useEffect(() => {
+    setIsMac(typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent));
+  }, []);
   const [showUserDropdown, setShowUserDropdown] = useState(false);
   const userDropdownRef = useRef<HTMLDivElement>(null);
 
@@ -71,21 +75,6 @@ export default function TopHeader({
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const handleSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (headerSearchQuery.trim()) {
-      if (onSearchSubmit) {
-        onSearchSubmit(headerSearchQuery.trim());
-      } else if (onSearch) {
-        onSearch(headerSearchQuery.trim());
-      } else {
-        onSelectTab('search');
-      }
-    } else {
-      onSelectTab('search');
-    }
-  };
-
   const handleLogout = async () => {
     setShowUserDropdown(false);
     if (onLogout) {
@@ -95,7 +84,7 @@ export default function TopHeader({
     }
   };
 
-  const userName = user?.name || 'Alex Rivers';
+  const userName = user?.name || user?.username || 'Member';
   const userRole = user?.role || 'Member';
   const initials = userName
     .split(' ')
@@ -119,39 +108,41 @@ export default function TopHeader({
           {isSidebarOpen ? <PanelLeftClose size={19} /> : <PanelLeftOpen size={19} />}
         </button>
 
-        <div
+        <a
+          href="/"
           className="brand-logo-container"
-          onClick={() => onSelectTab('home')}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => { if (e.key === 'Enter') onSelectTab('home'); }}
-          title="SINC Platform — Home"
-          aria-label="SINC Platform — Home"
+          onClick={(e) => { e.preventDefault(); onSelectTab('home'); }}
+          aria-label="SINC home"
         >
-          <SincLogo size={36} className="topheader-logo" alt="" role="presentation" />
-          <span className="brand-title">SINC</span>
-          <span className="brand-badge">TECH</span>
-        </div>
+          <SincLogo variant="lockup" size={34} alt="SINC" className="topheader-logo" />
+        </a>
       </div>
 
-      {/* Center Global Search Field */}
+      {/* Center: global search opens the command palette */}
       <div className="top-header-center">
-        <form className="global-search-form" onSubmit={handleSearchSubmit}>
+        <button
+          type="button"
+          className="global-search-trigger"
+          onClick={() => (onOpenCommandPalette ? onOpenCommandPalette() : onSelectTab('search'))}
+          aria-label="Search SINC"
+          aria-keyshortcuts="Control+K Meta+K"
+        >
           <Search size={16} className="global-search-icon" aria-hidden="true" />
-          <input
-            type="text"
-            className="global-search-input"
-            placeholder="Search people, domains, topics..."
-            value={headerSearchQuery}
-            onChange={(e) => setHeaderSearchQuery(e.target.value)}
-            aria-label="Global search query"
-          />
-          <kbd className="global-search-shortcut" title="Press Enter to search">↵</kbd>
-        </form>
+          <span className="global-search-placeholder">Search people, domains, or jump to…</span>
+          <kbd className="global-search-shortcut">{isMac ? '⌘' : 'Ctrl'} K</kbd>
+        </button>
       </div>
 
       {/* Right Controls: Notifications, User Profile */}
       <div className="top-header-right">
+        <button
+          type="button"
+          className="header-action-btn header-search-mobile"
+          onClick={() => (onOpenCommandPalette ? onOpenCommandPalette() : onSelectTab('search'))}
+          aria-label="Search SINC"
+        >
+          <Search size={18} aria-hidden="true" />
+        </button>
         {/* Notifications Bell Button */}
         <button
           type="button"

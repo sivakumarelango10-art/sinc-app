@@ -1,6 +1,24 @@
 import { supabase, isSupabaseConfigured } from './supabase';
 import type { CertificationItem } from '@/types';
 
+
+// ---------------------------------------------------------------------------
+// Column mapping. The UI uses its own field names; `profile_certifications` stores some of them under
+// different column names (see migration 20261211000007). Writes go through toDb, reads through fromDb.
+// ---------------------------------------------------------------------------
+const RENAMED_COLUMNS: ReadonlyArray<[string, string]> = [['title', 'name'], ['expiration_date', 'expiry_date']];
+const toDb = (payload: Record<string, any>): Record<string, any> => {
+  const out: Record<string, any> = { ...payload };
+  for (const [uiKey, column] of RENAMED_COLUMNS) {
+    if (uiKey in out) {
+      out[column] = out[uiKey];
+      delete out[uiKey];
+    }
+  }
+  return out;
+};
+const fromDb = (row: any): any => (row ? { ...row, title: row.title ?? row.name, expiration_date: row.expiration_date ?? row.expiry_date } : row);
+
 const CERTIFICATIONS_CACHE_PREFIX = 'sync_user_certifications_';
 
 /**
@@ -72,7 +90,7 @@ export async function getCertificationsByUserId(userId: string | null | undefine
         .order('issue_date', { ascending: false });
 
       if (!error && Array.isArray(data)) {
-        const sorted = sortCertifications(data);
+        const sorted = sortCertifications(data.map(fromDb));
         saveLocalCertifications(userId, sorted);
         return sorted;
       }
@@ -122,7 +140,7 @@ export async function createCertification(arg1: any, arg2?: any): Promise<any> {
 
   const { data, error } = await supabase
     .from('profile_certifications')
-    .insert([newEntry])
+    .insert([toDb(newEntry)])
     .select()
     .single();
 
@@ -134,7 +152,7 @@ export async function createCertification(arg1: any, arg2?: any): Promise<any> {
   const list = getLocalCertifications(userId);
   saveLocalCertifications(userId, [data, ...list.filter(c => c.id !== data.id)]);
   notifyCertificationListeners();
-  return data;
+  return fromDb(data);
 }
 
 export type { CertificationItem };
@@ -164,7 +182,7 @@ export async function updateCertification(arg1: any, arg2: any, arg3?: any): Pro
 
   let query = supabase
     .from('profile_certifications')
-    .update(cleanedData)
+    .update(toDb(cleanedData))
     .eq('id', certificationId);
 
   if (passedUserId) {
@@ -185,7 +203,7 @@ export async function updateCertification(arg1: any, arg2: any, arg3?: any): Pro
     saveLocalCertifications(userId, updatedList);
   }
   notifyCertificationListeners();
-  return data;
+  return fromDb(data);
 }
 
 /**

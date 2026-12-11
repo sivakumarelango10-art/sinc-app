@@ -7,7 +7,7 @@ export default function LegalPage({ title, updated, children }: { title: string;
     <div className="sinc-legal">
       <header className="sinc-legal-header">
         <Link href="/" className="sinc-legal-brand">
-          <img src="/images/sinc-official-logo-transparent.png" alt="" width={32} height={32} />
+          <img src="/brand/sinc-emblem-64.png" alt="" width={32} height={32} />
           <span>SINC</span>
         </Link>
         <nav aria-label="Legal">
