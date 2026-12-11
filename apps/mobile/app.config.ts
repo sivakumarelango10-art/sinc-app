@@ -40,6 +40,17 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     'expo-router',
     'expo-secure-store',
     'expo-font',
+    // Stories use the system photo picker (no library permission on iOS 14+ / Android 13+).
+    // Camera and microphone are not used, so their permissions are removed from the build.
+    [
+      'expo-image-picker',
+      {
+        photosPermission: 'SINC opens your photo library only when you choose a photo or video to share in a story.',
+        cameraPermission: false,
+        microphonePermission: false,
+      },
+    ],
+    'expo-video',
     [
       'expo-splash-screen',
       {

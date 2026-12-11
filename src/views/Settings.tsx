@@ -398,8 +398,8 @@ export default function Settings({
                 <div>
                   <h2 className="section-title">Appearance & Color Scheme</h2>
                   <p className="section-desc">
-                    Customize the interface appearance. Choose between the new Midnight Navy dark theme,
-                    standard light theme, or automatic system sync.
+                    Choose Dark, Light, or System to follow your device. Your choice is saved to your account,
+                    so the SINC mobile app uses it too.
                   </p>
                 </div>
               </div>
@@ -456,7 +456,7 @@ export default function Settings({
                       )}
                     </div>
                     <p className="theme-desc">
-                      Deep Midnight Navy (#080E18) with vibrant Electric Blue accents (#2878FF). Recommended for low-light environments and optimal contrast.
+                      Graphite-navy surfaces with a soft blue accent, built for low light. Text meets WCAG AA contrast.
                     </p>
                   </div>
                 </div>

@@ -15,7 +15,7 @@ import {
 import { AuthProvider, useAuth } from '@/providers/AuthProvider';
 import { QueryProvider } from '@/providers/QueryProvider';
 import { ModerationProvider } from '@/providers/ModerationProvider';
-import { AppearanceProvider } from '@/providers/AppearanceProvider';
+import { AppearanceProvider, AppearanceSync } from '@/providers/AppearanceProvider';
 import { useTheme } from '@/theme';
 import { ConfigMissing } from '@/components/ConfigMissing';
 import { env } from '@/lib/env';
@@ -24,6 +24,7 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 
 function RootNavigator() {
   const { session, isLoading } = useAuth();
+  const accountId = session?.user?.id ?? null;
   const t = useTheme();
 
   React.useEffect(() => {
@@ -34,6 +35,7 @@ function RootNavigator() {
 
   return (
     <>
+      <AppearanceSync userId={accountId} />
       <StatusBar style={t.name === 'dark' ? 'light' : 'dark'} />
       <Stack
         screenOptions={{

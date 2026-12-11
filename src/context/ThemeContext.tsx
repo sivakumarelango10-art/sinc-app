@@ -1,6 +1,8 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { useAuth } from './AuthContext';
+import { supabase, isSupabaseConfigured } from '../lib/supabase';
 
 export type ThemeMode = 'light' | 'dark' | 'system';
 export type EffectiveTheme = 'light' | 'dark';
@@ -62,9 +64,36 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     // Update meta theme-color for mobile browsers
     const metaThemeColor = document.querySelector('meta[name="theme-color"]');
     if (metaThemeColor) {
-      metaThemeColor.setAttribute('content', effectiveTheme === 'dark' ? '#080E18' : '#F4F7FC');
+      metaThemeColor.setAttribute('content', effectiveTheme === 'dark' ? '#0B1017' : '#F4F7FB');
     }
   }, [effectiveTheme]);
+
+  // The choice follows the account (profiles.appearance), so web and the mobile app match.
+  // On sign-in the saved account value wins; changes here are written back.
+  const { user } = useAuth();
+  const userId = (user as { id?: string } | null)?.id;
+  useEffect(() => {
+    if (!userId || !isSupabaseConfigured) return;
+    let cancelled = false;
+    supabase
+      .from('profiles')
+      .select('appearance')
+      .eq('id', userId)
+      .maybeSingle()
+      .then(({ data }) => {
+        const saved = (data as { appearance?: string } | null)?.appearance as ThemeMode | undefined;
+        if (cancelled || !saved || !['light', 'dark', 'system'].includes(saved)) return;
+        setThemeState(saved);
+        try {
+          localStorage.setItem('sinc_theme', saved);
+        } catch {
+          /* private mode */
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [userId]);
 
   const setTheme = (newTheme: ThemeMode) => {
     if (!['light', 'dark', 'system'].includes(newTheme)) return;
@@ -73,6 +102,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       localStorage.setItem('sinc_theme', newTheme);
     } catch (e) {
       console.warn('Unable to persist theme to localStorage', e);
+    }
+    if (userId && isSupabaseConfigured) {
+      supabase.from('profiles').update({ appearance: newTheme }).eq('id', userId).then(({ error }) => {
+        if (error) console.warn('[Theme] could not save appearance to the account', error.message);
+      });
     }
   };
 

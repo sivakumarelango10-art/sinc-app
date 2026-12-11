@@ -48,24 +48,24 @@ function nativeExtras(name: ThemeName) {
     /** Accent for text, icons and selected states: the readable brand blue on each theme. */
     accent: dark ? c.brandBright : c.brand,
     /** Hairline used for card edges and separators. */
-    hairline: dark ? 'rgba(148, 178, 230, 0.10)' : 'rgba(15, 40, 90, 0.08)',
+    hairline: dark ? 'rgba(170, 190, 220, 0.09)' : 'rgba(15, 40, 90, 0.08)',
     /** Brand gradient for hero areas (profile cover, auth backdrop). Same hues as the emblem. */
-    heroGradient: dark ? (['#0E2A5C', '#123A86', '#0B1321'] as const) : (['#1F6BF0', '#3B82F6', '#9CC2FF'] as const),
+    heroGradient: dark ? (['#1B3566', '#162A4F', '#10161F'] as const) : (['#1F6BF0', '#3B82F6', '#9CC2FF'] as const),
     /** Soft glow behind the emblem on auth screens. */
-    glow: dark ? 'rgba(59, 130, 246, 0.22)' : 'rgba(31, 107, 240, 0.14)',
+    glow: dark ? 'rgba(77, 140, 245, 0.18)' : 'rgba(31, 107, 240, 0.14)',
     /** Frosted tab bar / header background. */
-    chrome: dark ? 'rgba(11, 19, 33, 0.94)' : 'rgba(255, 255, 255, 0.96)',
+    chrome: dark ? 'rgba(16, 22, 31, 0.96)' : 'rgba(255, 255, 255, 0.96)',
     /** Skeleton placeholder fill. */
-    skeleton: dark ? '#16243A' : '#E6ECF5',
+    skeleton: dark ? '#1A2230' : '#E6ECF5',
     /** Muted tones for initials avatars, so different people are told apart at a glance. */
     avatarTones: dark
       ? [
-          { bg: '#163463', fg: '#9CC2FF' },
-          { bg: '#2A2160', fg: '#C4B5FD' },
-          { bg: '#0F3B3A', fg: '#7EE0D2' },
-          { bg: '#3D2A12', fg: '#F6C17B' },
-          { bg: '#3A1730', fg: '#F5A3CF' },
-          { bg: '#1D3317', fg: '#A6E08F' },
+          { bg: '#1B2E4E', fg: '#A7C8FF' },
+          { bg: '#272448', fg: '#C9BEFF' },
+          { bg: '#14322F', fg: '#86DDCF' },
+          { bg: '#342818', fg: '#F2C98A' },
+          { bg: '#33202D', fg: '#F2AFD3' },
+          { bg: '#1E2D1C', fg: '#ADDB98' },
         ]
       : [
           { bg: '#D6E6FF', fg: '#1650C4' },

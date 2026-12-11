@@ -32,3 +32,6 @@ const supabaseUrl: string = isSupabaseConfigured && rawUrl ? rawUrl : 'https://p
 const supabaseKey: string = isSupabaseConfigured && rawKey ? rawKey : 'placeholder-publishable-key';
 
 export const supabase: SupabaseClient = createClient(supabaseUrl, supabaseKey);
+/** Public project URL and publishable key, for direct REST calls (e.g. upload with progress). */
+export const supabaseProjectUrl = supabaseUrl;
+export const supabasePublishableKey = supabaseKey;

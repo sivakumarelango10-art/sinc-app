@@ -1,6 +1,8 @@
-import { supabase, isSupabaseConfigured } from './supabase';
+import { STORY_BUCKET, STORY_SIGNED_URL_TTL_SECONDS, storyMediaPath, storyMediaPathFromUrl } from '@sinc/shared';
+import { supabase, isSupabaseConfigured, supabaseProjectUrl, supabasePublishableKey } from './supabase';
 
-export const UPDATE_MEDIA_BUCKET = 'updates-media';
+/** Stories are called Updates in the product. Media lives in a private bucket (migration 20261211000008). */
+export const UPDATE_MEDIA_BUCKET = STORY_BUCKET;
 
 const UPDATE_COLUMNS = 'id, user_id, category_id, content, media_url, media_type, created_at, expires_at';
 
@@ -145,28 +147,81 @@ export async function createUpdate({
   return { data: withProfile, error: null };
 }
 
+/**
+ * Uploads story media to the private bucket with real progress (XHR upload events), and returns
+ * the storage path. The path, not a public URL, is what gets stored in updates.media_url.
+ */
 export async function uploadUpdateMedia(
   file: File,
   userId: string,
-  updateId: string
-): Promise<{ data: { path: string; publicUrl: string } | null; error: any }> {
+  updateId: string,
+  onProgress?: (fraction: number) => void
+): Promise<{ data: { path: string } | null; error: any }> {
   if (!isSupabaseConfigured || !file || !userId || !updateId) {
     return { data: null, error: new Error('Media uploads require an authenticated Supabase user.') };
   }
-
   const authenticated = await getAuthenticatedUserId('upload update media', userId);
   if (authenticated.error) return { data: null, error: authenticated.error };
+  const { data: sessionData } = await supabase.auth.getSession();
+  const token = sessionData.session?.access_token;
+  if (!token) return { data: null, error: Object.assign(new Error('Sign in again to upload.'), { status: 401 }) };
 
-  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '-');
-  const path = `updates/${authenticated.userId}/${updateId}/${safeName}`;
-  const upload = await supabase.storage.from(UPDATE_MEDIA_BUCKET).upload(path, file, { upsert: false });
-  if (upload.error) {
-    logSupabaseError('upload update media', upload.error);
-    return { data: null, error: upload.error };
+  const path = storyMediaPath(authenticated.userId!, updateId, file.name);
+  const url = `${supabaseProjectUrl}/storage/v1/object/${UPDATE_MEDIA_BUCKET}/${path.split('/').map(encodeURIComponent).join('/')}`;
+  const error = await new Promise<any>((resolve) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', url);
+    xhr.setRequestHeader('Authorization', `Bearer ${token}`);
+    xhr.setRequestHeader('apikey', supabasePublishableKey);
+    xhr.setRequestHeader('x-upsert', 'false');
+    xhr.setRequestHeader('Content-Type', file.type || 'application/octet-stream');
+    xhr.upload.onprogress = (e) => e.lengthComputable && onProgress?.(e.loaded / e.total);
+    xhr.onload = () => (xhr.status >= 200 && xhr.status < 300 ? resolve(null) : resolve(Object.assign(new Error(xhr.responseText || 'Upload failed'), { status: xhr.status })));
+    xhr.onerror = () => resolve(Object.assign(new Error('Network error while uploading'), { status: 0 }));
+    xhr.send(file);
+  });
+  if (error) {
+    logSupabaseError('upload update media', error);
+    return { data: null, error };
   }
+  onProgress?.(1);
+  return { data: { path }, error: null };
+}
 
-  const publicUrl = supabase.storage.from(UPDATE_MEDIA_BUCKET).getPublicUrl(path).data.publicUrl;
-  return { data: { path, publicUrl }, error: null };
+/**
+ * Short-lived signed URLs for story media (the bucket is private; the storage policy only signs
+ * media of live stories the viewer may see). Accepts stored paths and legacy public URLs.
+ */
+export async function signUpdateMedia(mediaUrls: (string | null | undefined)[]): Promise<Map<string, string>> {
+  const pairs = mediaUrls.map((u) => [u, storyMediaPathFromUrl(u)] as const).filter((p): p is readonly [string, string] => !!p[0] && !!p[1]);
+  const out = new Map<string, string>();
+  if (!pairs.length) return out;
+  const { data, error } = await supabase.storage.from(UPDATE_MEDIA_BUCKET).createSignedUrls([...new Set(pairs.map((p) => p[1]))], STORY_SIGNED_URL_TTL_SECONDS);
+  if (error) {
+    logSupabaseError('sign update media', error);
+    return out;
+  }
+  const byPath = new Map((data || []).filter((d) => d.signedUrl).map((d) => [d.path as string, d.signedUrl as string]));
+  pairs.forEach(([original, path]) => byPath.has(path) && out.set(original, byPath.get(path)!));
+  return out;
+}
+
+export interface UpdateViewer {
+  viewer_id: string;
+  viewed_at: string;
+  profile: { id: string; name: string; username: string; avatar_url: string | null } | null;
+}
+
+/** Who has seen one of your stories. RLS returns rows only to the story's author (and each viewer's own row). */
+export async function getUpdateViewers(updateId: string): Promise<{ data: UpdateViewer[]; error: any }> {
+  const { data, error } = await supabase
+    .from('update_views')
+    .select('viewer_id, viewed_at, profile:profiles!update_views_viewer_id_fkey(id, name, username, avatar_url)')
+    .eq('update_id', updateId)
+    .order('viewed_at', { ascending: false })
+    .limit(200);
+  if (error) logSupabaseError('load update viewers', error);
+  return { data: (data as unknown as UpdateViewer[]) || [], error };
 }
 
 export async function removeUpdateMedia(path: string, userId: string): Promise<{ error: any }> {
@@ -206,13 +261,6 @@ export async function recordUpdateView(updateId: string, viewerId?: string | nul
     return { error: authError || new Error('No authenticated Supabase user.') };
   }
 
-  console.debug('[Updates] Recording Story view', {
-    operation: 'record update view',
-    authenticatedUserId,
-    viewerId: authenticatedUserId,
-    suppliedViewerId: viewerId || null,
-    updateId
-  });
 
   const { error } = await supabase
     .from('update_views')

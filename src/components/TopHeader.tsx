@@ -12,6 +12,7 @@ import {
   PanelLeftClose,
   PanelLeftOpen
 } from 'lucide-react';
+import Link from 'next/link';
 import SincLogo from './common/SincLogo';
 
 export interface TopHeaderProps {
@@ -108,14 +109,14 @@ export default function TopHeader({
           {isSidebarOpen ? <PanelLeftClose size={19} /> : <PanelLeftOpen size={19} />}
         </button>
 
-        <a
+        <Link
           href="/"
           className="brand-logo-container"
           onClick={(e) => { e.preventDefault(); onSelectTab('home'); }}
           aria-label="SINC home"
         >
           <SincLogo variant="lockup" size={34} alt="SINC" className="topheader-logo" />
-        </a>
+        </Link>
       </div>
 
       {/* Center: global search opens the command palette */}

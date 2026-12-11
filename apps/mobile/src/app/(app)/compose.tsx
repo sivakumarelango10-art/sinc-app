@@ -6,6 +6,7 @@ import { FEED_CATEGORIES, POST_MAX_LENGTH, fieldErrors, postSchema } from '@sinc
 import { AppText, Avatar, Button, Chip, FormError } from '@/components/ui';
 import { createPost } from '@/features/api';
 import { useAuth } from '@/providers/AuthProvider';
+import { useCommunityTerms } from '@/components/CommunityTermsConsent';
 import { friendlyError } from '@/lib/errors';
 import { fonts, textStyle, contentFrame, useTheme } from '@/theme';
 
@@ -16,10 +17,14 @@ export default function Compose() {
   const [content, setContent] = useState('');
   const [domain, setDomain] = useState<string | undefined>();
   const [error, setError] = useState<string | null>(null);
+  const terms = useCommunityTerms();
   const used = content.length / POST_MAX_LENGTH;
 
   const publish = useMutation({
-    mutationFn: () => createPost(user!.id, content.trim(), domain),
+    mutationFn: async () => {
+      await terms.record();
+      await createPost(user!.id, content.trim(), domain);
+    },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['posts'] });
       if (router.canGoBack()) router.back();
@@ -37,7 +42,7 @@ export default function Compose() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: t.c.bgApp }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <Stack.Screen options={{ headerRight: () => <Button title="Post" size="sm" onPress={submit} loading={publish.isPending} disabled={!content.trim()} /> }} />
+      <Stack.Screen options={{ headerRight: () => <Button title="Post" size="sm" onPress={submit} loading={publish.isPending} disabled={!content.trim() || terms.loading || (terms.needed && !terms.checked)} /> }} />
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ ...contentFrame, padding: t.space[4], gap: t.space[5] }}>
         <FormError message={error} />
         <View style={{ flexDirection: 'row', gap: t.space[3] }}>
@@ -68,6 +73,7 @@ export default function Compose() {
             {content.length} / {POST_MAX_LENGTH}
           </AppText>
         </View>
+        {terms.element}
         <View style={{ gap: t.space[3] }}>
           <View>
             <AppText variant="bodyStrong">Topic</AppText>

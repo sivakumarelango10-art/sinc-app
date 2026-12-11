@@ -87,7 +87,7 @@ export default class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBo
             minHeight: isSection ? '240px' : '100vh',
             width: '100%',
             padding: isSection ? '24px 16px' : '32px 24px',
-            backgroundColor: 'var(--bg-app, #080E18)',
+            backgroundColor: 'var(--bg-app, #0B1017)',
             color: 'var(--text-primary, #F8FAFC)',
             fontFamily: '"Plus Jakarta Sans", "Inter", sans-serif',
             textAlign: 'center',

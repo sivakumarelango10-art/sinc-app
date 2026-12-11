@@ -6,6 +6,7 @@ import { useInfiniteQuery } from '@tanstack/react-query';
 import { FEED_CATEGORIES } from '@sinc/shared';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { PostCard } from '@/components/PostCard';
+import { StoriesTray } from '@/components/StoriesTray';
 import { AppText, Avatar, Button, Chip, EmptyState, EnterItem, ErrorState, IconButton, LoadingState, PostSkeleton, PressableScale } from '@/components/ui';
 import { fetchFeed, type FeedPost } from '@/features/api';
 import { useAuth } from '@/providers/AuthProvider';
@@ -78,6 +79,7 @@ export default function HomeFeed() {
 
   const header = (
     <View style={{ gap: t.space[4], marginBottom: t.space[1] }}>
+      <StoriesTray />
       <ComposePrompt />
       <ScrollView
         horizontal

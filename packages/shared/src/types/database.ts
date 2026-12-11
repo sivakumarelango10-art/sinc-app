@@ -363,14 +363,14 @@ isOneToOne: false
                   ]
                 },"profile_achievements": {
                   Row: {
-                    "created_at": string,"date": string | null,"description": string | null,"id": string,"title": string,"user_id": string
+                    "created_at": string,"credential_id": string | null,"credential_url": string | null,"date": string | null,"description": string | null,"id": string,"image_url": string | null,"organization": string | null,"skills": (string)[],"title": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"date"?: string | null,"description"?: string | null,"id"?: string,"title": string,"user_id": string
+                    "created_at"?: string,"credential_id"?: string | null,"credential_url"?: string | null,"date"?: string | null,"description"?: string | null,"id"?: string,"image_url"?: string | null,"organization"?: string | null,"skills"?: (string)[],"title": string,"user_id": string
                   }
                   Update: {
-                    "created_at"?: string,"date"?: string | null,"description"?: string | null,"id"?: string,"title"?: string,"user_id"?: string
+                    "created_at"?: string,"credential_id"?: string | null,"credential_url"?: string | null,"date"?: string | null,"description"?: string | null,"id"?: string,"image_url"?: string | null,"organization"?: string | null,"skills"?: (string)[],"title"?: string,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -383,14 +383,14 @@ isOneToOne: false
                   ]
                 },"profile_certifications": {
                   Row: {
-                    "created_at": string,"credential_id": string | null,"credential_url": string | null,"expiry_date": string | null,"id": string,"issue_date": string | null,"issuer": string,"name": string,"user_id": string
+                    "created_at": string,"credential_id": string | null,"credential_url": string | null,"does_not_expire": boolean,"expiry_date": string | null,"id": string,"issue_date": string | null,"issuer": string,"media_url": string | null,"name": string,"skills": (string)[],"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"credential_id"?: string | null,"credential_url"?: string | null,"expiry_date"?: string | null,"id"?: string,"issue_date"?: string | null,"issuer": string,"name": string,"user_id": string
+                    "created_at"?: string,"credential_id"?: string | null,"credential_url"?: string | null,"does_not_expire"?: boolean,"expiry_date"?: string | null,"id"?: string,"issue_date"?: string | null,"issuer": string,"media_url"?: string | null,"name": string,"skills"?: (string)[],"user_id": string
                   }
                   Update: {
-                    "created_at"?: string,"credential_id"?: string | null,"credential_url"?: string | null,"expiry_date"?: string | null,"id"?: string,"issue_date"?: string | null,"issuer"?: string,"name"?: string,"user_id"?: string
+                    "created_at"?: string,"credential_id"?: string | null,"credential_url"?: string | null,"does_not_expire"?: boolean,"expiry_date"?: string | null,"id"?: string,"issue_date"?: string | null,"issuer"?: string,"media_url"?: string | null,"name"?: string,"skills"?: (string)[],"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -403,14 +403,14 @@ isOneToOne: false
                   ]
                 },"profile_education": {
                   Row: {
-                    "created_at": string,"degree": string | null,"end_year": string | null,"field_of_study": string | null,"grade": string | null,"id": string,"institution": string,"start_year": string | null,"user_id": string
+                    "activities": string | null,"created_at": string,"degree": string | null,"description": string | null,"end_year": string | null,"field_of_study": string | null,"grade": string | null,"id": string,"institution": string,"is_current": boolean,"skills": (string)[],"start_year": string | null,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"degree"?: string | null,"end_year"?: string | null,"field_of_study"?: string | null,"grade"?: string | null,"id"?: string,"institution": string,"start_year"?: string | null,"user_id": string
+                    "activities"?: string | null,"created_at"?: string,"degree"?: string | null,"description"?: string | null,"end_year"?: string | null,"field_of_study"?: string | null,"grade"?: string | null,"id"?: string,"institution": string,"is_current"?: boolean,"skills"?: (string)[],"start_year"?: string | null,"user_id": string
                   }
                   Update: {
-                    "created_at"?: string,"degree"?: string | null,"end_year"?: string | null,"field_of_study"?: string | null,"grade"?: string | null,"id"?: string,"institution"?: string,"start_year"?: string | null,"user_id"?: string
+                    "activities"?: string | null,"created_at"?: string,"degree"?: string | null,"description"?: string | null,"end_year"?: string | null,"field_of_study"?: string | null,"grade"?: string | null,"id"?: string,"institution"?: string,"is_current"?: boolean,"skills"?: (string)[],"start_year"?: string | null,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -423,14 +423,14 @@ isOneToOne: false
                   ]
                 },"profile_experience": {
                   Row: {
-                    "company": string,"created_at": string,"description": string | null,"end_date": string | null,"id": string,"is_current": boolean | null,"location": string | null,"role": string,"start_date": string | null,"user_id": string
+                    "company": string,"created_at": string,"description": string | null,"employment_type": string | null,"end_date": string | null,"id": string,"is_current": boolean | null,"location": string | null,"role": string,"skills": (string)[],"start_date": string | null,"updated_at": string | null,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "company": string,"created_at"?: string,"description"?: string | null,"end_date"?: string | null,"id"?: string,"is_current"?: boolean | null,"location"?: string | null,"role": string,"start_date"?: string | null,"user_id": string
+                    "company": string,"created_at"?: string,"description"?: string | null,"employment_type"?: string | null,"end_date"?: string | null,"id"?: string,"is_current"?: boolean | null,"location"?: string | null,"role": string,"skills"?: (string)[],"start_date"?: string | null,"updated_at"?: string | null,"user_id": string
                   }
                   Update: {
-                    "company"?: string,"created_at"?: string,"description"?: string | null,"end_date"?: string | null,"id"?: string,"is_current"?: boolean | null,"location"?: string | null,"role"?: string,"start_date"?: string | null,"user_id"?: string
+                    "company"?: string,"created_at"?: string,"description"?: string | null,"employment_type"?: string | null,"end_date"?: string | null,"id"?: string,"is_current"?: boolean | null,"location"?: string | null,"role"?: string,"skills"?: (string)[],"start_date"?: string | null,"updated_at"?: string | null,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -483,14 +483,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "avatar_url": string | null,"bio": string | null,"created_at": string | null,"domains": (string)[] | null,"id": string,"is_private": boolean,"is_verified": boolean,"name": string,"role": string | null,"skills": (string)[] | null,"updated_at": string | null,"username": string,"verification_status": string
+                    "appearance": string,"avatar_url": string | null,"bio": string | null,"community_terms_accepted_at": string | null,"created_at": string | null,"domains": (string)[] | null,"id": string,"is_private": boolean,"is_verified": boolean,"name": string,"role": string | null,"skills": (string)[] | null,"updated_at": string | null,"username": string,"verification_status": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "avatar_url"?: string | null,"bio"?: string | null,"created_at"?: string | null,"domains"?: (string)[] | null,"id": string,"is_private"?: boolean,"is_verified"?: boolean,"name": string,"role"?: string | null,"skills"?: (string)[] | null,"updated_at"?: string | null,"username": string,"verification_status"?: string
+                    "appearance"?: string,"avatar_url"?: string | null,"bio"?: string | null,"community_terms_accepted_at"?: string | null,"created_at"?: string | null,"domains"?: (string)[] | null,"id": string,"is_private"?: boolean,"is_verified"?: boolean,"name": string,"role"?: string | null,"skills"?: (string)[] | null,"updated_at"?: string | null,"username": string,"verification_status"?: string
                   }
                   Update: {
-                    "avatar_url"?: string | null,"bio"?: string | null,"created_at"?: string | null,"domains"?: (string)[] | null,"id"?: string,"is_private"?: boolean,"is_verified"?: boolean,"name"?: string,"role"?: string | null,"skills"?: (string)[] | null,"updated_at"?: string | null,"username"?: string,"verification_status"?: string
+                    "appearance"?: string,"avatar_url"?: string | null,"bio"?: string | null,"community_terms_accepted_at"?: string | null,"created_at"?: string | null,"domains"?: (string)[] | null,"id"?: string,"is_private"?: boolean,"is_verified"?: boolean,"name"?: string,"role"?: string | null,"skills"?: (string)[] | null,"updated_at"?: string | null,"username"?: string,"verification_status"?: string
                   }
                   Relationships: [
                     
@@ -644,6 +644,9 @@ isOneToOne: false
             "can_view_post":
 { Args: { "_post_id": string,"_viewer_id": string }; Returns: boolean
                            },
+"can_view_update_media":
+{ Args: { "p_name": string }; Returns: boolean
+                           },
 "can_view_user_content":
 { Args: { "_author_id": string,"_viewer_id": string }; Returns: boolean
                            },
@@ -655,6 +658,9 @@ isOneToOne: false
 "get_or_create_direct_conversation":
 { Args: { "p_other_user_id": string }; Returns: string
                            },
+"has_accepted_community_terms":
+{ Args: { "p_user_id": string }; Returns: boolean
+                           },
 "is_blocked":
 { Args: { "_user_a": string,"_user_b": string }; Returns: boolean
                            },
@@ -663,6 +669,9 @@ isOneToOne: false
                            },
 "is_valid_notification_event":
 { Args: { "p_actor_id": string,"p_entity_id": string,"p_entity_type": string,"p_recipient_id": string,"p_type": string }; Returns: boolean
+                           },
+"purge_expired_updates":
+{ Args: Record<PropertyKey, never>; Returns: number
                            },
 "storage_objects_for_user":
 { Args: { "p_user_id": string }; Returns: {

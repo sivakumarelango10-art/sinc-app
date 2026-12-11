@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 /** Must match the CHECK constraints on public.content_reports. */
-export const REPORT_TARGET_TYPES = ['post', 'comment', 'profile', 'message', 'domain_message'] as const;
+export const REPORT_TARGET_TYPES = ['post', 'comment', 'profile', 'message', 'domain_message', 'update'] as const;
 export type ReportTargetType = (typeof REPORT_TARGET_TYPES)[number];
 
 export const REPORT_REASONS = [
@@ -39,6 +39,7 @@ export const REPORT_TARGET_LABEL: Record<ReportTargetType, string> = {
   profile: 'profile',
   message: 'message',
   domain_message: 'message',
+  update: 'story',
 };
 
 /** Maps database errors from content_reports to plain language. */

@@ -45,7 +45,7 @@ export default function Settings() {
         <ListRow icon="notifications-outline" title="Notifications" subtitle="Likes, comments, follows and messages" onPress={() => router.push('/notifications')} />
       </ListGroup>
 
-      <ListGroup title="Appearance" footer="Saved on this device.">
+      <ListGroup title="Appearance" footer="Saved to your account, so the SINC website uses it too.">
         {APPEARANCE.map((a) => (
           <ListRow key={a.value} icon={a.icon} title={a.label} subtitle={a.hint} accessory="check" selected={preference === a.value} onPress={() => setPreference(a.value)} />
         ))}

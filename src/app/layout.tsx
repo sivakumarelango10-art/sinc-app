@@ -5,6 +5,7 @@ import '../index.css';
 import '../styles/tokens.css';
 import '../styles/refinements.css';
 import '../styles/system.css';
+import '../styles/stories.css';
 import QueryProvider from '@/providers/QueryProvider';
 import { AuthProvider } from '@/context/AuthContext';
 import { ThemeProvider } from '@/context/ThemeContext';
@@ -62,7 +63,7 @@ export const viewport: Viewport = {
   userScalable: true,
   viewportFit: 'cover',
   themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#070C15' },
+    { media: '(prefers-color-scheme: dark)', color: '#0B1017' },
     { media: '(prefers-color-scheme: light)', color: '#F4F7FB' },
   ],
 };
@@ -70,6 +71,15 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" data-theme="dark" className={jakarta.variable} suppressHydrationWarning>
+      <head>
+        {/* Applies the saved theme before first paint, so light-mode users never see a dark flash. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var t=localStorage.getItem('sinc_theme');var d=t==='light'||t==='dark'?t:(t==='system'&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.setAttribute('data-theme',d);r.classList.add('theme-'+d);r.style.colorScheme=d;}catch(e){}})();",
+          }}
+        />
+      </head>
       <body suppressHydrationWarning>
         <a href="#sinc-main-content" className="sinc-skip-link">
           Skip to content

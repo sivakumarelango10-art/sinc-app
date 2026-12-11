@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useQueryClient, type QueryKey } from '@tanstack/react-query';
 import { supabase } from '@/lib/supabase';
 
@@ -8,10 +8,14 @@ import { supabase } from '@/lib/supabase';
  */
 export function useRealtimeInvalidate(channel: string, table: string, filter: string | undefined, queryKey: QueryKey, enabled = true) {
   const qc = useQueryClient();
+  // Each hook instance gets its own channel. Two screens watching the same table (the Home tray
+  // and the story viewer) would otherwise share one already-subscribed channel, and supabase-js
+  // refuses to add listeners to it ("cannot add postgres_changes callbacks after subscribe()").
+  const instance = useRef(Math.random().toString(36).slice(2, 10));
   useEffect(() => {
     if (!enabled) return;
     const ch = supabase
-      .channel(channel)
+      .channel(`${channel}:${instance.current}`)
       .on('postgres_changes', { event: '*', schema: 'public', table, ...(filter ? { filter } : {}) }, () => {
         qc.invalidateQueries({ queryKey });
       })

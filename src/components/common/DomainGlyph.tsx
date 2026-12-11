@@ -27,6 +27,7 @@ export function domainGlyph(iconType?: string | null): LucideIcon {
 }
 
 export default function DomainGlyph({ iconType, size = 20, className }: { iconType?: string | null; size?: number; className?: string }) {
-  const Icon = domainGlyph(iconType);
-  return <Icon size={size} className={className} aria-hidden="true" />;
+  // createElement with the looked-up icon: the icon components are module-level constants,
+  // so nothing is created during render.
+  return React.createElement(domainGlyph(iconType), { size, className, 'aria-hidden': true });
 }
