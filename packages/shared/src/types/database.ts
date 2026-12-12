@@ -197,6 +197,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"moderation_blocked_terms": {
+                  Row: {
+                    "category": string,"created_at": string,"term": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "category"?: string,"created_at"?: string,"term": string
+                  }
+                  Update: {
+                    "category"?: string,"created_at"?: string,"term"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"notifications": {
                   Row: {
                     "actor_id": string,"created_at": string,"entity_id": string | null,"entity_type": string,"id": string,"is_read": boolean,"message": string,"recipient_id": string,"title": string,"type": string
@@ -483,14 +497,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "appearance": string,"avatar_url": string | null,"bio": string | null,"community_terms_accepted_at": string | null,"created_at": string | null,"domains": (string)[] | null,"id": string,"is_private": boolean,"is_verified": boolean,"name": string,"role": string | null,"skills": (string)[] | null,"updated_at": string | null,"username": string,"verification_status": string
+                    "appearance": string,"avatar_url": string | null,"bio": string | null,"community_terms_accepted_at": string | null,"created_at": string | null,"domains": (string)[] | null,"github_url": string | null,"id": string,"is_private": boolean,"is_verified": boolean,"linkedin_url": string | null,"location": string | null,"location_city": string | null,"location_country": string | null,"location_state": string | null,"name": string,"other_links": NonNullable<Json>,"portfolio_url": string | null,"profession_type": string | null,"role": string | null,"skills": (string)[] | null,"updated_at": string | null,"username": string,"verification_status": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "appearance"?: string,"avatar_url"?: string | null,"bio"?: string | null,"community_terms_accepted_at"?: string | null,"created_at"?: string | null,"domains"?: (string)[] | null,"id": string,"is_private"?: boolean,"is_verified"?: boolean,"name": string,"role"?: string | null,"skills"?: (string)[] | null,"updated_at"?: string | null,"username": string,"verification_status"?: string
+                    "appearance"?: string,"avatar_url"?: string | null,"bio"?: string | null,"community_terms_accepted_at"?: string | null,"created_at"?: string | null,"domains"?: (string)[] | null,"github_url"?: string | null,"id": string,"is_private"?: boolean,"is_verified"?: boolean,"linkedin_url"?: string | null,"location"?: string | null,"location_city"?: string | null,"location_country"?: string | null,"location_state"?: string | null,"name": string,"other_links"?: NonNullable<Json>,"portfolio_url"?: string | null,"profession_type"?: string | null,"role"?: string | null,"skills"?: (string)[] | null,"updated_at"?: string | null,"username": string,"verification_status"?: string
                   }
                   Update: {
-                    "appearance"?: string,"avatar_url"?: string | null,"bio"?: string | null,"community_terms_accepted_at"?: string | null,"created_at"?: string | null,"domains"?: (string)[] | null,"id"?: string,"is_private"?: boolean,"is_verified"?: boolean,"name"?: string,"role"?: string | null,"skills"?: (string)[] | null,"updated_at"?: string | null,"username"?: string,"verification_status"?: string
+                    "appearance"?: string,"avatar_url"?: string | null,"bio"?: string | null,"community_terms_accepted_at"?: string | null,"created_at"?: string | null,"domains"?: (string)[] | null,"github_url"?: string | null,"id"?: string,"is_private"?: boolean,"is_verified"?: boolean,"linkedin_url"?: string | null,"location"?: string | null,"location_city"?: string | null,"location_country"?: string | null,"location_state"?: string | null,"name"?: string,"other_links"?: NonNullable<Json>,"portfolio_url"?: string | null,"profession_type"?: string | null,"role"?: string | null,"skills"?: (string)[] | null,"updated_at"?: string | null,"username"?: string,"verification_status"?: string
                   }
                   Relationships: [
                     
@@ -649,6 +663,24 @@ isOneToOne: false
                            },
 "can_view_user_content":
 { Args: { "_author_id": string,"_viewer_id": string }; Returns: boolean
+                           },
+"contains_blocked_terms":
+{ Args: { "p_text": string }; Returns: boolean
+                           },
+"get_blocked_accounts":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "avatar_url": string,"blocked_at": string,"id": string,"name": string,"username": string
+            }[]
+                           },
+"get_follow_counts":
+{ Args: { "p_user_id": string }; Returns: {
+              "followers": number,"following": number
+            }[]
+                           },
+"get_follow_list":
+{ Args: { "p_kind": string,"p_user_id": string }; Returns: {
+              "avatar_url": string,"followed_at": string,"id": string,"name": string,"role": string,"username": string
+            }[]
                            },
 "get_my_blocked_users":
 { Args: Record<PropertyKey, never>; Returns: {

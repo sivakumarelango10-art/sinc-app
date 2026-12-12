@@ -179,10 +179,32 @@ export async function searchProfiles(term: string, excludeId: string): Promise<A
   return (data ?? []) as Author[];
 }
 
-export async function fetchProfile(userId: string) {
-  const { data, error } = await supabase.from('profiles').select('id, name, username, role, bio, avatar_url, skills, domains').eq('id', userId).maybeSingle();
+export interface ProfileLink {
+  label: string;
+  url: string;
+}
+
+export type FullProfile = Author & {
+  bio: string | null;
+  skills: string[] | null;
+  domains: string[] | null;
+  profession_type: string | null;
+  location_city: string | null;
+  location_state: string | null;
+  location_country: string | null;
+  portfolio_url: string | null;
+  github_url: string | null;
+  linkedin_url: string | null;
+  other_links: ProfileLink[] | null;
+};
+
+const PROFILE_COLUMNS =
+  'id, name, username, role, bio, avatar_url, skills, domains, profession_type, location_city, location_state, location_country, portfolio_url, github_url, linkedin_url, other_links';
+
+export async function fetchProfile(userId: string): Promise<FullProfile | null> {
+  const { data, error } = await supabase.from('profiles').select(PROFILE_COLUMNS).eq('id', userId).maybeSingle();
   if (error) throw error;
-  return data as (Author & { bio: string | null; skills: string[] | null; domains: string[] | null }) | null;
+  return data as FullProfile | null;
 }
 
 /** Adds like/save counts and the viewer's own like/save state to raw post rows. */
@@ -244,12 +266,63 @@ export async function fetchNewMembers(excludeId: string, limit = 12): Promise<Au
   return (data ?? []) as Author[];
 }
 
+/** Accepted follows only, for any member (follow_requests itself is readable only by the two people involved). */
 export async function fetchFollowCounts(userId: string) {
-  const [followers, following] = await Promise.all([
-    supabase.from('follow_requests').select('id', { count: 'exact', head: true }).eq('following_user_id', userId).eq('status', 'accepted'),
-    supabase.from('follow_requests').select('id', { count: 'exact', head: true }).eq('follower_user_id', userId).eq('status', 'accepted'),
-  ]);
-  return { followers: followers.count ?? 0, following: following.count ?? 0 };
+  const { data, error } = await supabase.rpc('get_follow_counts', { p_user_id: userId });
+  if (error) throw error;
+  const row = (data as { followers: number; following: number }[] | null)?.[0];
+  return { followers: Number(row?.followers ?? 0), following: Number(row?.following ?? 0) };
+}
+
+export interface PersonRow {
+  id: string;
+  name: string;
+  username: string;
+  role: string | null;
+  avatar_url: string | null;
+}
+
+/** Followers or following of a member. Empty for a private profile the viewer cannot see. */
+export async function fetchFollowList(userId: string, kind: 'followers' | 'following'): Promise<PersonRow[]> {
+  const { data, error } = await supabase.rpc('get_follow_list', { p_user_id: userId, p_kind: kind });
+  if (error) throw error;
+  return (data ?? []) as PersonRow[];
+}
+
+/** Members the signed-in user has blocked. */
+export async function fetchBlockedAccounts(): Promise<(PersonRow & { blocked_at: string })[]> {
+  const { data, error } = await supabase.rpc('get_blocked_accounts');
+  if (error) throw error;
+  return (data ?? []) as (PersonRow & { blocked_at: string })[];
+}
+
+export async function unblockMember(myId: string, memberId: string) {
+  const { error } = await supabase.from('blocked_users').delete().eq('blocker_user_id', myId).eq('blocked_user_id', memberId);
+  if (error) throw error;
+}
+
+export interface ProfileDetailsUpdate {
+  name: string;
+  role: string;
+  bio: string | null;
+  profession_type: string;
+  location_city: string;
+  location_state: string | null;
+  location_country: string;
+  skills: string[];
+  domains: string[];
+  portfolio_url: string | null;
+  github_url: string | null;
+  linkedin_url: string | null;
+}
+
+export async function updateProfileDetails(userId: string, v: ProfileDetailsUpdate) {
+  const location = [v.location_city, v.location_state, v.location_country].filter(Boolean).join(', ');
+  const { error } = await supabase
+    .from('profiles')
+    .update({ ...v, location, updated_at: new Date().toISOString() })
+    .eq('id', userId);
+  if (error) throw error;
 }
 
 export async function updateProfileBasics(userId: string, values: { name: string; role: string | null; bio: string | null }) {

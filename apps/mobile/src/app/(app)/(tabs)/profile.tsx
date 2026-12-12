@@ -15,7 +15,12 @@ export default function MyProfile() {
         <ProfileView
           userId={user.id}
           topInset={insets.top}
-          coverActions={<IconButton icon="settings-outline" label="Settings" variant="plain" color="#FFFFFF" onPress={() => router.push('/settings')} />}
+          coverActions={
+            <>
+              <IconButton icon="bookmark-outline" label="Saved posts" variant="plain" color="#FFFFFF" onPress={() => router.push('/saved')} />
+              <IconButton icon="settings-outline" label="Settings" variant="plain" color="#FFFFFF" onPress={() => router.push('/settings')} />
+            </>
+          }
         />
       ) : null}
     </View>

@@ -41,8 +41,15 @@ export default function Settings() {
       </View>
 
       <ListGroup title="Account">
-        <ListRow icon="person-outline" title="Edit profile" subtitle="Name, headline and bio" onPress={() => router.push('/edit-profile')} />
+        <ListRow icon="person-outline" title="Edit profile" subtitle="Profession, location, skills, domains and links" onPress={() => router.push('/edit-profile')} />
+        <ListRow icon="bookmark-outline" title="Saved posts" subtitle="Posts you bookmarked" onPress={() => router.push('/saved')} />
+        <ListRow icon="people-outline" title="Followers & following" onPress={() => user && router.push({ pathname: '/people/[userId]', params: { userId: user.id, kind: 'followers' } })} />
         <ListRow icon="notifications-outline" title="Notifications" subtitle="Likes, comments, follows and messages" onPress={() => router.push('/notifications')} />
+      </ListGroup>
+
+      <ListGroup title="Privacy & visibility" footer="Blocked members cannot see your profile or posts, follow you or message you.">
+        <ListRow icon="ban-outline" title="Blocked accounts" subtitle="See and unblock members you blocked" onPress={() => router.push('/blocked')} />
+        {env.webUrl ? <ListRow icon="eye-outline" title="Profile visibility" subtitle="Public or private profile, on the SINC website" accessory="external" onPress={web('/settings')} /> : null}
       </ListGroup>
 
       <ListGroup title="Appearance" footer="Saved to your account, so the SINC website uses it too.">
@@ -52,7 +59,7 @@ export default function Settings() {
       </ListGroup>
 
       {env.webUrl ? (
-        <ListGroup title="On the web" footer="Privacy, notification and security settings are managed on the SINC website.">
+        <ListGroup title="On the web" footer="Notification and security settings are managed on the SINC website.">
           <ListRow icon="globe-outline" title="Account settings" accessory="external" onPress={web('/settings')} />
           <ListRow icon="shield-checkmark-outline" title="Privacy policy" accessory="external" onPress={web('/privacy')} />
           <ListRow icon="document-text-outline" title="Terms of service" accessory="external" onPress={web('/terms')} />

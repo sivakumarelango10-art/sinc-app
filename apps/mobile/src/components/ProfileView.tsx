@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { FlatList, RefreshControl, View } from 'react-native';
+import { FlatList, Linking, RefreshControl, View } from 'react-native';
 import { router } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Image } from 'expo-image';
 import { brandMark } from '@/brand';
 import { Ionicons } from '@expo/vector-icons';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { compactNumber } from '@sinc/shared';
+import { DOMAINS, compactNumber, formatLocation, professionLabel, profileCompletion } from '@sinc/shared';
 import { AppText, Avatar, Button, EmptyState, EnterItem, ErrorState, IconButton, PostSkeleton, PressableScale, SegmentedControl, Skeleton } from './ui';
 import { PostCard } from './PostCard';
 import { fetchFollowCounts, fetchProfile, fetchSavedPosts, fetchUserPosts } from '@/features/api';
@@ -19,72 +19,105 @@ import { contentFrame, fonts, useTheme } from '@/theme';
 
 type Profile = NonNullable<Awaited<ReturnType<typeof fetchProfile>>>;
 
-/** Real fields only: each step is something the member can fill in from Edit profile. */
-export function profileStrength(p: Profile) {
-  const steps = [
-    { key: 'name', label: 'Add your name', done: !!p.name?.trim() },
-    { key: 'headline', label: 'Write a headline', done: !!p.role?.trim() && p.role !== 'Member' },
-    { key: 'bio', label: 'Add a short bio', done: !!p.bio?.trim() },
-    { key: 'photo', label: 'Add a profile photo (on the web)', done: !!p.avatar_url },
-  ];
-  const done = steps.filter((s) => s.done).length;
-  return { steps, done, total: steps.length, pct: Math.round((done / steps.length) * 100) };
-}
-
 function StrengthCard({ p }: { p: Profile }) {
   const t = useTheme();
-  const s = profileStrength(p);
-  if (s.done === s.total) return null;
-  const next = s.steps.filter((x) => !x.done);
+  const s = profileCompletion(p);
+  if (s.pct === 100) return null;
+  const todo = s.steps.filter((x) => !x.done);
   return (
-    <PressableScale
-      onPress={() => router.push('/edit-profile')}
-      accessibilityRole="button"
-      accessibilityLabel={`Profile ${s.pct} percent complete. Next: ${next[0].label}`}
-      bg={t.c.bgCard}
-      pressedBg={t.c.bgCardHover}
-      scaleTo={0.985}
-      style={{ padding: t.space[4], borderRadius: t.radius.xl, borderWidth: 1, borderColor: t.x.hairline, gap: t.space[3] }}
-    >
+    <View style={{ padding: t.space[4], borderRadius: t.radius.xl, backgroundColor: t.c.bgCard, borderWidth: 1, borderColor: t.x.hairline, gap: t.space[3] }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.space[2] }}>
           <Ionicons name="sparkles" size={16} color={t.x.accent} />
           <AppText variant="bodyStrong">Profile strength</AppText>
         </View>
-        <AppText variant="bodyStrong" tone="brand" style={{ fontVariant: ['tabular-nums'] }}>
+        <AppText variant="bodyStrong" tone="brand" style={{ fontVariant: ['tabular-nums'] }} accessibilityLabel={`${s.pct} percent complete`}>
           {s.pct}%
         </AppText>
       </View>
       <View style={{ height: 6, borderRadius: 3, backgroundColor: t.c.bgSurfaceSecondary, overflow: 'hidden' }}>
         <View style={{ width: `${s.pct}%`, height: '100%', borderRadius: 3, backgroundColor: t.c.brand }} />
       </View>
-      <View style={{ gap: 6 }}>
-        {next.slice(0, 2).map((x) => (
-          <View key={x.key} style={{ flexDirection: 'row', alignItems: 'center', gap: t.space[2] }}>
-            <Ionicons name="ellipse-outline" size={14} color={t.c.textMuted} />
-            <AppText variant="footnote" tone="secondary">
+      <View>
+        {todo.map((x) => (
+          <PressableScale
+            key={x.key}
+            onPress={() => router.push({ pathname: '/edit-profile', params: { section: x.key } })}
+            accessibilityRole="button"
+            accessibilityLabel={`${x.label}, ${x.required ? 'required' : 'optional'}. Add it now.`}
+            bg="transparent"
+            pressedBg={t.c.bgCardHover}
+            scaleTo={0.99}
+            style={{ flexDirection: 'row', alignItems: 'center', gap: t.space[2], minHeight: 44, paddingHorizontal: t.space[1], borderRadius: t.radius.md }}
+          >
+            <Ionicons name="ellipse-outline" size={16} color={t.c.textMuted} />
+            <AppText variant="callout" style={{ flex: 1 }}>
               {x.label}
             </AppText>
-          </View>
+            <AppText variant="caption" style={{ fontFamily: fonts.semibold, color: x.required ? t.x.accent : t.c.textMuted }}>
+              {x.required ? 'Required' : 'Optional'}
+            </AppText>
+            <Ionicons name="chevron-forward" size={16} color={t.c.textMuted} />
+          </PressableScale>
         ))}
       </View>
+    </View>
+  );
+}
+
+function Stat({ value, label, onPress }: { value: number; label: string; onPress?: () => void }) {
+  const t = useTheme();
+  const body = (
+    <>
+      <AppText variant="title2" style={{ fontVariant: ['tabular-nums'] }}>
+        {compactNumber(value)}
+      </AppText>
+      <AppText variant="caption" tone={onPress ? 'brand' : 'muted'}>
+        {label}
+      </AppText>
+    </>
+  );
+  if (!onPress)
+    return (
+      <View style={{ flex: 1, alignItems: 'center', paddingVertical: t.space[3] }} accessible accessibilityLabel={`${value} ${label}`}>
+        {body}
+      </View>
+    );
+  return (
+    <PressableScale
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={`${value} ${label}. Show list`}
+      bg="transparent"
+      pressedBg={t.c.bgCardHover}
+      scaleTo={0.97}
+      style={{ flex: 1, alignItems: 'center', paddingVertical: t.space[3], borderRadius: t.radius.lg }}
+    >
+      {body}
     </PressableScale>
   );
 }
 
-function Stat({ value, label }: { value: number; label: string }) {
+function DetailLine({ icon, text, onPress }: { icon: React.ComponentProps<typeof Ionicons>['name']; text: string; onPress?: () => void }) {
   const t = useTheme();
   return (
-    <View style={{ flex: 1, alignItems: 'center', paddingVertical: t.space[3] }} accessible accessibilityLabel={`${value} ${label}`}>
-      <AppText variant="title2" style={{ fontVariant: ['tabular-nums'] }}>
-        {compactNumber(value)}
-      </AppText>
-      <AppText variant="caption" tone="muted">
-        {label}
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.space[2] }}>
+      <Ionicons name={icon} size={16} color={t.c.textMuted} />
+      <AppText
+        variant="footnote"
+        tone={onPress ? 'brand' : 'secondary'}
+        numberOfLines={1}
+        style={{ flexShrink: 1 }}
+        onPress={onPress}
+        accessibilityRole={onPress ? 'link' : undefined}
+      >
+        {text}
       </AppText>
     </View>
   );
 }
+
+const prettyUrl = (u: string) => u.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '');
 
 function HeaderSkeleton() {
   const t = useTheme();
@@ -165,6 +198,15 @@ export function ProfileView({ userId, coverActions, topInset = 0 }: { userId: st
               {p.bio}
             </AppText>
           ) : null}
+          {professionLabel(p.profession_type) || formatLocation(p) || p.portfolio_url || p.github_url || p.linkedin_url ? (
+            <View style={{ marginTop: t.space[3], gap: 6 }}>
+              {professionLabel(p.profession_type) ? <DetailLine icon="briefcase-outline" text={professionLabel(p.profession_type)!} /> : null}
+              {formatLocation(p) ? <DetailLine icon="location-outline" text={formatLocation(p)} /> : null}
+              {p.portfolio_url ? <DetailLine icon="link-outline" text={prettyUrl(p.portfolio_url)} onPress={() => Linking.openURL(p.portfolio_url!)} /> : null}
+              {p.github_url ? <DetailLine icon="logo-github" text={prettyUrl(p.github_url)} onPress={() => Linking.openURL(p.github_url!)} /> : null}
+              {p.linkedin_url ? <DetailLine icon="logo-linkedin" text={prettyUrl(p.linkedin_url)} onPress={() => Linking.openURL(p.linkedin_url!)} /> : null}
+            </View>
+          ) : null}
         </View>
 
         {!isMe ? (
@@ -179,9 +221,9 @@ export function ProfileView({ userId, coverActions, topInset = 0 }: { userId: st
         <View style={{ flexDirection: 'row', borderRadius: t.radius.xl, backgroundColor: t.c.bgCard, borderWidth: 1, borderColor: t.x.hairline }}>
           <Stat value={posts.data?.length ?? 0} label="Posts" />
           <View style={{ width: 1, marginVertical: t.space[3], backgroundColor: t.x.hairline }} />
-          <Stat value={counts.data?.followers ?? 0} label="Followers" />
+          <Stat value={counts.data?.followers ?? 0} label="Followers" onPress={() => router.push({ pathname: '/people/[userId]', params: { userId, kind: 'followers', name: p.name } })} />
           <View style={{ width: 1, marginVertical: t.space[3], backgroundColor: t.x.hairline }} />
-          <Stat value={counts.data?.following ?? 0} label="Following" />
+          <Stat value={counts.data?.following ?? 0} label="Following" onPress={() => router.push({ pathname: '/people/[userId]', params: { userId, kind: 'following', name: p.name } })} />
         </View>
 
         {isMe ? <StrengthCard p={p} /> : null}
@@ -198,6 +240,32 @@ export function ProfileView({ userId, coverActions, topInset = 0 }: { userId: st
                     {s}
                   </AppText>
                 </View>
+              ))}
+            </View>
+          </View>
+        ) : null}
+
+        {p.domains && p.domains.some((d) => DOMAINS.some((x) => x.id === d)) ? (
+          <View style={{ gap: t.space[2] }}>
+            <AppText variant="overline" tone="muted">
+              Domains
+            </AppText>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.space[2] }}>
+              {DOMAINS.filter((d) => p.domains!.includes(d.id)).map((d) => (
+                <PressableScale
+                  key={d.id}
+                  onPress={() => router.push({ pathname: '/domain/[domainId]', params: { domainId: d.id } })}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Open the ${d.name} domain`}
+                  bg={t.c.brandSurface}
+                  pressedBg={t.c.brandSurfaceStrong}
+                  scaleTo={0.95}
+                  style={{ paddingHorizontal: t.space[3], paddingVertical: 6, borderRadius: t.radius.full }}
+                >
+                  <AppText variant="caption" style={{ color: t.x.accent, fontFamily: fonts.semibold }}>
+                    {d.name}
+                  </AppText>
+                </PressableScale>
               ))}
             </View>
           </View>

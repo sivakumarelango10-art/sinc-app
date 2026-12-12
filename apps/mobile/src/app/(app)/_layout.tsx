@@ -27,6 +27,9 @@ export default function AppLayout() {
       <Stack.Screen name="story-compose" options={{ presentation: 'modal', title: 'New story' }} />
       <Stack.Screen name="stories/[userId]" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'fade' }} />
       <Stack.Screen name="edit-profile" options={{ presentation: 'modal', title: 'Edit profile' }} />
+      <Stack.Screen name="people/[userId]" options={{ title: 'People' }} />
+      <Stack.Screen name="blocked" options={{ title: 'Blocked accounts' }} />
+      <Stack.Screen name="saved" options={{ title: 'Saved posts' }} />
     </Stack>
   );
 }
