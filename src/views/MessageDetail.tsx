@@ -61,28 +61,28 @@ function SharedPostCard({ postId, text, onNavigateToPostView, conversation }: Sh
     <div
       style={{
         borderRadius: '12px',
-        backgroundColor: '#ffffff',
-        border: '1px solid #cbd5e1',
+        backgroundColor: 'var(--bg-card)',
+        border: '1px solid var(--sinc-border-strong)',
         padding: '10px 12px',
-        color: '#1e293b',
+        color: 'var(--text-primary)',
         boxShadow: '0 2px 6px rgba(0,0,0,0.06)',
         width: '100%',
         maxWidth: '260px'
       }}
     >
-      <div style={{ fontSize: '11px', fontWeight: 700, color: '#2563eb', marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+      <div style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-link)', marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '4px' }}>
         <span>↗️</span> {text || 'Shared a post with you'}
       </div>
 
       {loading ? (
-        <div style={{ fontSize: '11px', color: '#64748b' }}>Loading post details...</div>
+        <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Loading post details...</div>
       ) : !postData ? (
         <div
           style={{
             padding: '14px 10px',
-            backgroundColor: '#f8fafc',
+            backgroundColor: 'var(--bg-surface-secondary)',
             borderRadius: '8px',
-            border: '1px dashed #cbd5e1',
+            border: '1px dashed var(--sinc-border-strong)',
             textAlign: 'center',
             display: 'flex',
             flexDirection: 'column',
@@ -91,35 +91,35 @@ function SharedPostCard({ postId, text, onNavigateToPostView, conversation }: Sh
           }}
         >
           <span style={{ fontSize: '18px' }}>🚫</span>
-          <span style={{ fontSize: '12px', fontWeight: 700, color: '#475569' }}>
+          <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)' }}>
             This post is unavailable
           </span>
-          <span style={{ fontSize: '11px', color: '#94a3b8' }}>
+          <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
             The post was deleted.
           </span>
         </div>
       ) : (
         <>
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '6px' }}>
-            <div style={{ width: '24px', height: '24px', borderRadius: '50%', background: '#bcd5fa', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '10px', color: '#1e3860' }}>
+            <div style={{ width: '24px', height: '24px', borderRadius: '50%', background: 'var(--sinc-brand-surface-strong)', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '10px', color: 'var(--text-primary)' }}>
               {authorAvatar ? (
                 <img src={authorAvatar} alt={authorName} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               ) : (
                 authorName[0]?.toUpperCase()
               )}
             </div>
-            <span style={{ fontSize: '12px', fontWeight: 700, color: '#1e293b' }}>
+            <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-primary)' }}>
               {authorName}
             </span>
           </div>
 
-          <p style={{ fontSize: '11.5px', color: '#475569', margin: '0 0 8px 0', lineHeight: 1.3, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+          <p style={{ fontSize: '11.5px', color: 'var(--text-secondary)', margin: '0 0 8px 0', lineHeight: 1.3, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
             {postSnippet}
           </p>
 
           {/* Media preview thumbnail if post has images or video */}
           {firstMedia && (
-            <div style={{ position: 'relative', width: '100%', height: '110px', borderRadius: '8px', overflow: 'hidden', marginBottom: '8px', border: '1px solid #cbd5e1', backgroundColor: '#0f172a' }}>
+            <div style={{ position: 'relative', width: '100%', height: '110px', borderRadius: '8px', overflow: 'hidden', marginBottom: '8px', border: '1px solid var(--sinc-border-strong)', backgroundColor: '#0f172a' }}>
               {firstMedia.media_type === 'video' ? (
                 <video src={firstMedia.media_url} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               ) : (
@@ -306,7 +306,7 @@ function MessageDetailBody({ conversation, onBack, onNavigateToPostView }: Messa
                 width: '38px',
                 height: '38px',
                 borderRadius: '50%',
-                backgroundColor: '#3b82f6',
+                backgroundColor: 'var(--sinc-brand)',
                 color: '#ffffff',
                 display: 'flex',
                 alignItems: 'center',
@@ -345,11 +345,11 @@ function MessageDetailBody({ conversation, onBack, onNavigateToPostView }: Messa
         {/* Message bubbles area */}
         <div className="chat-messages-area">
           {loading ? (
-            <div style={{ textAlign: 'center', color: '#64748b', padding: '24px 0' }}>
+            <div style={{ textAlign: 'center', color: 'var(--text-muted)', padding: '24px 0' }}>
               Loading message history...
             </div>
           ) : messages.length === 0 ? (
-            <div style={{ textAlign: 'center', color: '#94a3b8', margin: 'auto 0' }}>
+            <div style={{ textAlign: 'center', color: 'var(--text-muted)', margin: 'auto 0' }}>
               <p style={{ fontSize: '14px', margin: 0 }}>This is the beginning of your conversation with <strong>{targetName}</strong>.</p>
               <p style={{ fontSize: '12px', marginTop: '4px' }}>Send a message to start chatting!</p>
             </div>
@@ -430,7 +430,7 @@ function MessageDetailBody({ conversation, onBack, onNavigateToPostView }: Messa
                 padding: '8px 14px',
                 fontSize: '12px',
                 fontStyle: 'italic',
-                color: '#64748b'
+                color: 'var(--text-muted)'
               }}
             >
               {targetName} is typing...
@@ -465,10 +465,10 @@ export default function MessageDetail(props: MessageDetailProps) {
           <button className="back-btn" onClick={onBack} style={{ marginBottom: '16px' }}>
             Back
           </button>
-          <div style={{ color: '#ef4444', fontWeight: 600, fontSize: '15px' }}>
+          <div style={{ color: 'var(--sinc-danger)', fontWeight: 600, fontSize: '15px' }}>
             Unable to open conversation
           </div>
-          <div style={{ color: '#64748b', fontSize: '13px', marginTop: '8px' }}>
+          <div style={{ color: 'var(--text-muted)', fontSize: '13px', marginTop: '8px' }}>
             {conversation.error}
           </div>
         </div>

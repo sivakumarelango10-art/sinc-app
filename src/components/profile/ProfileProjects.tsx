@@ -40,7 +40,7 @@ export default function ProfileProjects({
     <div
       className="profile-projects-section"
       style={{
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--bg-card)',
         borderRadius: '16px',
         padding: '20px',
         border: '1.5px solid var(--border-app, #b5d2fd)',
@@ -56,7 +56,7 @@ export default function ProfileProjects({
             fontWeight: '700',
             textTransform: 'uppercase',
             letterSpacing: '0.5px',
-            color: '#0369a1'
+            color: 'var(--text-link)'
           }}
         >
           Projects
@@ -71,7 +71,7 @@ export default function ProfileProjects({
             style={{
               fontSize: '12.5px',
               fontWeight: '700',
-              color: '#2563eb',
+              color: 'var(--text-link)',
               background: 'none',
               border: 'none',
               cursor: 'pointer',
@@ -93,12 +93,12 @@ export default function ProfileProjects({
         <div
           style={{
             fontSize: '13px',
-            color: '#64748b',
+            color: 'var(--text-muted)',
             textAlign: 'center',
             padding: '28px 16px',
-            backgroundColor: '#f8fafc',
+            backgroundColor: 'var(--bg-surface-secondary)',
             borderRadius: '12px',
-            border: '1px dashed #cbd5e1',
+            border: '1px dashed var(--sinc-border-strong)',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
@@ -113,9 +113,9 @@ export default function ProfileProjects({
               style={{
                 fontSize: '12.5px',
                 fontWeight: '700',
-                color: '#2563eb',
-                backgroundColor: '#eff6ff',
-                border: '1px solid #bfdbfe',
+                color: 'var(--text-link)',
+                backgroundColor: 'var(--sinc-brand-surface)',
+                border: '1px solid var(--brand-border)',
                 borderRadius: '8px',
                 padding: '6px 14px',
                 cursor: 'pointer',
@@ -146,8 +146,8 @@ export default function ProfileProjects({
                 className="project-card-item"
                 style={{
                   padding: '16px 18px',
-                  backgroundColor: '#f8fafc',
-                  border: '1px solid #e2e8f0',
+                  backgroundColor: 'var(--bg-surface-secondary)',
+                  border: '1px solid var(--border-color)',
                   borderRadius: '14px',
                   display: 'flex',
                   flexDirection: 'column',
@@ -166,8 +166,8 @@ export default function ProfileProjects({
                         style={{
                           fontSize: '10.5px',
                           fontWeight: '700',
-                          backgroundColor: '#dcfce7',
-                          color: '#166534',
+                          backgroundColor: 'var(--sinc-success-surface)',
+                          color: 'var(--sinc-success)',
                           padding: '2px 8px',
                           borderRadius: '8px',
                           textTransform: 'uppercase'
@@ -189,9 +189,9 @@ export default function ProfileProjects({
                         style={{
                           padding: '4px 8px',
                           borderRadius: '6px',
-                          backgroundColor: '#eff6ff',
-                          border: '1px solid #bfdbfe',
-                          color: '#2563eb',
+                          backgroundColor: 'var(--sinc-brand-surface)',
+                          border: '1px solid var(--brand-border)',
+                          color: 'var(--text-link)',
                           fontSize: '12px',
                           fontWeight: '600',
                           cursor: 'pointer'
@@ -207,9 +207,9 @@ export default function ProfileProjects({
                         style={{
                           padding: '4px 8px',
                           borderRadius: '6px',
-                          backgroundColor: '#fef2f2',
-                          border: '1px solid #fecaca',
-                          color: '#dc2626',
+                          backgroundColor: 'var(--sinc-danger-surface)',
+                          border: '1px solid var(--danger-border)',
+                          color: 'var(--sinc-danger)',
                           fontSize: '12px',
                           fontWeight: '600',
                           cursor: 'pointer'
@@ -223,7 +223,7 @@ export default function ProfileProjects({
 
                 {/* Optional Project Thumbnail */}
                 {imageUrl && (
-                  <div style={{ width: '100%', height: '140px', borderRadius: '10px', overflow: 'hidden', border: '1px solid #e2e8f0', backgroundColor: '#e2e8f0' }}>
+                  <div style={{ width: '100%', height: '140px', borderRadius: '10px', overflow: 'hidden', border: '1px solid var(--border-color)', backgroundColor: 'var(--sinc-border)' }}>
                     <img
                       src={imageUrl}
                       alt={project.title}
@@ -234,14 +234,14 @@ export default function ProfileProjects({
 
                 {/* Dates */}
                 {hasDate && (
-                  <div style={{ fontSize: '12px', color: '#64748b', fontWeight: '600' }}>
+                  <div style={{ fontSize: '12px', color: 'var(--text-muted)', fontWeight: '600' }}>
                     {startFormatted ? `${startFormatted} — ${endFormatted || 'Present'}` : endFormatted}
                   </div>
                 )}
 
                 {/* Description */}
                 {project.description && (
-                  <p style={{ margin: 0, fontSize: '13.5px', color: '#334155', lineHeight: '1.5', whiteSpace: 'pre-line' }}>
+                  <p style={{ margin: 0, fontSize: '13.5px', color: 'var(--text-secondary)', lineHeight: '1.5', whiteSpace: 'pre-line' }}>
                     {project.description}
                   </p>
                 )}
@@ -255,9 +255,9 @@ export default function ProfileProjects({
                         style={{
                           fontSize: '11.5px',
                           fontWeight: '600',
-                          backgroundColor: '#eff6ff',
-                          color: '#1e3860',
-                          border: '1px solid #bfdbfe',
+                          backgroundColor: 'var(--sinc-brand-surface)',
+                          color: 'var(--text-primary)',
+                          border: '1px solid var(--brand-border)',
                           padding: '2px 8px',
                           borderRadius: '6px'
                         }}
@@ -281,7 +281,7 @@ export default function ProfileProjects({
                         gap: '4px',
                         fontSize: '12.5px',
                         fontWeight: '700',
-                        color: '#2563eb',
+                        color: 'var(--text-link)',
                         textDecoration: 'none'
                       }}
                     >
@@ -307,9 +307,9 @@ export default function ProfileProjects({
                         gap: '6px',
                         padding: '6px 12px',
                         borderRadius: '8px',
-                        backgroundColor: '#eff6ff',
-                        border: '1.5px solid #bfdbfe',
-                        color: '#1d4ed8',
+                        backgroundColor: 'var(--sinc-brand-surface)',
+                        border: '1.5px solid var(--brand-border)',
+                        color: 'var(--text-link)',
                         fontSize: '12.5px',
                         fontWeight: '700',
                         cursor: 'pointer',
@@ -330,9 +330,9 @@ export default function ProfileProjects({
                         gap: '6px',
                         padding: '6px 12px',
                         borderRadius: '8px',
-                        backgroundColor: '#f8fafc',
-                        border: '1.5px solid #cbd5e1',
-                        color: '#1e3860',
+                        backgroundColor: 'var(--bg-surface-secondary)',
+                        border: '1.5px solid var(--sinc-border-strong)',
+                        color: 'var(--text-primary)',
                         fontSize: '12.5px',
                         fontWeight: '700',
                         cursor: 'pointer',
@@ -382,7 +382,7 @@ export default function ProfileProjects({
         >
           <div
             style={{
-              backgroundColor: '#ffffff',
+              backgroundColor: 'var(--bg-card)',
               borderRadius: '20px',
               padding: '24px',
               maxWidth: '420px',
@@ -392,10 +392,10 @@ export default function ProfileProjects({
             }}
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 style={{ margin: '0 0 8px 0', fontSize: '17px', fontWeight: '800', color: '#dc2626' }}>
+            <h3 style={{ margin: '0 0 8px 0', fontSize: '17px', fontWeight: '800', color: 'var(--sinc-danger)' }}>
               Delete Project
             </h3>
-            <p style={{ margin: '0 0 20px 0', fontSize: '13.5px', color: '#475569', lineHeight: '1.5' }}>
+            <p style={{ margin: '0 0 20px 0', fontSize: '13.5px', color: 'var(--text-secondary)', lineHeight: '1.5' }}>
               Are you sure you want to delete <strong>"{deletingProject.title}"</strong>? This action cannot be undone.
             </p>
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
@@ -405,9 +405,9 @@ export default function ProfileProjects({
                 style={{
                   padding: '9px 18px',
                   borderRadius: '10px',
-                  backgroundColor: '#ffffff',
-                  border: '1px solid #cbd5e1',
-                  color: '#475569',
+                  backgroundColor: 'var(--bg-card)',
+                  border: '1px solid var(--sinc-border-strong)',
+                  color: 'var(--text-secondary)',
                   fontSize: '13px',
                   fontWeight: '600',
                   cursor: 'pointer'

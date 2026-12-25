@@ -242,14 +242,14 @@ export default function PostCardInteractions({
         <div
           style={{
             fontSize: '12px',
-            color: 'var(--success, #10b981)',
-            backgroundColor: 'var(--success-surface, rgba(16, 185, 129, 0.15))',
+            color: 'var(--sinc-success)',
+            backgroundColor: 'var(--sinc-success-surface)',
             padding: '6px 12px',
             borderRadius: '8px',
             marginBottom: '8px',
             textAlign: 'center',
             fontWeight: '600',
-            border: '1px solid var(--success, #10b981)'
+            border: '1px solid var(--sinc-success)'
           }}
         >
           {toastMessage}
@@ -282,11 +282,11 @@ export default function PostCardInteractions({
               display: 'flex',
               alignItems: 'center',
               padding: '4px',
-              color: isLiked ? '#ef4444' : 'var(--text-secondary, #a7b5ca)',
+              color: isLiked ? 'var(--sinc-danger)' : 'var(--text-secondary, #a7b5ca)',
               transition: 'transform 0.15s ease'
             }}
           >
-            <Heart size={16} fill={isLiked ? '#ef4444' : 'none'} color={isLiked ? '#ef4444' : 'currentColor'} />
+            <Heart size={16} fill={isLiked ? '#ef4444' : 'none'} color={isLiked ? 'var(--sinc-danger)' : 'currentColor'} />
           </button>
 
           <button
@@ -299,7 +299,7 @@ export default function PostCardInteractions({
               border: 'none',
               cursor: likeCount > 0 ? 'pointer' : 'default',
               padding: '4px 6px',
-              color: isLiked ? '#ef4444' : 'var(--text-primary, #f3f6fc)',
+              color: isLiked ? 'var(--sinc-danger)' : 'var(--text-primary, #f3f6fc)',
               fontWeight: isLiked ? '700' : '600',
               fontSize: '13px'
             }}
@@ -321,8 +321,8 @@ export default function PostCardInteractions({
             gap: '6px',
             padding: '6px 12px',
             borderRadius: '16px',
-            color: showComments ? 'var(--bright-blue, #438eff)' : 'var(--text-secondary, #a7b5ca)',
-            backgroundColor: showComments ? 'var(--blue-surface, #142b4d)' : 'transparent',
+            color: showComments ? 'var(--text-link)' : 'var(--text-secondary, #a7b5ca)',
+            backgroundColor: showComments ? 'var(--sinc-brand-surface)' : 'transparent',
             fontWeight: '600',
             fontSize: '13px',
             transition: 'all 0.15s ease'
@@ -361,7 +361,7 @@ export default function PostCardInteractions({
           onClick={handleSave}
           disabled={isSaving}
           style={{
-            background: isSaved ? 'var(--blue-surface, #142b4d)' : 'none',
+            background: isSaved ? 'var(--sinc-brand-surface)' : 'none',
             border: isSaved ? '1px solid rgba(40, 120, 255, 0.3)' : '1px solid transparent',
             cursor: 'pointer',
             display: 'flex',
@@ -369,7 +369,7 @@ export default function PostCardInteractions({
             gap: '6px',
             padding: '6px 12px',
             borderRadius: '16px',
-            color: isSaved ? 'var(--bright-blue, #438eff)' : 'var(--text-secondary, #a7b5ca)',
+            color: isSaved ? 'var(--text-link)' : 'var(--text-secondary, #a7b5ca)',
             fontWeight: isSaved ? '700' : '600',
             fontSize: '13px',
             transition: 'all 0.15s ease'
@@ -421,7 +421,7 @@ export default function PostCardInteractions({
                       borderRadius: '10px'
                     }}
                   >
-                    <div style={{ width: '28px', height: '28px', borderRadius: '50%', background: 'var(--blue-surface, #142b4d)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '700', fontSize: '11px', color: 'var(--bright-blue, #438eff)', overflow: 'hidden', flexShrink: 0 }}>
+                    <div style={{ width: '28px', height: '28px', borderRadius: '50%', background: 'var(--sinc-brand-surface)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '700', fontSize: '11px', color: 'var(--text-link)', overflow: 'hidden', flexShrink: 0 }}>
                       {c.profile?.avatar_url ? (
                         <img src={c.profile.avatar_url} alt={c.profile.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                       ) : (
@@ -447,7 +447,7 @@ export default function PostCardInteractions({
                         type="button"
                         onClick={() => handleDeleteComment(c.id)}
                         title="Delete comment"
-                        style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#ef4444', fontSize: '12px', padding: '2px 4px' }}
+                        style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--sinc-danger)', fontSize: '12px', padding: '2px 4px' }}
                       >
                         ✕
                       </button>
@@ -493,7 +493,7 @@ export default function PostCardInteractions({
               style={{
                 padding: '8px 16px',
                 borderRadius: '16px',
-                backgroundColor: commentText.trim() ? 'var(--primary-blue, #2878ff)' : 'var(--border-color, #263750)',
+                backgroundColor: commentText.trim() ? 'var(--sinc-brand)' : 'var(--border-color, #263750)',
                 color: '#ffffff',
                 border: 'none',
                 fontWeight: '600',

@@ -117,9 +117,9 @@ export default function SignUp() {
               marginBottom: '16px',
               padding: '10px 12px',
               borderRadius: '8px',
-              backgroundColor: '#fef2f2',
-              border: '1px solid #fecaca',
-              color: '#dc2626',
+              backgroundColor: 'var(--sinc-danger-surface)',
+              border: '1px solid var(--danger-border)',
+              color: 'var(--sinc-danger)',
               fontSize: '13px',
               fontWeight: '500',
               width: '100%',
@@ -139,19 +139,19 @@ export default function SignUp() {
               borderRadius: '10px',
               backgroundColor: 'rgba(40, 120, 255, 0.08)',
               border: '1px solid rgba(40, 120, 255, 0.25)',
-              color: 'var(--navy-900, #0B192C)',
+              color: 'var(--text-primary)',
               fontSize: '14px',
               lineHeight: 1.5,
               textAlign: 'center'
             }}
           >
-            <div style={{ fontWeight: '600', marginBottom: '8px', color: '#1868ff' }}>Check Your Email</div>
-            <p style={{ margin: '0 0 16px', color: '#475569', fontSize: '13px' }}>{confirmationNotice}</p>
+            <div style={{ fontWeight: '600', marginBottom: '8px', color: 'var(--text-link)' }}>Check Your Email</div>
+            <p style={{ margin: '0 0 16px', color: 'var(--text-secondary)', fontSize: '13px' }}>{confirmationNotice}</p>
             <button
               type="button"
               className="auth-link-bold"
               onClick={() => navigateAuth && navigateAuth('login')}
-              style={{ padding: '8px 16px', borderRadius: '6px', background: '#1868ff', color: '#fff', border: 'none', cursor: 'pointer' }}
+              style={{ padding: '8px 16px', borderRadius: '6px', background: 'var(--sinc-brand)', color: '#fff', border: 'none', cursor: 'pointer' }}
             >
               Back to Sign In
             </button>

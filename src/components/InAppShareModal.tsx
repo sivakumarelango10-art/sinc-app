@@ -97,7 +97,7 @@ export default function InAppShareModal({ postId, postAuthorId, onClose, onShare
     >
       <div
         style={{
-          backgroundColor: '#ffffff',
+          backgroundColor: 'var(--bg-card)',
           borderRadius: '24px',
           width: '100%',
           maxWidth: '460px',
@@ -118,7 +118,7 @@ export default function InAppShareModal({ postId, postAuthorId, onClose, onShare
           <button
             type="button"
             onClick={onClose}
-            style={{ background: 'none', border: 'none', fontSize: '18px', cursor: 'pointer', color: '#64748b' }}
+            style={{ background: 'none', border: 'none', fontSize: '18px', cursor: 'pointer', color: 'var(--text-muted)' }}
           >
             ✕
           </button>
@@ -126,13 +126,13 @@ export default function InAppShareModal({ postId, postAuthorId, onClose, onShare
 
         {/* Status / Error Banner */}
         {statusMessage && (
-          <div style={{ padding: '10px 14px', backgroundColor: '#dcfce7', color: '#15803d', borderRadius: '12px', fontSize: '13px', fontWeight: '600', marginBottom: '14px', flexShrink: 0 }}>
+          <div style={{ padding: '10px 14px', backgroundColor: 'var(--sinc-success-surface)', color: 'var(--sinc-success)', borderRadius: '12px', fontSize: '13px', fontWeight: '600', marginBottom: '14px', flexShrink: 0 }}>
             {statusMessage}
           </div>
         )}
 
         {errorMessage && (
-          <div style={{ padding: '10px 14px', backgroundColor: '#fef2f2', color: '#dc2626', border: '1px solid #fecaca', borderRadius: '12px', fontSize: '13px', fontWeight: '600', marginBottom: '14px', flexShrink: 0 }}>
+          <div style={{ padding: '10px 14px', backgroundColor: 'var(--sinc-danger-surface)', color: 'var(--sinc-danger)', border: '1px solid var(--danger-border)', borderRadius: '12px', fontSize: '13px', fontWeight: '600', marginBottom: '14px', flexShrink: 0 }}>
             {errorMessage}
           </div>
         )}
@@ -151,7 +151,7 @@ export default function InAppShareModal({ postId, postAuthorId, onClose, onShare
               border: '1px solid var(--border-app, #b5d2fd)',
               fontSize: '13px',
               outline: 'none',
-              backgroundColor: '#f8fafc'
+              backgroundColor: 'var(--bg-surface-secondary)'
             }}
           />
         </div>
@@ -159,11 +159,11 @@ export default function InAppShareModal({ postId, postAuthorId, onClose, onShare
         {/* User Selection List */}
         <div style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '16px', minHeight: '160px', paddingRight: '4px' }}>
           {loading ? (
-            <div style={{ textAlign: 'center', padding: '30px', color: '#64748b', fontSize: '13px' }}>
+            <div style={{ textAlign: 'center', padding: '30px', color: 'var(--text-muted)', fontSize: '13px' }}>
               Loading users...
             </div>
           ) : profiles.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '30px', color: '#94a3b8', fontSize: '13px', fontStyle: 'italic' }}>
+            <div style={{ textAlign: 'center', padding: '30px', color: 'var(--text-muted)', fontSize: '13px', fontStyle: 'italic' }}>
               No matching users found.
             </div>
           ) : (
@@ -187,8 +187,8 @@ export default function InAppShareModal({ postId, postAuthorId, onClose, onShare
                     justifyContent: 'space-between',
                     padding: '10px 14px',
                     borderRadius: '14px',
-                    border: `1.5px solid ${isSelected ? '#2563eb' : '#e2e8f0'}`,
-                    backgroundColor: isSelected ? '#eff6ff' : '#ffffff',
+                    border: `1.5px solid ${isSelected ? 'var(--sinc-brand)' : 'var(--border-color)'}`,
+                    backgroundColor: isSelected ? 'var(--sinc-brand-surface)' : 'var(--bg-card)',
                     cursor: 'pointer',
                     transition: 'all 0.15s ease'
                   }}
@@ -199,13 +199,13 @@ export default function InAppShareModal({ postId, postAuthorId, onClose, onShare
                         width: '36px',
                         height: '36px',
                         borderRadius: '50%',
-                        backgroundColor: '#bcd5fa',
+                        backgroundColor: 'var(--sinc-brand-surface-strong)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
                         fontWeight: '700',
                         fontSize: '12px',
-                        color: '#1e3860',
+                        color: 'var(--text-primary)',
                         overflow: 'hidden',
                         flexShrink: 0
                       }}
@@ -231,7 +231,7 @@ export default function InAppShareModal({ postId, postAuthorId, onClose, onShare
                       width: '20px',
                       height: '20px',
                       borderRadius: '50%',
-                      border: `2px solid ${isSelected ? '#2563eb' : '#cbd5e1'}`,
+                      border: `2px solid ${isSelected ? 'var(--sinc-brand)' : 'var(--sinc-border-strong)'}`,
                       backgroundColor: isSelected ? '#2563eb' : 'transparent',
                       display: 'flex',
                       alignItems: 'center',
@@ -258,9 +258,9 @@ export default function InAppShareModal({ postId, postAuthorId, onClose, onShare
               flex: 1,
               padding: '10px 16px',
               borderRadius: '14px',
-              border: '1px solid #cbd5e1',
-              backgroundColor: '#ffffff',
-              color: '#475569',
+              border: '1px solid var(--sinc-border-strong)',
+              backgroundColor: 'var(--bg-card)',
+              color: 'var(--text-secondary)',
               fontWeight: '600',
               fontSize: '13px',
               cursor: 'pointer'

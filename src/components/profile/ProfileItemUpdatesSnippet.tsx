@@ -62,12 +62,12 @@ export default function ProfileItemUpdatesSnippet({
         style={{
           marginTop: '6px',
           paddingTop: '8px',
-          borderTop: '1px solid #edf2f7',
+          borderTop: '1px solid var(--border-color)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           fontSize: '11.5px',
-          color: '#94a3b8'
+          color: 'var(--text-muted)'
         }}
       >
         <span>No updates yet.</span>
@@ -78,7 +78,7 @@ export default function ProfileItemUpdatesSnippet({
             style={{
               background: 'none',
               border: 'none',
-              color: '#2563eb',
+              color: 'var(--text-link)',
               fontWeight: '600',
               fontSize: '11.5px',
               cursor: 'pointer',
@@ -99,14 +99,14 @@ export default function ProfileItemUpdatesSnippet({
       style={{
         marginTop: '8px',
         paddingTop: '10px',
-        borderTop: '1px solid #edf2f7',
+        borderTop: '1px solid var(--border-color)',
         display: 'flex',
         flexDirection: 'column',
         gap: '6px'
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <span style={{ fontSize: '11px', fontWeight: '700', textTransform: 'uppercase', color: '#64748b', letterSpacing: '0.4px' }}>
+        <span style={{ fontSize: '11px', fontWeight: '700', textTransform: 'uppercase', color: 'var(--text-muted)', letterSpacing: '0.4px' }}>
           Recent Updates
         </span>
         <button
@@ -115,7 +115,7 @@ export default function ProfileItemUpdatesSnippet({
           style={{
             background: 'none',
             border: 'none',
-            color: '#2563eb',
+            color: 'var(--text-link)',
             fontWeight: '700',
             fontSize: '11.5px',
             cursor: 'pointer',
@@ -135,11 +135,11 @@ export default function ProfileItemUpdatesSnippet({
               alignItems: 'center',
               justifyContent: 'space-between',
               fontSize: '12px',
-              color: '#334155',
+              color: 'var(--text-secondary)',
               padding: '4px 8px',
-              backgroundColor: '#ffffff',
+              backgroundColor: 'var(--bg-card)',
               borderRadius: '6px',
-              border: '1px solid #f1f5f9'
+              border: '1px solid var(--border-color)'
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', overflow: 'hidden' }}>
@@ -156,7 +156,7 @@ export default function ProfileItemUpdatesSnippet({
                 {u.title || u.content}
               </span>
             </div>
-            <span style={{ fontSize: '10.5px', color: '#94a3b8', flexShrink: 0, marginLeft: '8px' }}>
+            <span style={{ fontSize: '10.5px', color: 'var(--text-muted)', flexShrink: 0, marginLeft: '8px' }}>
               {formatSnippetDate(u.created_at)}
             </span>
           </div>

@@ -291,8 +291,8 @@ export default function CreatePost({
           <div
             style={{
               padding: '12px 16px',
-              backgroundColor: '#dcfce7',
-              color: '#15803d',
+              backgroundColor: 'var(--sinc-success-surface)',
+              color: 'var(--sinc-success)',
               borderRadius: '12px',
               fontWeight: '600',
               fontSize: '14px',
@@ -308,8 +308,8 @@ export default function CreatePost({
           <div
             style={{
               padding: '12px 16px',
-              backgroundColor: '#fef2f2',
-              color: '#dc2626',
+              backgroundColor: 'var(--sinc-danger-surface)',
+              color: 'var(--sinc-danger)',
               borderRadius: '12px',
               fontWeight: '600',
               fontSize: '14px',
@@ -326,23 +326,23 @@ export default function CreatePost({
           <div
             style={{
               padding: '14px 16px',
-              backgroundColor: '#eff6ff',
+              backgroundColor: 'var(--sinc-brand-surface)',
               borderRadius: '14px',
-              border: '1.5px solid #bfdbfe',
+              border: '1.5px solid var(--brand-border)',
               marginBottom: '16px',
               flexShrink: 0
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12.5px', fontWeight: '700', color: '#1e40af', marginBottom: '6px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12.5px', fontWeight: '700', color: 'var(--text-link)', marginBottom: '6px' }}>
               <span>{uploadProgress.text || 'Uploading media...'}</span>
               <span>{uploadProgress.percent}%</span>
             </div>
-            <div style={{ width: '100%', height: '8px', backgroundColor: '#dbeafe', borderRadius: '4px', overflow: 'hidden' }}>
+            <div style={{ width: '100%', height: '8px', backgroundColor: 'var(--sinc-brand-surface-strong)', borderRadius: '4px', overflow: 'hidden' }}>
               <div
                 style={{
                   width: `${uploadProgress.percent}%`,
                   height: '100%',
-                  backgroundColor: '#3b82f6',
+                  backgroundColor: 'var(--sinc-brand)',
                   borderRadius: '4px',
                   transition: 'width 0.2s ease'
                 }}
@@ -358,14 +358,14 @@ export default function CreatePost({
               width: '40px',
               height: '40px',
               borderRadius: '50%',
-              backgroundColor: '#bcd5fa',
-              border: '1.5px solid #b5d2fd',
+              backgroundColor: 'var(--sinc-brand-surface-strong)',
+              border: '1.5px solid var(--border-color)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               fontWeight: '700',
               fontSize: '14px',
-              color: '#1e3860',
+              color: 'var(--text-primary)',
               overflow: 'hidden',
               flexShrink: 0
             }}
@@ -390,7 +390,7 @@ export default function CreatePost({
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px', flex: 1 }}>
           {/* Domain Category Selector */}
           <div>
-            <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: '#475569', marginBottom: '6px' }}>
+            <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: 'var(--text-secondary)', marginBottom: '6px' }}>
               Domain / Feed Topic
             </label>
             <select
@@ -401,10 +401,10 @@ export default function CreatePost({
                 width: '100%',
                 padding: '10px 14px',
                 borderRadius: '12px',
-                border: '1px solid #cbd5e1',
-                backgroundColor: '#ffffff',
+                border: '1px solid var(--sinc-border-strong)',
+                backgroundColor: 'var(--bg-card)',
                 fontSize: '13.5px',
-                color: '#1e293b',
+                color: 'var(--text-primary)',
                 outline: 'none',
                 cursor: 'pointer'
               }}
@@ -418,12 +418,12 @@ export default function CreatePost({
           </div>
 
           {/* Post Visibility Toggle */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', borderRadius: '12px', border: '1px solid #cbd5e1', backgroundColor: '#f8fafc' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', borderRadius: '12px', border: '1px solid var(--sinc-border-strong)', backgroundColor: 'var(--bg-surface-secondary)' }}>
             <div>
-              <div style={{ fontSize: '13.5px', fontWeight: '600', color: '#1e293b' }}>
+              <div style={{ fontSize: '13.5px', fontWeight: '600', color: 'var(--text-primary)' }}>
                 Post Visibility: {isPrivate ? 'Private (Followers Only)' : 'Public (Everyone)'}
               </div>
-              <div style={{ fontSize: '11.5px', color: '#64748b', marginTop: '2px' }}>
+              <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', marginTop: '2px' }}>
                 {isPrivate ? 'Only approved followers can see this post in their feed and profile.' : 'Visible to all members of SINC across domain feeds.'}
               </div>
             </div>
@@ -433,14 +433,14 @@ export default function CreatePost({
                 checked={isPrivate}
                 onChange={(e) => setIsPrivate(e.target.checked)}
                 disabled={isSubmitting}
-                style={{ width: '18px', height: '18px', accentColor: '#3b82f6', cursor: 'pointer' }}
+                style={{ width: '18px', height: '18px', accentColor: 'var(--sinc-brand)', cursor: 'pointer' }}
               />
             </label>
           </div>
 
           {/* Description / Summary Field */}
           <div>
-            <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: '#475569', marginBottom: '6px' }}>
+            <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: 'var(--text-secondary)', marginBottom: '6px' }}>
               Post Title / Summary
             </label>
             <input
@@ -453,10 +453,10 @@ export default function CreatePost({
                 width: '100%',
                 padding: '12px 16px',
                 borderRadius: '12px',
-                border: '1px solid #cbd5e1',
-                backgroundColor: '#f8fafc',
+                border: '1px solid var(--sinc-border-strong)',
+                backgroundColor: 'var(--bg-surface-secondary)',
                 fontSize: '14px',
-                color: '#1e293b',
+                color: 'var(--text-primary)',
                 outline: 'none'
               }}
             />
@@ -464,7 +464,7 @@ export default function CreatePost({
 
           {/* Detailed Content Field */}
           <div>
-            <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: '#475569', marginBottom: '6px' }}>
+            <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: 'var(--text-secondary)', marginBottom: '6px' }}>
               Content
             </label>
             <textarea
@@ -477,10 +477,10 @@ export default function CreatePost({
                 width: '100%',
                 padding: '12px 16px',
                 borderRadius: '12px',
-                border: '1px solid #cbd5e1',
-                backgroundColor: '#f8fafc',
+                border: '1px solid var(--sinc-border-strong)',
+                backgroundColor: 'var(--bg-surface-secondary)',
                 fontSize: '14px',
-                color: '#1e293b',
+                color: 'var(--text-primary)',
                 outline: 'none',
                 resize: 'vertical',
                 lineHeight: '1.5'
@@ -490,7 +490,7 @@ export default function CreatePost({
 
           {/* Media Attachments Toolbar */}
           <div>
-            <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: '#475569', marginBottom: '8px' }}>
+            <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: 'var(--text-secondary)', marginBottom: '8px' }}>
               Attach Media (Up to 5 Photos or 1 Video up to 100 MB)
             </label>
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '12px' }}>
@@ -502,9 +502,9 @@ export default function CreatePost({
                 style={{
                   padding: '8px 14px',
                   borderRadius: '10px',
-                  border: mediaType === 'image' ? '1.5px solid #3b82f6' : '1px solid #cbd5e1',
-                  backgroundColor: mediaType === 'image' ? '#eff6ff' : '#ffffff',
-                  color: mediaType === 'image' ? '#2563eb' : '#475569',
+                  border: mediaType === 'image' ? '1.5px solid var(--sinc-brand)' : '1px solid var(--sinc-border-strong)',
+                  backgroundColor: mediaType === 'image' ? 'var(--sinc-brand-surface)' : 'var(--bg-card)',
+                  color: mediaType === 'image' ? 'var(--text-link)' : 'var(--text-secondary)',
                   fontSize: '12px',
                   fontWeight: '600',
                   cursor: selectedImages.length >= 5 ? 'not-allowed' : 'pointer',
@@ -525,9 +525,9 @@ export default function CreatePost({
                 style={{
                   padding: '8px 14px',
                   borderRadius: '10px',
-                  border: mediaType === 'video' ? '1.5px solid #3b82f6' : '1px solid #cbd5e1',
-                  backgroundColor: mediaType === 'video' ? '#eff6ff' : '#ffffff',
-                  color: mediaType === 'video' ? '#2563eb' : '#475569',
+                  border: mediaType === 'video' ? '1.5px solid var(--sinc-brand)' : '1px solid var(--sinc-border-strong)',
+                  backgroundColor: mediaType === 'video' ? 'var(--sinc-brand-surface)' : 'var(--bg-card)',
+                  color: mediaType === 'video' ? 'var(--text-link)' : 'var(--text-secondary)',
                   fontSize: '12px',
                   fontWeight: '600',
                   cursor: 'pointer',
@@ -547,9 +547,9 @@ export default function CreatePost({
                 style={{
                   padding: '8px 14px',
                   borderRadius: '10px',
-                  border: mediaType === 'link' ? '1.5px solid #3b82f6' : '1px solid #cbd5e1',
-                  backgroundColor: mediaType === 'link' ? '#eff6ff' : '#ffffff',
-                  color: mediaType === 'link' ? '#2563eb' : '#475569',
+                  border: mediaType === 'link' ? '1.5px solid var(--sinc-brand)' : '1px solid var(--sinc-border-strong)',
+                  backgroundColor: mediaType === 'link' ? 'var(--sinc-brand-surface)' : 'var(--bg-card)',
+                  color: mediaType === 'link' ? 'var(--text-link)' : 'var(--text-secondary)',
                   fontSize: '12px',
                   fontWeight: '600',
                   cursor: 'pointer',
@@ -569,9 +569,9 @@ export default function CreatePost({
                 style={{
                   padding: '8px 14px',
                   borderRadius: '10px',
-                  border: mediaType === 'code' ? '1.5px solid #3b82f6' : '1px solid #cbd5e1',
-                  backgroundColor: mediaType === 'code' ? '#eff6ff' : '#ffffff',
-                  color: mediaType === 'code' ? '#2563eb' : '#475569',
+                  border: mediaType === 'code' ? '1.5px solid var(--sinc-brand)' : '1px solid var(--sinc-border-strong)',
+                  backgroundColor: mediaType === 'code' ? 'var(--sinc-brand-surface)' : 'var(--bg-card)',
+                  color: mediaType === 'code' ? 'var(--text-link)' : 'var(--text-secondary)',
                   fontSize: '12px',
                   fontWeight: '600',
                   cursor: 'pointer',
@@ -603,9 +603,9 @@ export default function CreatePost({
 
             {/* MULTIPLE IMAGE PREVIEWS (1-5 images) */}
             {mediaType === 'image' && selectedImages.length > 0 && (
-              <div style={{ marginTop: '10px', padding: '14px', backgroundColor: '#f8fafc', borderRadius: '14px', border: '1px solid #cbd5e1' }}>
+              <div style={{ marginTop: '10px', padding: '14px', backgroundColor: 'var(--bg-surface-secondary)', borderRadius: '14px', border: '1px solid var(--sinc-border-strong)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
-                  <span style={{ fontSize: '12px', fontWeight: '700', color: '#1e3860' }}>
+                  <span style={{ fontSize: '12px', fontWeight: '700', color: 'var(--text-primary)' }}>
                     Selected: {selectedImages.length} / 5
                   </span>
                   {selectedImages.length < 5 && (
@@ -616,7 +616,7 @@ export default function CreatePost({
                       style={{
                         background: 'none',
                         border: 'none',
-                        color: '#2563eb',
+                        color: 'var(--text-link)',
                         fontSize: '12px',
                         fontWeight: '700',
                         cursor: 'pointer'
@@ -644,7 +644,7 @@ export default function CreatePost({
                         height: '90px',
                         borderRadius: '10px',
                         overflow: 'hidden',
-                        border: '1px solid #cbd5e1',
+                        border: '1px solid var(--sinc-border-strong)',
                         backgroundColor: '#0f172a'
                       }}
                     >
@@ -699,8 +699,8 @@ export default function CreatePost({
 
                 {/* LAYOUT CHOICE (COLLAGE vs SWIPEABLE) WHEN 2-5 IMAGES SELECTED */}
                 {selectedImages.length > 1 && (
-                  <div style={{ borderTop: '1px solid #e2e8f0', paddingTop: '12px' }}>
-                    <div style={{ fontSize: '12.5px', fontWeight: '700', color: '#1e3860', marginBottom: '8px' }}>
+                  <div style={{ borderTop: '1px solid var(--border-color)', paddingTop: '12px' }}>
+                    <div style={{ fontSize: '12.5px', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '8px' }}>
                       How should these images be displayed?
                     </div>
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
@@ -715,18 +715,18 @@ export default function CreatePost({
                           alignItems: 'flex-start',
                           padding: '10px 14px',
                           borderRadius: '12px',
-                          border: layoutType === 'collage' ? '2px solid #3b82f6' : '1px solid #cbd5e1',
-                          backgroundColor: layoutType === 'collage' ? '#eff6ff' : '#ffffff',
+                          border: layoutType === 'collage' ? '2px solid var(--sinc-brand)' : '1px solid var(--sinc-border-strong)',
+                          backgroundColor: layoutType === 'collage' ? 'var(--sinc-brand-surface)' : 'var(--bg-card)',
                           cursor: 'pointer',
                           textAlign: 'left',
                           transition: 'all 0.15s ease'
                         }}
                       >
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: '700', fontSize: '13px', color: layoutType === 'collage' ? '#1d4ed8' : '#334155' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: '700', fontSize: '13px', color: layoutType === 'collage' ? 'var(--text-link)' : 'var(--text-secondary)' }}>
                           <span>⊞</span> Collage
-                          {layoutType === 'collage' && <span style={{ marginLeft: 'auto', color: '#2563eb' }}>✓</span>}
+                          {layoutType === 'collage' && <span style={{ marginLeft: 'auto', color: 'var(--text-link)' }}>✓</span>}
                         </div>
-                        <span style={{ fontSize: '11px', color: '#64748b', marginTop: '2px' }}>
+                        <span style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '2px' }}>
                           Adaptive grid showing all photos together
                         </span>
                       </button>
@@ -742,18 +742,18 @@ export default function CreatePost({
                           alignItems: 'flex-start',
                           padding: '10px 14px',
                           borderRadius: '12px',
-                          border: layoutType === 'carousel' ? '2px solid #3b82f6' : '1px solid #cbd5e1',
-                          backgroundColor: layoutType === 'carousel' ? '#eff6ff' : '#ffffff',
+                          border: layoutType === 'carousel' ? '2px solid var(--sinc-brand)' : '1px solid var(--sinc-border-strong)',
+                          backgroundColor: layoutType === 'carousel' ? 'var(--sinc-brand-surface)' : 'var(--bg-card)',
                           cursor: 'pointer',
                           textAlign: 'left',
                           transition: 'all 0.15s ease'
                         }}
                       >
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: '700', fontSize: '13px', color: layoutType === 'carousel' ? '#1d4ed8' : '#334155' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: '700', fontSize: '13px', color: layoutType === 'carousel' ? 'var(--text-link)' : 'var(--text-secondary)' }}>
                           <span>⇄</span> Swipeable Photos
-                          {layoutType === 'carousel' && <span style={{ marginLeft: 'auto', color: '#2563eb' }}>✓</span>}
+                          {layoutType === 'carousel' && <span style={{ marginLeft: 'auto', color: 'var(--text-link)' }}>✓</span>}
                         </div>
-                        <span style={{ fontSize: '11px', color: '#64748b', marginTop: '2px' }}>
+                        <span style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '2px' }}>
                           Single-view slider with arrow & swipe controls
                         </span>
                       </button>
@@ -765,7 +765,7 @@ export default function CreatePost({
 
             {/* VIDEO PREVIEW BOX */}
             {mediaType === 'video' && videoPreview && (
-              <div style={{ position: 'relative', marginTop: '10px', borderRadius: '14px', overflow: 'hidden', border: '1px solid #cbd5e1', backgroundColor: '#000000' }}>
+              <div style={{ position: 'relative', marginTop: '10px', borderRadius: '14px', overflow: 'hidden', border: '1px solid var(--sinc-border-strong)', backgroundColor: '#000000' }}>
                 <video src={videoPreview} controls style={{ width: '100%', maxHeight: '240px', display: 'block' }} />
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 12px', backgroundColor: '#0f172a', color: '#ffffff', fontSize: '11.5px' }}>
                   <span>🎥 {videoFile?.name || 'Attached Video'} ({videoSizeMb} MB / 100 MB max)</span>
@@ -797,7 +797,7 @@ export default function CreatePost({
                   value={linkUrl}
                   onChange={(e) => setLinkUrl(e.target.value)}
                   disabled={isSubmitting}
-                  style={{ width: '100%', padding: '10px 14px', borderRadius: '10px', border: '1px solid #cbd5e1', fontSize: '13px' }}
+                  style={{ width: '100%', padding: '10px 14px', borderRadius: '10px', border: '1px solid var(--sinc-border-strong)', fontSize: '13px' }}
                 />
               </div>
             )}
@@ -809,7 +809,7 @@ export default function CreatePost({
                   value={codeLanguage}
                   onChange={(e) => setCodeLanguage(e.target.value)}
                   disabled={isSubmitting}
-                  style={{ width: '150px', padding: '6px 10px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '12px' }}
+                  style={{ width: '150px', padding: '6px 10px', borderRadius: '8px', border: '1px solid var(--sinc-border-strong)', fontSize: '12px' }}
                 >
                   <option value="javascript">JavaScript</option>
                   <option value="typescript">TypeScript</option>
@@ -835,7 +835,7 @@ export default function CreatePost({
               type="submit"
               disabled={isSubmitting}
               style={{
-                backgroundColor: isSubmitting ? '#94a3b8' : '#3b82f6',
+                backgroundColor: isSubmitting ? '#94a3b8' : 'var(--sinc-brand)',
                 color: '#ffffff',
                 border: 'none',
                 borderRadius: '24px',

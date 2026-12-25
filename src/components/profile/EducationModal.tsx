@@ -127,11 +127,11 @@ export default function EducationModal({ isOpen, onClose, onSave, initialData = 
     >
       <div
         style={{
-          backgroundColor: '#ffffff',
+          backgroundColor: 'var(--bg-card)',
           width: '100%',
           maxWidth: '560px',
           borderRadius: '20px',
-          border: '1.5px solid #b5d2fd',
+          border: '1.5px solid var(--border-color)',
           boxShadow: '0 20px 45px -10px rgba(13, 110, 253, 0.2), 0 0 1px rgba(15, 23, 42, 0.1)',
           padding: '28px',
           position: 'relative',
@@ -144,10 +144,10 @@ export default function EducationModal({ isOpen, onClose, onSave, initialData = 
         {/* Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
           <div>
-            <h2 style={{ margin: 0, fontSize: '20px', fontWeight: '800', color: '#1e3860' }}>
+            <h2 style={{ margin: 0, fontSize: '20px', fontWeight: '800', color: 'var(--text-primary)' }}>
               {initialData ? 'Edit Education' : 'Add Education'}
             </h2>
-            <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#64748b' }}>
+            <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: 'var(--text-muted)' }}>
               Add your school, university, degrees, and academic background.
             </p>
           </div>
@@ -156,13 +156,13 @@ export default function EducationModal({ isOpen, onClose, onSave, initialData = 
             onClick={onClose}
             disabled={saving}
             style={{
-              background: '#f1f5f9',
+              background: 'var(--bg-surface-secondary)',
               border: 'none',
               borderRadius: '50%',
               width: '32px',
               height: '32px',
               cursor: 'pointer',
-              color: '#64748b',
+              color: 'var(--text-muted)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -178,9 +178,9 @@ export default function EducationModal({ isOpen, onClose, onSave, initialData = 
 
         {error && (
           <div style={{
-            background: '#fef2f2',
-            border: '1px solid #fecaca',
-            color: '#dc2626',
+            background: 'var(--sinc-danger-surface)',
+            border: '1px solid var(--danger-border)',
+            color: 'var(--sinc-danger)',
             padding: '10px 14px',
             borderRadius: '10px',
             fontSize: '13px',
@@ -197,8 +197,8 @@ export default function EducationModal({ isOpen, onClose, onSave, initialData = 
         <form onSubmit={handleSubmit} style={{ overflowY: 'auto', paddingRight: '4px', flex: 1, display: 'flex', flexDirection: 'column', gap: '16px' }}>
           {/* Institution */}
           <div>
-            <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: '#1e3860', marginBottom: '6px' }}>
-              Institution / College / University <span style={{ color: '#ef4444' }}>*</span>
+            <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '6px' }}>
+              Institution / College / University <span style={{ color: 'var(--sinc-danger)' }}>*</span>
             </label>
             <input
               type="text"
@@ -210,10 +210,10 @@ export default function EducationModal({ isOpen, onClose, onSave, initialData = 
                 width: '100%',
                 padding: '10px 14px',
                 borderRadius: '10px',
-                border: '1.5px solid #b5d2fd',
+                border: '1.5px solid var(--border-color)',
                 fontSize: '14px',
                 outline: 'none',
-                color: '#1e293b',
+                color: 'var(--text-primary)',
                 boxSizing: 'border-box'
               }}
             />
@@ -222,7 +222,7 @@ export default function EducationModal({ isOpen, onClose, onSave, initialData = 
           {/* Degree & Field of Study */}
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
             <div>
-              <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: '#1e3860', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '6px' }}>
                 Degree / Course
               </label>
               <input
@@ -234,17 +234,17 @@ export default function EducationModal({ isOpen, onClose, onSave, initialData = 
                   width: '100%',
                   padding: '10px 14px',
                   borderRadius: '10px',
-                  border: '1.5px solid #b5d2fd',
+                  border: '1.5px solid var(--border-color)',
                   fontSize: '14px',
                   outline: 'none',
-                  color: '#1e293b',
+                  color: 'var(--text-primary)',
                   boxSizing: 'border-box'
                 }}
               />
             </div>
 
             <div>
-              <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: '#1e3860', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '6px' }}>
                 Field of Study
               </label>
               <input
@@ -256,10 +256,10 @@ export default function EducationModal({ isOpen, onClose, onSave, initialData = 
                   width: '100%',
                   padding: '10px 14px',
                   borderRadius: '10px',
-                  border: '1.5px solid #b5d2fd',
+                  border: '1.5px solid var(--border-color)',
                   fontSize: '14px',
                   outline: 'none',
-                  color: '#1e293b',
+                  color: 'var(--text-primary)',
                   boxSizing: 'border-box'
                 }}
               />
@@ -269,7 +269,7 @@ export default function EducationModal({ isOpen, onClose, onSave, initialData = 
           {/* Location & Grade / CGPA */}
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
             <div>
-              <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: '#1e3860', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '6px' }}>
                 Location
               </label>
               <input
@@ -281,18 +281,18 @@ export default function EducationModal({ isOpen, onClose, onSave, initialData = 
                   width: '100%',
                   padding: '10px 14px',
                   borderRadius: '10px',
-                  border: '1.5px solid #b5d2fd',
+                  border: '1.5px solid var(--border-color)',
                   fontSize: '14px',
                   outline: 'none',
-                  color: '#1e293b',
+                  color: 'var(--text-primary)',
                   boxSizing: 'border-box'
                 }}
               />
             </div>
 
             <div>
-              <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: '#1e3860', marginBottom: '6px' }}>
-                Grade / CGPA <span style={{ fontSize: '11px', fontWeight: 'normal', color: '#64748b' }}>(optional)</span>
+              <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '6px' }}>
+                Grade / CGPA <span style={{ fontSize: '11px', fontWeight: 'normal', color: 'var(--text-muted)' }}>(optional)</span>
               </label>
               <input
                 type="text"
@@ -303,10 +303,10 @@ export default function EducationModal({ isOpen, onClose, onSave, initialData = 
                   width: '100%',
                   padding: '10px 14px',
                   borderRadius: '10px',
-                  border: '1.5px solid #b5d2fd',
+                  border: '1.5px solid var(--border-color)',
                   fontSize: '14px',
                   outline: 'none',
-                  color: '#1e293b',
+                  color: 'var(--text-primary)',
                   boxSizing: 'border-box'
                 }}
               />
@@ -323,11 +323,11 @@ export default function EducationModal({ isOpen, onClose, onSave, initialData = 
               style={{
                 width: '18px',
                 height: '18px',
-                accentColor: '#0d6efd',
+                accentColor: 'var(--sinc-brand)',
                 cursor: 'pointer'
               }}
             />
-            <label htmlFor="is_current_edu" style={{ fontSize: '13.5px', fontWeight: '600', color: '#1e3860', cursor: 'pointer' }}>
+            <label htmlFor="is_current_edu" style={{ fontSize: '13.5px', fontWeight: '600', color: 'var(--text-primary)', cursor: 'pointer' }}>
               I am currently studying here
             </label>
           </div>
@@ -335,7 +335,7 @@ export default function EducationModal({ isOpen, onClose, onSave, initialData = 
           {/* Dates */}
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
             <div>
-              <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: '#1e3860', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '6px' }}>
                 Start Date
               </label>
               <input
@@ -346,17 +346,17 @@ export default function EducationModal({ isOpen, onClose, onSave, initialData = 
                   width: '100%',
                   padding: '10px 14px',
                   borderRadius: '10px',
-                  border: '1.5px solid #b5d2fd',
+                  border: '1.5px solid var(--border-color)',
                   fontSize: '14px',
                   outline: 'none',
-                  color: '#1e293b',
+                  color: 'var(--text-primary)',
                   boxSizing: 'border-box'
                 }}
               />
             </div>
 
             <div>
-              <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: '#1e3860', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '6px' }}>
                 End Date (or Expected)
               </label>
               <input
@@ -368,11 +368,11 @@ export default function EducationModal({ isOpen, onClose, onSave, initialData = 
                   width: '100%',
                   padding: '10px 14px',
                   borderRadius: '10px',
-                  border: '1.5px solid #b5d2fd',
+                  border: '1.5px solid var(--border-color)',
                   fontSize: '14px',
                   outline: 'none',
-                  color: '#1e293b',
-                  backgroundColor: isCurrent ? '#f1f5f9' : '#ffffff',
+                  color: 'var(--text-primary)',
+                  backgroundColor: isCurrent ? 'var(--bg-surface-secondary)' : 'var(--bg-card)',
                   cursor: isCurrent ? 'not-allowed' : 'default',
                   boxSizing: 'border-box'
                 }}
@@ -382,8 +382,8 @@ export default function EducationModal({ isOpen, onClose, onSave, initialData = 
 
           {/* Activities / Societies */}
           <div>
-            <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: '#1e3860', marginBottom: '6px' }}>
-              Activities & Societies <span style={{ fontSize: '11px', fontWeight: 'normal', color: '#64748b' }}>(optional)</span>
+            <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '6px' }}>
+              Activities & Societies <span style={{ fontSize: '11px', fontWeight: 'normal', color: 'var(--text-muted)' }}>(optional)</span>
             </label>
             <input
               type="text"
@@ -394,10 +394,10 @@ export default function EducationModal({ isOpen, onClose, onSave, initialData = 
                 width: '100%',
                 padding: '10px 14px',
                 borderRadius: '10px',
-                border: '1.5px solid #b5d2fd',
+                border: '1.5px solid var(--border-color)',
                 fontSize: '14px',
                 outline: 'none',
-                color: '#1e293b',
+                color: 'var(--text-primary)',
                 boxSizing: 'border-box'
               }}
             />
@@ -405,8 +405,8 @@ export default function EducationModal({ isOpen, onClose, onSave, initialData = 
 
           {/* Description */}
           <div>
-            <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: '#1e3860', marginBottom: '6px' }}>
-              Description & Honors <span style={{ fontSize: '11px', fontWeight: 'normal', color: '#64748b' }}>(optional)</span>
+            <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '6px' }}>
+              Description & Honors <span style={{ fontSize: '11px', fontWeight: 'normal', color: 'var(--text-muted)' }}>(optional)</span>
             </label>
             <textarea
               rows={3}
@@ -417,11 +417,11 @@ export default function EducationModal({ isOpen, onClose, onSave, initialData = 
                 width: '100%',
                 padding: '10px 14px',
                 borderRadius: '10px',
-                border: '1.5px solid #b5d2fd',
+                border: '1.5px solid var(--border-color)',
                 fontSize: '14px',
                 outline: 'none',
                 resize: 'vertical',
-                color: '#1e293b',
+                color: 'var(--text-primary)',
                 fontFamily: 'inherit',
                 boxSizing: 'border-box'
               }}
@@ -430,8 +430,8 @@ export default function EducationModal({ isOpen, onClose, onSave, initialData = 
 
           {/* Skills / Technologies */}
           <div>
-            <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: '#1e3860', marginBottom: '6px' }}>
-              Skills & Technologies Learned <span style={{ fontSize: '11px', fontWeight: 'normal', color: '#64748b' }}>(comma separated)</span>
+            <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '6px' }}>
+              Skills & Technologies Learned <span style={{ fontSize: '11px', fontWeight: 'normal', color: 'var(--text-muted)' }}>(comma separated)</span>
             </label>
             <input
               type="text"
@@ -442,10 +442,10 @@ export default function EducationModal({ isOpen, onClose, onSave, initialData = 
                 width: '100%',
                 padding: '10px 14px',
                 borderRadius: '10px',
-                border: '1.5px solid #b5d2fd',
+                border: '1.5px solid var(--border-color)',
                 fontSize: '14px',
                 outline: 'none',
-                color: '#1e293b',
+                color: 'var(--text-primary)',
                 boxSizing: 'border-box'
               }}
             />
@@ -455,13 +455,13 @@ export default function EducationModal({ isOpen, onClose, onSave, initialData = 
                   <span
                     key={idx}
                     style={{
-                      background: '#eff6ff',
-                      color: '#0d6efd',
+                      background: 'var(--sinc-brand-surface)',
+                      color: 'var(--text-link)',
                       fontSize: '12px',
                       fontWeight: '600',
                       padding: '3px 10px',
                       borderRadius: '12px',
-                      border: '1px solid #bfdbfe'
+                      border: '1px solid var(--brand-border)'
                     }}
                   >
                     {skill}
@@ -472,7 +472,7 @@ export default function EducationModal({ isOpen, onClose, onSave, initialData = 
           </div>
 
           {/* Action Buttons */}
-          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px', marginTop: '12px', paddingTop: '12px', borderTop: '1px solid #e2e8f0' }}>
+          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px', marginTop: '12px', paddingTop: '12px', borderTop: '1px solid var(--border-color)' }}>
             <button
               type="button"
               onClick={onClose}
@@ -480,9 +480,9 @@ export default function EducationModal({ isOpen, onClose, onSave, initialData = 
               style={{
                 padding: '9px 18px',
                 borderRadius: '10px',
-                border: '1.5px solid #cbd5e1',
-                backgroundColor: '#ffffff',
-                color: '#475569',
+                border: '1.5px solid var(--sinc-border-strong)',
+                backgroundColor: 'var(--bg-card)',
+                color: 'var(--text-secondary)',
                 fontSize: '13.5px',
                 fontWeight: '600',
                 cursor: 'pointer'

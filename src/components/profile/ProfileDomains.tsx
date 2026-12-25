@@ -10,7 +10,7 @@ export default function ProfileDomains({ domains }: ProfileDomainsProps) {
   return (
     <div
       style={{
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--bg-card)',
         borderRadius: '16px',
         padding: '20px',
         border: '1.5px solid var(--border-app, #b5d2fd)',
@@ -24,7 +24,7 @@ export default function ProfileDomains({ domains }: ProfileDomainsProps) {
           fontWeight: '700',
           textTransform: 'uppercase',
           letterSpacing: '0.5px',
-          color: '#0369a1'
+          color: 'var(--text-link)'
         }}
       >
         Domains & Interests
@@ -35,9 +35,9 @@ export default function ProfileDomains({ domains }: ProfileDomainsProps) {
             key={idx}
             style={{
               padding: '6px 14px',
-              backgroundColor: '#e0f2fe',
-              color: '#0369a1',
-              border: '1px solid #bae6fd',
+              backgroundColor: 'var(--sinc-brand-surface)',
+              color: 'var(--text-link)',
+              border: '1px solid var(--brand-border)',
               borderRadius: '20px',
               fontSize: '12.5px',
               fontWeight: '700'

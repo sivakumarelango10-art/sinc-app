@@ -98,7 +98,7 @@ export default function SavedPosts({
           alignItems: 'center',
           justifyContent: 'space-between',
           paddingBottom: '12px',
-          borderBottom: '1px solid #cbd5e1'
+          borderBottom: '1px solid var(--sinc-border-strong)'
         }}
       >
         <button
@@ -110,7 +110,7 @@ export default function SavedPosts({
             gap: '6px',
             background: 'none',
             border: 'none',
-            color: '#2563eb',
+            color: 'var(--text-link)',
             fontSize: '14px',
             fontWeight: '600',
             cursor: 'pointer',
@@ -118,7 +118,7 @@ export default function SavedPosts({
             borderRadius: '8px',
             transition: 'background-color 0.15s ease'
           }}
-          onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#eff6ff')}
+          onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--sinc-brand-surface)')}
           onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
         >
           ← Back
@@ -128,7 +128,7 @@ export default function SavedPosts({
           style={{
             fontSize: '17px',
             fontWeight: '700',
-            color: '#1e293b',
+            color: 'var(--text-primary)',
             margin: 0
           }}
         >
@@ -148,7 +148,7 @@ export default function SavedPosts({
             alignItems: 'center',
             justifyContent: 'center',
             padding: '60px 20px',
-            color: '#64748b',
+            color: 'var(--text-muted)',
             fontSize: '14px',
             gap: '12px'
           }}
@@ -157,8 +157,8 @@ export default function SavedPosts({
             style={{
               width: '28px',
               height: '28px',
-              border: '3px solid #cbd5e1',
-              borderTopColor: '#2563eb',
+              border: '3px solid var(--sinc-border-strong)',
+              borderTopColor: 'var(--sinc-brand)',
               borderRadius: '50%',
               animation: 'spin 0.8s linear infinite'
             }}
@@ -173,15 +173,15 @@ export default function SavedPosts({
             alignItems: 'center',
             justifyContent: 'center',
             padding: '50px 20px',
-            backgroundColor: '#ffffff',
+            backgroundColor: 'var(--bg-card)',
             borderRadius: '16px',
-            border: '1px solid #cbd5e1',
+            border: '1px solid var(--sinc-border-strong)',
             textAlign: 'center',
             gap: '12px'
           }}
         >
           <span style={{ fontSize: '28px' }}>⚠️</span>
-          <span style={{ fontSize: '15px', fontWeight: '600', color: '#1e293b' }}>
+          <span style={{ fontSize: '15px', fontWeight: '600', color: 'var(--text-primary)' }}>
             {error}
           </span>
           <button
@@ -210,9 +210,9 @@ export default function SavedPosts({
             alignItems: 'center',
             justifyContent: 'center',
             padding: '60px 24px',
-            backgroundColor: '#ffffff',
+            backgroundColor: 'var(--bg-card)',
             borderRadius: '16px',
-            border: '1px solid #cbd5e1',
+            border: '1px solid var(--sinc-border-strong)',
             textAlign: 'center',
             boxShadow: '0 1px 3px rgba(0,0,0,0.03)'
           }}
@@ -222,8 +222,8 @@ export default function SavedPosts({
               width: '56px',
               height: '56px',
               borderRadius: '50%',
-              backgroundColor: '#e0f2fe',
-              color: '#0284c7',
+              backgroundColor: 'var(--sinc-brand-surface)',
+              color: 'var(--text-link)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -233,10 +233,10 @@ export default function SavedPosts({
           >
             🔖
           </div>
-          <h3 style={{ fontSize: '17px', fontWeight: '700', color: '#1e293b', margin: '0 0 6px 0' }}>
+          <h3 style={{ fontSize: '17px', fontWeight: '700', color: 'var(--text-primary)', margin: '0 0 6px 0' }}>
             No Saved Posts Yet
           </h3>
-          <p style={{ fontSize: '13px', color: '#64748b', maxWidth: '280px', margin: '0 0 20px 0', lineHeight: '1.5' }}>
+          <p style={{ fontSize: '13px', color: 'var(--text-muted)', maxWidth: '280px', margin: '0 0 20px 0', lineHeight: '1.5' }}>
             Posts you save will appear here so you can easily revisit them anytime.
           </p>
           <button
@@ -288,8 +288,8 @@ export default function SavedPosts({
                       fontSize: '11px',
                       fontWeight: '700',
                       textTransform: 'uppercase',
-                      backgroundColor: '#e0f2fe',
-                      color: '#0369a1',
+                      backgroundColor: 'var(--sinc-brand-surface)',
+                      color: 'var(--text-link)',
                       padding: '2px 8px',
                       borderRadius: '8px'
                     }}
@@ -314,7 +314,7 @@ export default function SavedPosts({
                           border: 'none',
                           cursor: 'pointer',
                           padding: '2px 4px',
-                          color: '#64748b',
+                          color: 'var(--text-muted)',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -329,7 +329,7 @@ export default function SavedPosts({
                         </svg>
                       </button>
                     )}
-                    <span style={{ fontSize: '11px', color: '#94a3b8' }}>
+                    <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
                       {formatTimeAgo(post.created_at)}
                     </span>
                   </div>
@@ -354,14 +354,14 @@ export default function SavedPosts({
                       width: '36px',
                       height: '36px',
                       borderRadius: '50%',
-                      backgroundColor: '#bcd5fa',
-                      border: '1.5px solid #b5d2fd',
+                      backgroundColor: 'var(--sinc-brand-surface-strong)',
+                      border: '1.5px solid var(--border-color)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       fontWeight: '700',
                       fontSize: '12px',
-                      color: '#1e3860',
+                      color: 'var(--text-primary)',
                       overflow: 'hidden',
                       flexShrink: 0
                     }}
@@ -379,7 +379,7 @@ export default function SavedPosts({
                         {post.author}
                       </span>
                       {post.username && (
-                        <span style={{ fontSize: '11.5px', color: '#64748b' }}>
+                        <span style={{ fontSize: '11.5px', color: 'var(--text-muted)' }}>
                           @{post.username}
                         </span>
                       )}
@@ -397,7 +397,7 @@ export default function SavedPosts({
                       {post.title}
                     </h4>
                   )}
-                  <p style={{ fontSize: '13px', color: '#334155', lineHeight: '1.45', margin: '0 0 8px 0', whiteSpace: 'pre-line' }}>
+                  <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: '1.45', margin: '0 0 8px 0', whiteSpace: 'pre-line' }}>
                     {post.content}
                   </p>
 

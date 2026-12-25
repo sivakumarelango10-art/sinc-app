@@ -242,7 +242,7 @@ export default function ForgotPassword() {
             style={{
               background: 'none',
               border: 'none',
-              color: 'var(--color-primary-blue, #2878FF)',
+              color: 'var(--text-link)',
               fontSize: '12px',
               cursor: 'pointer',
               padding: '4px',

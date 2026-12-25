@@ -169,10 +169,10 @@ export default function DomainChat({ domain, channel, channelTitle }: DomainChat
       <div className="main-content">
         <div className="content-card" style={{ textAlign: 'center', padding: '40px 20px' }}>
           <div style={{ fontSize: '36px', marginBottom: '12px' }}>🔒</div>
-          <h2 style={{ fontSize: '18px', fontWeight: 800, color: '#1e3860', margin: '0 0 8px 0' }}>
+          <h2 style={{ fontSize: '18px', fontWeight: 800, color: 'var(--text-primary)', margin: '0 0 8px 0' }}>
             Domain Membership Required
           </h2>
-          <p style={{ color: '#64748b', fontSize: '13.5px', maxWidth: '420px', margin: '0 auto 16px auto', lineHeight: '1.5' }}>
+          <p style={{ color: 'var(--text-muted)', fontSize: '13.5px', maxWidth: '420px', margin: '0 auto 16px auto', lineHeight: '1.5' }}>
             You must be a member of the <strong>{domainName}</strong> domain to access this conversation channel.
           </p>
         </div>
@@ -183,14 +183,14 @@ export default function DomainChat({ domain, channel, channelTitle }: DomainChat
   return (
     <div className="main-content">
       <div className="content-card" style={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: '520px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid #e2e8f0', paddingBottom: '12px', marginBottom: '12px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--border-color)', paddingBottom: '12px', marginBottom: '12px' }}>
           <div>
             <h2 className="page-title" style={{ margin: 0, fontSize: '17px' }}>{displayTitle}</h2>
-            <div style={{ fontSize: '12px', color: '#64748b', marginTop: '2px' }}>
+            <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '2px' }}>
               Real-time member discussions & announcements
             </div>
           </div>
-          <span style={{ fontSize: '11.5px', color: '#0369a1', backgroundColor: '#e0f2fe', padding: '3px 8px', borderRadius: '6px', fontWeight: 700 }}>
+          <span style={{ fontSize: '11.5px', color: 'var(--text-link)', backgroundColor: 'var(--sinc-brand-surface)', padding: '3px 8px', borderRadius: '6px', fontWeight: 700 }}>
             Member Channel
           </span>
         </div>
@@ -199,8 +199,8 @@ export default function DomainChat({ domain, channel, channelTitle }: DomainChat
           <div
             style={{
               padding: '8px 12px',
-              backgroundColor: '#fee2e2',
-              color: '#b91c1c',
+              backgroundColor: 'var(--sinc-danger-surface)',
+              color: 'var(--sinc-danger)',
               borderRadius: '8px',
               fontSize: '12.5px',
               marginBottom: '10px'
@@ -227,8 +227,8 @@ export default function DomainChat({ domain, channel, channelTitle }: DomainChat
                 style={{
                   maxWidth: '75%',
                   alignSelf: msg.type === 'sent' ? 'flex-end' : 'flex-start',
-                  backgroundColor: msg.type === 'sent' ? '#2563eb' : '#f1f5f9',
-                  color: msg.type === 'sent' ? '#ffffff' : '#1e293b',
+                  backgroundColor: msg.type === 'sent' ? '#2563eb' : 'var(--bg-surface-secondary)',
+                  color: msg.type === 'sent' ? '#ffffff' : 'var(--text-primary)',
                   borderRadius: msg.type === 'sent' ? '14px 14px 2px 14px' : '14px 14px 14px 2px',
                   padding: '10px 14px',
                   fontSize: '13.5px',
@@ -236,7 +236,7 @@ export default function DomainChat({ domain, channel, channelTitle }: DomainChat
                 }}
               >
                 {msg.type === 'received' && (
-                  <div style={{ fontSize: '11px', fontWeight: 700, color: '#64748b', marginBottom: '4px' }}>
+                  <div style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '4px' }}>
                     {msg.senderName}
                   </div>
                 )}

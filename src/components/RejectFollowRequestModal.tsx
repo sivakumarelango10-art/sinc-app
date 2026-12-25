@@ -147,17 +147,17 @@ export default function RejectFollowRequestModal({
                 style={{
                   padding: '14px',
                   borderRadius: '12px',
-                  backgroundColor: '#fef2f2',
-                  border: '1px solid #fecaca',
+                  backgroundColor: 'var(--sinc-danger-surface)',
+                  border: '1px solid var(--danger-border)',
                   display: 'flex',
                   alignItems: 'flex-start',
                   gap: '12px'
                 }}
               >
                 <span style={{ fontSize: '20px' }}>⚠️</span>
-                <div style={{ fontSize: '13.5px', color: '#991b1b', lineHeight: '1.45' }}>
+                <div style={{ fontSize: '13.5px', color: 'var(--sinc-danger)', lineHeight: '1.45' }}>
                   <strong>Are you sure you want to block {username}?</strong>
-                  <p style={{ margin: '6px 0 0 0', color: '#b91c1c', fontSize: '12.5px' }}>
+                  <p style={{ margin: '6px 0 0 0', color: 'var(--sinc-danger)', fontSize: '12.5px' }}>
                     {username} will be blocked from sending you follow requests, sending you messages, or finding your profile. You can unblock them later from your profile settings.
                   </p>
                 </div>
@@ -191,9 +191,9 @@ export default function RejectFollowRequestModal({
                   style={{
                     padding: '11px 18px',
                     borderRadius: '10px',
-                    backgroundColor: '#f8fafc',
-                    color: '#475569',
-                    border: '1px solid #cbd5e1',
+                    backgroundColor: 'var(--bg-surface-secondary)',
+                    color: 'var(--text-secondary)',
+                    border: '1px solid var(--sinc-border-strong)',
                     fontWeight: '600',
                     fontSize: '13.5px',
                     cursor: actionLoading || loading ? 'not-allowed' : 'pointer'
@@ -299,18 +299,18 @@ export default function RejectFollowRequestModal({
                   style={{
                     padding: '14px 16px',
                     borderRadius: '12px',
-                    border: '1.5px solid #fecaca',
-                    backgroundColor: '#fffafb',
+                    border: '1.5px solid var(--danger-border)',
+                    backgroundColor: 'var(--sinc-danger-surface)',
                     display: 'flex',
                     flexDirection: 'column',
                     gap: '10px'
                   }}
                 >
                   <div>
-                    <div style={{ fontWeight: '700', fontSize: '14px', color: '#991b1b', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <div style={{ fontWeight: '700', fontSize: '14px', color: 'var(--sinc-danger)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <span>🚫</span> Reject and Block
                     </div>
-                    <div style={{ fontSize: '12.5px', color: '#b91c1c', marginTop: '2px' }}>
+                    <div style={{ fontSize: '12.5px', color: 'var(--sinc-danger)', marginTop: '2px' }}>
                       Decline request and block {username}. They will not be able to follow you, message you, or see your profile.
                     </div>
                   </div>
@@ -323,16 +323,16 @@ export default function RejectFollowRequestModal({
                       alignSelf: 'flex-start',
                       padding: '8px 16px',
                       borderRadius: '8px',
-                      backgroundColor: '#fee2e2',
-                      color: '#b91c1c',
-                      border: '1px solid #fca5a5',
+                      backgroundColor: 'var(--sinc-danger-surface)',
+                      color: 'var(--sinc-danger)',
+                      border: '1px solid var(--danger-border)',
                       fontWeight: '700',
                       fontSize: '13px',
                       cursor: actionLoading || loading ? 'not-allowed' : 'pointer',
                       transition: 'all 0.15s ease'
                     }}
-                    onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#fecaca')}
-                    onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '#fee2e2')}
+                    onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--sinc-danger-surface)')}
+                    onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'var(--sinc-danger-surface)')}
                   >
                     Reject and Block
                   </button>
@@ -349,9 +349,9 @@ export default function RejectFollowRequestModal({
                   width: '100%',
                   padding: '10px',
                   borderRadius: '10px',
-                  backgroundColor: '#ffffff',
-                  color: '#64748b',
-                  border: '1px solid #e2e8f0',
+                  backgroundColor: 'var(--bg-card)',
+                  color: 'var(--text-muted)',
+                  border: '1px solid var(--border-color)',
                   fontWeight: '600',
                   fontSize: '13.5px',
                   cursor: actionLoading || loading ? 'not-allowed' : 'pointer',

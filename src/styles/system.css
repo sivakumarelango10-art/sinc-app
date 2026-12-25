@@ -31,6 +31,16 @@
   --brand-tint: color-mix(in srgb, var(--sinc-brand) 14%, transparent);
   --brand-tint-strong: color-mix(in srgb, var(--sinc-brand) 22%, transparent);
   --header-surface: color-mix(in srgb, var(--sinc-bg-surface) 86%, transparent);
+
+  /* Text links and coloured labels; readable on cards and on the tinted surfaces below. */
+  --text-link: var(--sinc-brand-bright);
+  --text-accent: var(--sinc-accent);
+  --accent-surface: color-mix(in srgb, var(--sinc-accent) 14%, transparent);
+  --brand-border: color-mix(in srgb, var(--sinc-brand) 38%, transparent);
+  --danger-border: color-mix(in srgb, var(--sinc-danger) 38%, transparent);
+  --success-border: color-mix(in srgb, var(--sinc-success) 38%, transparent);
+  --warning-border: color-mix(in srgb, var(--sinc-warning) 38%, transparent);
+  --accent-border: color-mix(in srgb, var(--sinc-accent) 38%, transparent);
 }
 
 [data-theme="light"] {
@@ -40,6 +50,8 @@
   --brand-tint: color-mix(in srgb, var(--sinc-brand) 10%, transparent);
   --brand-tint-strong: color-mix(in srgb, var(--sinc-brand) 16%, transparent);
   --header-surface: color-mix(in srgb, #ffffff 88%, transparent);
+  --text-link: var(--sinc-brand-hover);
+  --text-accent: color-mix(in srgb, var(--sinc-accent) 75%, #000000);
 }
 
 /* 2. Base and focus -------------------------------------------------------- */
@@ -294,7 +306,7 @@
 }
 .sinc-app-shell .sidebar-nav-item.active .nav-icon { color: var(--sinc-brand-bright, var(--sinc-brand)); }
 .sinc-app-shell .nav-item-icon-wrapper { position: relative; display: inline-flex; width: 22px; justify-content: center; flex-shrink: 0; }
-.sinc-app-shell .nav-item-text { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sinc-app-shell .nav-item-text { flex: 1; min-width: 0; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sinc-app-shell .nav-pill-badge {
   min-width: 22px;
   height: 20px;

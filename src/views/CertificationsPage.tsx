@@ -126,7 +126,7 @@ export default function CertificationsPage({ onBack, onViewAllUpdates }: Certifi
             alignItems: 'center',
             justifyContent: 'space-between',
             paddingBottom: '12px',
-            borderBottom: '1px solid #b5d2fd'
+            borderBottom: '1px solid var(--border-color)'
           }}
         >
           <button
@@ -146,7 +146,7 @@ export default function CertificationsPage({ onBack, onViewAllUpdates }: Certifi
             style={{
               fontSize: '18px',
               fontWeight: '800',
-              color: '#1e3860',
+              color: 'var(--text-primary)',
               margin: 0
             }}
           >
@@ -157,11 +157,11 @@ export default function CertificationsPage({ onBack, onViewAllUpdates }: Certifi
         </div>
 
         {loading ? (
-          <div style={{ textAlign: 'center', padding: '40px 0', color: '#64748b', fontSize: '14px', fontWeight: '600' }}>
+          <div style={{ textAlign: 'center', padding: '40px 0', color: 'var(--text-muted)', fontSize: '14px', fontWeight: '600' }}>
             Loading certifications...
           </div>
         ) : error ? (
-          <div style={{ textAlign: 'center', padding: '30px', backgroundColor: '#fef2f2', borderRadius: '14px', border: '1px solid #fecaca', color: '#dc2626' }}>
+          <div style={{ textAlign: 'center', padding: '30px', backgroundColor: 'var(--sinc-danger-surface)', borderRadius: '14px', border: '1px solid var(--danger-border)', color: 'var(--sinc-danger)' }}>
             {error}
           </div>
         ) : (

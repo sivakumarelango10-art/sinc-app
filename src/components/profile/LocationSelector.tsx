@@ -242,10 +242,10 @@ export default function LocationSelector({
     width: '100%',
     padding: '12px 16px',
     borderRadius: '12px',
-    border: `1.5px solid ${hasError ? '#ef4444' : '#dbeafe'}`,
-    backgroundColor: '#ffffff',
+    border: `1.5px solid ${hasError ? 'var(--sinc-danger)' : 'var(--brand-border)'}`,
+    backgroundColor: 'var(--bg-card)',
     fontSize: '14px',
-    color: '#1e293b',
+    color: 'var(--text-primary)',
     outline: 'none',
     boxSizing: 'border-box',
     transition: 'border-color 0.15s ease'
@@ -260,7 +260,7 @@ export default function LocationSelector({
             margin: 0,
             fontSize: '14px',
             fontWeight: '700',
-            color: '#1e293b',
+            color: 'var(--text-primary)',
             display: 'flex',
             alignItems: 'center',
             gap: '4px'
@@ -276,7 +276,7 @@ export default function LocationSelector({
           style={{
             background: 'none',
             border: 'none',
-            color: '#2563eb',
+            color: 'var(--text-link)',
             fontSize: '12.5px',
             fontWeight: '600',
             cursor: 'pointer',
@@ -291,7 +291,7 @@ export default function LocationSelector({
       {showSearch && (
         <div ref={searchContainerRef} style={{ position: 'relative', width: '100%' }}>
           <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-            <span style={{ position: 'absolute', left: '14px', fontSize: '14px', color: '#64748b' }}>
+            <span style={{ position: 'absolute', left: '14px', fontSize: '14px', color: 'var(--text-muted)' }}>
               🔍
             </span>
             <input
@@ -303,10 +303,10 @@ export default function LocationSelector({
                 width: '100%',
                 padding: '10px 36px 10px 38px',
                 borderRadius: '12px',
-                border: '1.5px solid #b5d2fd',
+                border: '1.5px solid var(--border-color)',
                 fontSize: '13px',
                 outline: 'none',
-                backgroundColor: '#ffffff',
+                backgroundColor: 'var(--bg-card)',
                 boxSizing: 'border-box'
               }}
             />
@@ -317,8 +317,8 @@ export default function LocationSelector({
                   right: '12px',
                   width: '14px',
                   height: '14px',
-                  border: '2px solid #bfdbfe',
-                  borderTopColor: '#2563eb',
+                  border: '2px solid var(--brand-border)',
+                  borderTopColor: 'var(--sinc-brand)',
                   borderRadius: '50%',
                   display: 'inline-block',
                   animation: 'spin 0.8s linear infinite'
@@ -334,8 +334,8 @@ export default function LocationSelector({
                 top: 'calc(100% + 4px)',
                 left: 0,
                 right: 0,
-                backgroundColor: '#ffffff',
-                border: '1.5px solid #b5d2fd',
+                backgroundColor: 'var(--bg-card)',
+                border: '1.5px solid var(--border-color)',
                 borderRadius: '12px',
                 boxShadow: '0 8px 24px rgba(0,0,0,0.12)',
                 maxHeight: '220px',
@@ -357,11 +357,11 @@ export default function LocationSelector({
                     flexDirection: 'column',
                     gap: '2px'
                   }}
-                  onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#f1f5f9')}
+                  onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--bg-surface-secondary)')}
                   onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
                 >
-                  <strong style={{ color: '#1e293b' }}>{item.placeName || item.city}</strong>
-                  <span style={{ fontSize: '11.5px', color: '#64748b' }}>
+                  <strong style={{ color: 'var(--text-primary)' }}>{item.placeName || item.city}</strong>
+                  <span style={{ fontSize: '11.5px', color: 'var(--text-muted)' }}>
                     {[item.area, item.city, item.state, item.pincode].filter(Boolean).join(', ')}
                   </span>
                 </div>
@@ -381,22 +381,22 @@ export default function LocationSelector({
             fontWeight: '600',
             backgroundColor:
               detectionNotice.type === 'success'
-                ? '#ecfdf5'
+                ? 'var(--sinc-success-surface)'
                 : detectionNotice.type === 'warning'
-                ? '#fffbeb'
-                : '#fef2f2',
+                ? 'var(--sinc-warning-surface)'
+                : 'var(--sinc-danger-surface)',
             color:
               detectionNotice.type === 'success'
-                ? '#065f46'
+                ? 'var(--sinc-success)'
                 : detectionNotice.type === 'warning'
-                ? '#92400e'
-                : '#b91c1c',
+                ? 'var(--sinc-warning)'
+                : 'var(--sinc-danger)',
             border: `1px solid ${
               detectionNotice.type === 'success'
-                ? '#a7f3d0'
+                ? 'var(--success-border)'
                 : detectionNotice.type === 'warning'
-                ? '#fde68a'
-                : '#fecaca'
+                ? 'var(--warning-border)'
+                : 'var(--danger-border)'
             }`
           }}
         >
@@ -406,8 +406,8 @@ export default function LocationSelector({
 
       {/* EXACT FIELD ORDER 1: Area / Street * */}
       <div>
-        <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: '#334155', marginBottom: '6px' }}>
-          Area / Street <span style={{ color: '#dc2626' }}>*</span>
+        <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: 'var(--text-secondary)', marginBottom: '6px' }}>
+          Area / Street <span style={{ color: 'var(--sinc-danger)' }}>*</span>
         </label>
         <input
           type="text"
@@ -418,7 +418,7 @@ export default function LocationSelector({
           style={inputStyle(Boolean(errors.area))}
         />
         {errors.area && (
-          <span style={{ color: '#dc2626', fontSize: '12px', marginTop: '4px', display: 'block' }}>
+          <span style={{ color: 'var(--sinc-danger)', fontSize: '12px', marginTop: '4px', display: 'block' }}>
             {errors.area}
           </span>
         )}
@@ -426,8 +426,8 @@ export default function LocationSelector({
 
       {/* EXACT FIELD ORDER 2: Landmark * */}
       <div>
-        <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: '#334155', marginBottom: '6px' }}>
-          Landmark <span style={{ color: '#dc2626' }}>*</span>
+        <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: 'var(--text-secondary)', marginBottom: '6px' }}>
+          Landmark <span style={{ color: 'var(--sinc-danger)' }}>*</span>
         </label>
         <input
           type="text"
@@ -438,7 +438,7 @@ export default function LocationSelector({
           style={inputStyle(Boolean(errors.landmark))}
         />
         {errors.landmark && (
-          <span style={{ color: '#dc2626', fontSize: '12px', marginTop: '4px', display: 'block' }}>
+          <span style={{ color: 'var(--sinc-danger)', fontSize: '12px', marginTop: '4px', display: 'block' }}>
             {errors.landmark}
           </span>
         )}
@@ -446,8 +446,8 @@ export default function LocationSelector({
 
       {/* EXACT FIELD ORDER 3: City * */}
       <div>
-        <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: '#334155', marginBottom: '6px' }}>
-          City <span style={{ color: '#dc2626' }}>*</span>
+        <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: 'var(--text-secondary)', marginBottom: '6px' }}>
+          City <span style={{ color: 'var(--sinc-danger)' }}>*</span>
         </label>
         <input
           type="text"
@@ -458,7 +458,7 @@ export default function LocationSelector({
           style={inputStyle(Boolean(errors.city))}
         />
         {errors.city && (
-          <span style={{ color: '#dc2626', fontSize: '12px', marginTop: '4px', display: 'block' }}>
+          <span style={{ color: 'var(--sinc-danger)', fontSize: '12px', marginTop: '4px', display: 'block' }}>
             {errors.city}
           </span>
         )}
@@ -466,8 +466,8 @@ export default function LocationSelector({
 
       {/* EXACT FIELD ORDER 4: State * */}
       <div>
-        <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: '#334155', marginBottom: '6px' }}>
-          State <span style={{ color: '#dc2626' }}>*</span>
+        <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: 'var(--text-secondary)', marginBottom: '6px' }}>
+          State <span style={{ color: 'var(--sinc-danger)' }}>*</span>
         </label>
         <input
           type="text"
@@ -478,7 +478,7 @@ export default function LocationSelector({
           style={inputStyle(Boolean(errors.state))}
         />
         {errors.state && (
-          <span style={{ color: '#dc2626', fontSize: '12px', marginTop: '4px', display: 'block' }}>
+          <span style={{ color: 'var(--sinc-danger)', fontSize: '12px', marginTop: '4px', display: 'block' }}>
             {errors.state}
           </span>
         )}
@@ -486,8 +486,8 @@ export default function LocationSelector({
 
       {/* EXACT FIELD ORDER 5: Country * */}
       <div>
-        <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: '#334155', marginBottom: '6px' }}>
-          Country <span style={{ color: '#dc2626' }}>*</span>
+        <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: 'var(--text-secondary)', marginBottom: '6px' }}>
+          Country <span style={{ color: 'var(--sinc-danger)' }}>*</span>
         </label>
         <input
           type="text"
@@ -498,7 +498,7 @@ export default function LocationSelector({
           style={inputStyle(Boolean(errors.country))}
         />
         {errors.country && (
-          <span style={{ color: '#dc2626', fontSize: '12px', marginTop: '4px', display: 'block' }}>
+          <span style={{ color: 'var(--sinc-danger)', fontSize: '12px', marginTop: '4px', display: 'block' }}>
             {errors.country}
           </span>
         )}
@@ -506,8 +506,8 @@ export default function LocationSelector({
 
       {/* EXACT FIELD ORDER 6: PIN Code * */}
       <div>
-        <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: '#334155', marginBottom: '6px' }}>
-          PIN Code <span style={{ color: '#dc2626' }}>*</span>
+        <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: 'var(--text-secondary)', marginBottom: '6px' }}>
+          PIN Code <span style={{ color: 'var(--sinc-danger)' }}>*</span>
         </label>
         <input
           type="text"
@@ -518,7 +518,7 @@ export default function LocationSelector({
           style={inputStyle(Boolean(errors.pincode))}
         />
         {errors.pincode && (
-          <span style={{ color: '#dc2626', fontSize: '12px', marginTop: '4px', display: 'block' }}>
+          <span style={{ color: 'var(--sinc-danger)', fontSize: '12px', marginTop: '4px', display: 'block' }}>
             {errors.pincode}
           </span>
         )}
@@ -537,9 +537,9 @@ export default function LocationSelector({
           gap: '10px',
           width: '100%',
           padding: '12px 18px',
-          backgroundColor: '#eff6ff',
-          color: '#1d4ed8',
-          border: '1.5px solid #bfdbfe',
+          backgroundColor: 'var(--sinc-brand-surface)',
+          color: 'var(--text-link)',
+          border: '1.5px solid var(--brand-border)',
           borderRadius: '14px',
           fontSize: '13.5px',
           fontWeight: '700',
@@ -550,14 +550,14 @@ export default function LocationSelector({
         }}
         onMouseEnter={(e) => {
           if (!isLocating) {
-            e.currentTarget.style.backgroundColor = '#dbeafe';
-            e.currentTarget.style.borderColor = '#93c5fd';
+            e.currentTarget.style.backgroundColor = 'var(--sinc-brand-surface-strong)';
+            e.currentTarget.style.borderColor = 'var(--brand-border)';
           }
         }}
         onMouseLeave={(e) => {
           if (!isLocating) {
-            e.currentTarget.style.backgroundColor = '#eff6ff';
-            e.currentTarget.style.borderColor = '#bfdbfe';
+            e.currentTarget.style.backgroundColor = 'var(--sinc-brand-surface)';
+            e.currentTarget.style.borderColor = 'var(--brand-border)';
           }
         }}
       >
@@ -568,8 +568,8 @@ export default function LocationSelector({
             style={{
               width: '14px',
               height: '14px',
-              border: '2px solid #93c5fd',
-              borderTopColor: '#1d4ed8',
+              border: '2px solid var(--brand-border)',
+              borderTopColor: 'var(--sinc-brand)',
               borderRadius: '50%',
               display: 'inline-block',
               animation: 'spin 0.8s linear infinite'

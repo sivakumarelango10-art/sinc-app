@@ -39,13 +39,13 @@ export default function MessagesList({ onSelectConversation }: MessagesListProps
         <h2 className="page-title" style={{ flexShrink: 0 }}>Messages</h2>
 
         {loading ? (
-          <div style={{ padding: '24px 0', textAlign: 'center', color: '#64748b' }}>
+          <div style={{ padding: '24px 0', textAlign: 'center', color: 'var(--text-muted)' }}>
             Loading conversations...
           </div>
         ) : conversations.length === 0 ? (
-          <div style={{ padding: '32px 16px', textAlign: 'center', color: '#64748b' }}>
+          <div style={{ padding: '32px 16px', textAlign: 'center', color: 'var(--text-muted)' }}>
             <p style={{ margin: 0, fontWeight: 500 }}>No direct conversations yet.</p>
-            <p style={{ fontSize: '13px', marginTop: '6px', color: '#94a3b8' }}>
+            <p style={{ fontSize: '13px', marginTop: '6px', color: 'var(--text-muted)' }}>
               Search for profiles, connect, and start chatting!
             </p>
           </div>
@@ -63,7 +63,7 @@ export default function MessagesList({ onSelectConversation }: MessagesListProps
                     cursor: 'pointer',
                     position: 'relative',
                     backgroundColor: isUnread ? 'rgba(59, 130, 246, 0.07)' : 'transparent',
-                    borderLeft: isUnread ? '3px solid #3b82f6' : '3px solid transparent',
+                    borderLeft: isUnread ? '3px solid var(--sinc-brand)' : '3px solid transparent',
                     borderRadius: '12px',
                     transition: 'background-color 0.2s ease, border-left-color 0.2s ease',
                     padding: '12px 16px',
@@ -81,7 +81,7 @@ export default function MessagesList({ onSelectConversation }: MessagesListProps
                         width: '42px',
                         height: '42px',
                         borderRadius: '50%',
-                        backgroundColor: '#3b82f6',
+                        backgroundColor: 'var(--sinc-brand)',
                         color: '#ffffff',
                         display: 'flex',
                         alignItems: 'center',
@@ -108,7 +108,7 @@ export default function MessagesList({ onSelectConversation }: MessagesListProps
                         className="msg-preview"
                         style={{
                           fontWeight: isUnread ? 600 : 400,
-                          color: isUnread ? '#1e293b' : '#64748b',
+                          color: isUnread ? 'var(--text-primary)' : 'var(--text-muted)',
                           whiteSpace: 'nowrap',
                           overflow: 'hidden',
                           textOverflow: 'ellipsis',
@@ -123,7 +123,7 @@ export default function MessagesList({ onSelectConversation }: MessagesListProps
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
-                    <span className="msg-time" style={{ fontSize: '12px', color: isUnread ? '#3b82f6' : '#94a3b8', fontWeight: isUnread ? 600 : 400 }}>
+                    <span className="msg-time" style={{ fontSize: '12px', color: isUnread ? 'var(--text-link)' : 'var(--text-muted)', fontWeight: isUnread ? 600 : 400 }}>
                       {conv.time}
                     </span>
                     {isUnread && (
@@ -132,7 +132,7 @@ export default function MessagesList({ onSelectConversation }: MessagesListProps
                           width: '9px',
                           height: '9px',
                           borderRadius: '50%',
-                          backgroundColor: '#3b82f6',
+                          backgroundColor: 'var(--sinc-brand)',
                           boxShadow: '0 0 0 2px rgba(59, 130, 246, 0.25)',
                           display: 'inline-block',
                           marginLeft: '4px'
