@@ -1521,8 +1521,8 @@ export default function ProfileSetupWizard({
                 lineHeight: '1.4'
               }}
             >
-              🔒 <strong>Privacy guarantee:</strong> Your public profile will only show your city and state (e.g.{' '}
-              <em>📍 {locationData.city || 'Mangaluru'}, {locationData.state || 'Karnataka'}</em>). Specific flat, street, and coordinates are never publicly exposed.
+              🔒 <strong>Who sees this:</strong> your followers, unless you choose otherwise in Privacy Settings. They see your city, state and country (e.g.{' '}
+              <em>📍 {locationData.city || 'Mangaluru'}, {locationData.state || 'Karnataka'}</em>). Your street address and coordinates are visible only to you.
             </div>
           </div>
         )}
