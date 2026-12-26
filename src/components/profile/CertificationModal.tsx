@@ -298,7 +298,7 @@ export default function CertificationModal({ isOpen, onClose, onSave, initialDat
                   fontSize: '14px',
                   outline: 'none',
                   color: 'var(--text-primary)',
-                  backgroundColor: doesNotExpire ? 'var(--bg-surface-secondary)' : 'var(--bg-card)',
+                  backgroundColor: doesNotExpire ? 'var(--bg-surface-secondary)' : 'var(--bg-input)',
                   cursor: doesNotExpire ? 'not-allowed' : 'default',
                   boxSizing: 'border-box'
                 }}
@@ -447,7 +447,7 @@ export default function CertificationModal({ isOpen, onClose, onSave, initialDat
                 padding: '9px 22px',
                 borderRadius: '10px',
                 border: 'none',
-                backgroundColor: '#0d6efd',
+                backgroundColor: 'var(--sinc-brand)',
                 color: '#ffffff',
                 fontSize: '13.5px',
                 fontWeight: '700',

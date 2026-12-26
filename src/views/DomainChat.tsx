@@ -227,7 +227,7 @@ export default function DomainChat({ domain, channel, channelTitle }: DomainChat
                 style={{
                   maxWidth: '75%',
                   alignSelf: msg.type === 'sent' ? 'flex-end' : 'flex-start',
-                  backgroundColor: msg.type === 'sent' ? '#2563eb' : 'var(--bg-surface-secondary)',
+                  backgroundColor: msg.type === 'sent' ? 'var(--sinc-brand)' : 'var(--bg-surface-secondary)',
                   color: msg.type === 'sent' ? '#ffffff' : 'var(--text-primary)',
                   borderRadius: msg.type === 'sent' ? '14px 14px 2px 14px' : '14px 14px 14px 2px',
                   padding: '10px 14px',

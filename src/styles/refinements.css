@@ -246,16 +246,12 @@ p {
 .post-domain-badge {
   font: var(--sinc-text-caption);
   letter-spacing: 0.01em;
-  color: var(--sinc-brand-bright);
+  color: var(--text-link);
   background: var(--sinc-brand-surface);
   border: 1px solid color-mix(in srgb, var(--sinc-brand) 30%, transparent);
   border-radius: var(--sinc-radius-full);
   padding: 2px 10px;
   white-space: nowrap;
-}
-
-[data-theme='light'] .post-domain-badge {
-  color: var(--sinc-brand);
 }
 
 .post-caption-text {
@@ -358,6 +354,12 @@ p {
   font-weight: 600;
 }
 
+.sinc-legal-body a {
+  color: var(--text-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .sinc-legal-updated {
   font: var(--sinc-text-footnote);
   color: var(--sinc-text-muted);
@@ -418,7 +420,8 @@ p {
 .sinc-dialog-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  /* Can open on top of any pop-up (those go up to 10000); toasts stay above at 99999. */
+  z-index: 11000;
   display: grid;
   place-items: center;
   padding: 16px;

@@ -148,7 +148,7 @@ export default function ProfileItemUpdatesSnippet({
                   width: '6px',
                   height: '6px',
                   borderRadius: '50%',
-                  backgroundColor: u.status === 'Completed' ? '#16a34a' : '#2563eb',
+                  backgroundColor: u.status === 'Completed' ? '#16a34a' : 'var(--sinc-brand)',
                   flexShrink: 0
                 }}
               />

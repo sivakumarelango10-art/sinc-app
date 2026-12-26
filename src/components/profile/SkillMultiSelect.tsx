@@ -444,7 +444,7 @@ export default function SkillMultiSelect({
                       height: '18px',
                       borderRadius: '5px',
                       border: `1.5px solid ${checked ? 'var(--sinc-brand)' : 'var(--sinc-border-strong)'}`,
-                      backgroundColor: checked ? '#2563eb' : 'var(--bg-card)',
+                      backgroundColor: checked ? 'var(--sinc-brand)' : 'var(--bg-card)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',

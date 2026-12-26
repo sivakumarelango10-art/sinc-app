@@ -182,7 +182,7 @@ export default function ItemUpdatesPage({
               style={{
                 padding: '8px 16px',
                 borderRadius: '10px',
-                backgroundColor: '#2563eb',
+                backgroundColor: 'var(--sinc-brand)',
                 color: '#ffffff',
                 border: 'none',
                 fontWeight: '700',
@@ -293,7 +293,7 @@ export default function ItemUpdatesPage({
                       width: '16px',
                       height: '16px',
                       borderRadius: '50%',
-                      backgroundColor: '#2563eb',
+                      backgroundColor: 'var(--sinc-brand)',
                       border: '3px solid #ffffff',
                       boxShadow: '0 0 0 2px var(--brand-border)'
                     }}
@@ -474,7 +474,7 @@ export default function ItemUpdatesPage({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            zIndex: 99999,
+            zIndex: 10000,
             padding: '16px'
           }}
         >

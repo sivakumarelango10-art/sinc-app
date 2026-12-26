@@ -672,7 +672,7 @@ export default function Profile({
             style={{
               padding: '8px 18px',
               borderRadius: '10px',
-              backgroundColor: '#2563eb',
+              backgroundColor: 'var(--sinc-brand)',
               color: '#ffffff',
               border: 'none',
               fontWeight: 700,

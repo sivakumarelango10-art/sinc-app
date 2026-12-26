@@ -572,7 +572,7 @@ export default function ProfileDetails({
                         minWidth: '120px',
                         padding: '10px 18px',
                         borderRadius: '12px',
-                        backgroundColor: '#2563eb',
+                        backgroundColor: 'var(--sinc-brand)',
                         color: '#ffffff',
                         border: 'none',
                         fontWeight: 700,

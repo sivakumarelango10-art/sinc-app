@@ -272,7 +272,7 @@ function ProfileItemUpdateModalBody({
                 borderRadius: '10px',
                 border: '1.5px solid var(--sinc-border-strong)',
                 fontSize: '13.5px',
-                backgroundColor: 'var(--bg-card)',
+                backgroundColor: 'var(--bg-input)',
                 color: 'var(--text-primary)',
                 fontWeight: '600',
                 outline: 'none'
@@ -334,7 +334,7 @@ function ProfileItemUpdateModalBody({
               style={{
                 padding: '10px 22px',
                 borderRadius: '10px',
-                backgroundColor: '#2563eb',
+                backgroundColor: 'var(--sinc-brand)',
                 color: '#ffffff',
                 border: 'none',
                 fontWeight: '700',

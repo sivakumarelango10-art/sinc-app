@@ -264,7 +264,7 @@ export default function ExperienceModal({ isOpen, onClose, onSave, initialData =
                   border: '1.5px solid var(--border-color)',
                   fontSize: '14px',
                   outline: 'none',
-                  backgroundColor: 'var(--bg-card)',
+                  backgroundColor: 'var(--bg-input)',
                   color: 'var(--text-primary)',
                   boxSizing: 'border-box'
                 }}
@@ -358,7 +358,7 @@ export default function ExperienceModal({ isOpen, onClose, onSave, initialData =
                   fontSize: '14px',
                   outline: 'none',
                   color: 'var(--text-primary)',
-                  backgroundColor: isCurrent ? 'var(--bg-surface-secondary)' : 'var(--bg-card)',
+                  backgroundColor: isCurrent ? 'var(--bg-surface-secondary)' : 'var(--bg-input)',
                   cursor: isCurrent ? 'not-allowed' : 'default',
                   boxSizing: 'border-box'
                 }}
@@ -460,7 +460,7 @@ export default function ExperienceModal({ isOpen, onClose, onSave, initialData =
                 padding: '9px 22px',
                 borderRadius: '10px',
                 border: 'none',
-                backgroundColor: '#0d6efd',
+                backgroundColor: 'var(--sinc-brand)',
                 color: '#ffffff',
                 fontSize: '13.5px',
                 fontWeight: '700',
