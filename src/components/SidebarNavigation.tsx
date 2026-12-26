@@ -56,7 +56,7 @@ export default function SidebarNavigation({
     { id: 'domains', label: 'Domains', icon: Compass },
     { id: 'messages', label: 'Messages', icon: MessageSquare, badge: fmtBadge(messagesUnread) },
     { id: 'notifications', label: 'Notifications', icon: Bell, badge: fmtBadge(unreadNotificationsCount) },
-    { id: 'search', label: 'Explore', icon: Search },
+    { id: 'search', label: 'Search', icon: Search },
   ];
   const secondary = [
     { id: 'saved', label: 'Saved', icon: Bookmark },

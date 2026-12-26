@@ -17,9 +17,11 @@ import {
 export interface EducationPageProps {
   onBack?: () => void;
   onViewAllUpdates?: (itemType: string, itemId: string, itemTitle: string) => void;
+  /** Shown inside the profile's own tab: no page padding, title or Back button. */
+  embedded?: boolean;
 }
 
-export default function EducationPage({ onBack, onViewAllUpdates }: EducationPageProps) {
+export default function EducationPage({ onBack, onViewAllUpdates, embedded = false }: EducationPageProps) {
   const { user: currentUser } = useAuth();
   const toast = useToast();
   const [educationList, setEducationList] = useState<EducationItem[]>([]);
@@ -98,8 +100,8 @@ export default function EducationPage({ onBack, onViewAllUpdates }: EducationPag
 
   return (
     <div
-      className="main-content profile-management-page"
-      style={{
+      className={embedded ? undefined : 'main-content profile-management-page'}
+      style={embedded ? undefined : {
         width: '100%',
         minHeight: '0',
         overflowY: 'auto',
@@ -112,7 +114,7 @@ export default function EducationPage({ onBack, onViewAllUpdates }: EducationPag
     >
       <div
         style={{
-          width: 'min(100%, 720px)',
+          width: embedded ? '100%' : 'min(100%, 720px)',
           margin: '0 auto',
           display: 'flex',
           flexDirection: 'column',
@@ -120,6 +122,7 @@ export default function EducationPage({ onBack, onViewAllUpdates }: EducationPag
         }}
       >
         {/* Top Header Row with Back Button */}
+        {!embedded && (
         <div
           style={{
             display: 'flex',
@@ -155,6 +158,7 @@ export default function EducationPage({ onBack, onViewAllUpdates }: EducationPag
 
           <div style={{ width: '64px' }} />
         </div>
+        )}
 
         {loading ? (
           <div style={{ textAlign: 'center', padding: '40px 0', color: 'var(--text-muted)', fontSize: '14px', fontWeight: '600' }}>

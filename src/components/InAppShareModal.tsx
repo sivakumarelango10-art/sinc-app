@@ -141,7 +141,7 @@ export default function InAppShareModal({ postId, postAuthorId, onClose, onShare
         <div style={{ marginBottom: '14px', flexShrink: 0 }}>
           <input
             type="text"
-            placeholder="Search verified profiles..."
+            placeholder="Search people..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             style={{

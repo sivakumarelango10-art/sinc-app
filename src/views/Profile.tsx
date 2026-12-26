@@ -34,6 +34,9 @@ import { getEducationByUserId } from '../lib/educationService';
 import ProfileProjects from '../components/profile/ProfileProjects';
 import ProfileExperience from '../components/profile/ProfileExperience';
 import ProfileEducation from '../components/profile/ProfileEducation';
+import ProjectsPage from './ProjectsPage';
+import ExperiencePage from './ExperiencePage';
+import EducationPage from './EducationPage';
 import { categoryLabel } from '@sinc/shared';
 import { Lock, FileText, FolderGit2, Briefcase, GraduationCap, Info, Sparkles, Plus } from 'lucide-react';
 
@@ -45,6 +48,7 @@ export interface ProfileProps {
   onNavigateToProfile?: (user: any) => void;
   onOpenMenu?: () => void;
   onOpenProfileDetails?: (user: any) => void;
+  onViewAllUpdates?: (itemType: string, item: any) => void;
 }
 
 function formatTimeAgo(isoString?: string | null): string {
@@ -66,7 +70,8 @@ export default function Profile({
   onOpenCreatePost,
   onNavigateToProfile,
   onOpenMenu,
-  onOpenProfileDetails
+  onOpenProfileDetails,
+  onViewAllUpdates
 }: ProfileProps) {
   const { user: currentUser, updateProfile: updateAuthProfile } = useAuth();
   const terms = useCommunityTermsGate();
@@ -111,9 +116,9 @@ export default function Profile({
   const [educationList, setEducationList] = useState<any[]>([]);
   const [, setLoadingSectionTab] = useState<boolean>(false);
 
-  // Tab data loader
+  // Tab data loader for other members' profiles (your own tabs load and edit their own data)
   useEffect(() => {
-    if (!activeUserId) return;
+    if (!activeUserId || isSelf) return;
     let isMounted = true;
     async function loadTabData() {
       if (activeProfileTab === 'projects' && projectsList.length === 0) {
@@ -132,7 +137,7 @@ export default function Profile({
     }
     loadTabData();
     return () => { isMounted = false; };
-  }, [activeProfileTab, activeUserId, projectsList.length, experienceList.length, educationList.length]);
+  }, [activeProfileTab, activeUserId, isSelf, projectsList.length, experienceList.length, educationList.length]);
 
   // Create post modal state (internal fallback)
   const [showCreatePostModal, setShowCreatePostModal] = useState(false);
@@ -987,48 +992,41 @@ export default function Profile({
 
           // TAB 2: PROJECTS
           if (activeProfileTab === 'projects') {
+            if (isSelf) return <ProjectsPage embedded onViewAllUpdates={onViewAllUpdates as any} />;
             return (
               <ProfileProjects
                 projects={projectsList as any}
-                isOwner={Boolean(isSelf)}
-                onOpenAddProject={() => onOpenMenu?.()}
+                isOwner={false}
+                onOpenAddProject={() => {}}
                 onOpenEditProject={() => {}}
                 onDeleteProject={() => {}}
                 onOpenPostModal={() => {}}
                 onOpenUpdateModal={() => {}}
-                onViewAllUpdates={() => {}}
+                onViewAllUpdates={onViewAllUpdates as any}
               />
             );
           }
 
           // TAB 3: EXPERIENCE
           if (activeProfileTab === 'experience') {
+            if (isSelf) return <ExperiencePage embedded onViewAllUpdates={onViewAllUpdates as any} />;
             return (
               <ProfileExperience
                 experiences={experienceList as any}
-                isOwnProfile={Boolean(isSelf)}
-                onAddClick={() => onOpenMenu?.()}
-                onEditClick={() => {}}
-                onDeleteClick={() => {}}
-                onOpenPostModal={() => {}}
-                onOpenUpdateModal={() => {}}
-                onViewAllUpdates={() => {}}
+                isOwnProfile={false}
+                onViewAllUpdates={onViewAllUpdates as any}
               />
             );
           }
 
           // TAB 4: EDUCATION
           if (activeProfileTab === 'education') {
+            if (isSelf) return <EducationPage embedded onViewAllUpdates={onViewAllUpdates as any} />;
             return (
               <ProfileEducation
                 educationList={educationList as any}
-                isOwnProfile={Boolean(isSelf)}
-                onAddClick={() => onOpenMenu?.()}
-                onEditClick={() => {}}
-                onDeleteClick={() => {}}
-                onOpenPostModal={() => {}}
-                onOpenUpdateModal={() => {}}
-                onViewAllUpdates={() => {}}
+                isOwnProfile={false}
+                onViewAllUpdates={onViewAllUpdates as any}
               />
             );
           }

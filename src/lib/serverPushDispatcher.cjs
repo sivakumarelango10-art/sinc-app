@@ -83,6 +83,24 @@ function getLocalSubscriptions(userId) {
   return (localMemorySubscriptions.get(userId) || []).filter((s) => s.is_active);
 }
 
+// Which switch in Settings > Notifications covers each kind of push.
+// Keep in step with supabase/functions/send-web-push/index.ts.
+const PREFERENCE_BY_TYPE = {
+  message: 'direct_messages',
+  follow_request: 'follow_requests',
+  follow_accepted: 'follow_requests',
+  post_like: 'interactions',
+  post_comment: 'interactions',
+  post_share: 'interactions'
+};
+
+function isPushAllowedByPreferences(type, preferences) {
+  if (!preferences) return true;
+  if (preferences.web_push_enabled === false) return false;
+  const key = PREFERENCE_BY_TYPE[type];
+  return !key || preferences[key] !== false;
+}
+
 /**
  * Dispatches a push notification to all active devices of the recipient.
  */
@@ -148,6 +166,22 @@ async function sendPushNotification({
       }
     } catch (e) {
       // Auth token check failed
+    }
+  }
+
+  // Respect the recipient's notification switches. If they can't be read, send as before.
+  if (supabaseAdmin) {
+    try {
+      const { data: details } = await supabaseAdmin
+        .from('user_private_details')
+        .select('notification_preferences')
+        .eq('user_id', recipientId)
+        .maybeSingle();
+      if (!isPushAllowedByPreferences(type, details?.notification_preferences)) {
+        return { success: true, delivered: 0, reason: 'disabled_by_recipient' };
+      }
+    } catch (e) {
+      // Preferences unavailable
     }
   }
 
@@ -256,6 +290,7 @@ async function sendPushNotification({
 
 module.exports = {
   sendPushNotification,
+  isPushAllowedByPreferences,
   registerLocalSubscription,
   unregisterLocalSubscription,
   getLocalSubscriptions

@@ -289,7 +289,8 @@ export function MainAppContent() {
     return domains.slice(0, 5);
   }, [user?.domains, user?.id]);
 
-  const activeDomain = userDomains.find((d) => d.id === activeDomainId) || userDomains[0] || domains[0];
+  // Any hub can be opened, joined or not; DomainChat enforces membership for the conversations.
+  const activeDomain = domains.find((d) => d.id === activeDomainId) || domains[0];
 
   // Resolve active conversation by merging with fetched list if available
   const activeConversation = React.useMemo(() => {
@@ -877,7 +878,11 @@ export function MainAppContent() {
 
       case 'domains':
         if (domainSubView === 'chat') {
-          const currentChan = selectedChannel || (activeDomain?.channels && activeDomain.channels[0]) || { id: 'general', title: 'General' };
+          // A channel opened from its URL only has an id, so take the name from the hub's own list.
+          const currentChan =
+            activeDomain?.channels?.find((c: any) => c.id === selectedChannel?.id) ||
+            selectedChannel ||
+            activeDomain?.channels?.[0] || { id: 'general', title: 'General' };
           return (
             <DomainChat
               domain={activeDomain}
@@ -896,7 +901,7 @@ export function MainAppContent() {
         }
         return (
           <DomainList
-            domains={userDomains}
+            domains={domains}
             onSelectDomain={handleSelectDomainFromList}
           />
         );
@@ -1087,6 +1092,7 @@ export function MainAppContent() {
             onNavigateToProfile={(u) => handleSelectProfileFromSearch(u, profileOriginTab || 'search')}
             onOpenMenu={handleOpenProfileMenu}
             onOpenProfileDetails={handleOpenProfileDetails}
+            onViewAllUpdates={handleViewAllUpdates}
           />
         );
 

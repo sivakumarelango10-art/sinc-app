@@ -608,6 +608,7 @@ export const upsertUserPrivateDetails = async (userId: string, privateData: any)
     if (privateData.location_latitude !== undefined) payload.location_latitude = privateData.location_latitude ?? null;
     if (privateData.location_longitude !== undefined) payload.location_longitude = privateData.location_longitude ?? null;
     if (privateData.privacy_settings !== undefined) payload.privacy_settings = privateData.privacy_settings;
+    if (privateData.notification_preferences !== undefined) payload.notification_preferences = privateData.notification_preferences;
 
     let { data, error } = await supabase
       .from('user_private_details')

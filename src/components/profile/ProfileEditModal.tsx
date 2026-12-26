@@ -1,4 +1,5 @@
 import React, { useState, useRef, useMemo } from 'react';
+import { DOMAINS } from '@sinc/shared';
 import LocationSelector from './LocationSelector';
 import SkillMultiSelect from './SkillMultiSelect';
 import { validateLocationFields, NormalizedLocation } from '../../lib/locationService';
@@ -10,20 +11,8 @@ const POPULAR_LANGUAGES = [
   'Spanish', 'French', 'German', 'Mandarin', 'Japanese'
 ];
 
-const AVAILABLE_DOMAINS = [
-  { id: 'tech', name: 'Technology' },
-  { id: 'ai', name: 'Artificial Intelligence' },
-  { id: 'ml', name: 'Machine Learning' },
-  { id: 'cybersecurity', name: 'Cybersecurity' },
-  { id: 'marketing', name: 'Marketing' },
-  { id: 'finance', name: 'Finance' },
-  { id: 'design', name: 'Design & UI/UX' },
-  { id: 'business', name: 'Business & Entrepreneurship' },
-  { id: 'education', name: 'Education' },
-  { id: 'research', name: 'Research & Science' },
-  { id: 'social_media', name: 'Social Media' },
-  { id: 'food', name: 'Food & Culinary' }
-];
+// Same names and order as everywhere else in SINC
+const AVAILABLE_DOMAINS = DOMAINS;
 
 export interface ProfileEditModalProps {
   profileUser?: any;

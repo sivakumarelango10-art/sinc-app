@@ -46,6 +46,8 @@ export interface UserProfile {
   isNewUser?: boolean;
   created_at?: string;
   updated_at?: string;
+  /** How the member signs in, e.g. ['email', 'google']. Only set for your own account. */
+  sign_in_providers?: string[];
 }
 
 export interface UserPrivateDetails {

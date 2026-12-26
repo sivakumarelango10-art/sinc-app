@@ -3,7 +3,7 @@ import LocationSelector from './LocationSelector';
 import SkillMultiSelect from './SkillMultiSelect';
 import { validateLocationFields } from '../../lib/locationService';
 import { checkUsernameAvailability, calculateAge, saveStepProfile, uploadProfilePhoto, isValidUrl } from '../../lib/profileService';
-import { domains as platformDomains } from '../../data/mockData';
+import { DOMAINS } from '@sinc/shared';
 import { SKILL_OPTIONS } from '../../data/skillsData';
 import BrandLogo from '../brand/BrandLogo';
 
@@ -180,20 +180,8 @@ const POPULAR_LANGUAGES = [
   'Bengali', 'Marathi', 'Gujarati', 'Punjabi', 'Urdu'
 ];
 
-const AVAILABLE_DOMAINS = [
-  { id: 'tech', name: 'Technology' },
-  { id: 'ai', name: 'Artificial Intelligence' },
-  { id: 'ml', name: 'Machine Learning' },
-  { id: 'cybersecurity', name: 'Cybersecurity' },
-  { id: 'marketing', name: 'Marketing' },
-  { id: 'finance', name: 'Finance' },
-  { id: 'design', name: 'Design & UI/UX' },
-  { id: 'business', name: 'Business & Entrepreneurship' },
-  { id: 'education', name: 'Education' },
-  { id: 'research', name: 'Research & Science' },
-  { id: 'social_media', name: 'Social Media' },
-  { id: 'food', name: 'Food & Culinary' }
-];
+// Same names and order as everywhere else in SINC
+const AVAILABLE_DOMAINS = DOMAINS;
 
 export interface ProfileSetupWizardProps {
   profileUser?: any;
@@ -221,6 +209,8 @@ export default function ProfileSetupWizard({
     }
     return [];
   });
+  // Step 9 is the final review, not a section to save
+  const savedStepCount = completedSteps.filter((s) => s >= 1 && s <= 8).length;
   const [isStepSaving, setIsStepSaving] = useState(false);
   const [savingAction, setSavingAction] = useState<'save' | 'continue' | null>(null);
   const [saveSuccessMessage, setSaveSuccessMessage] = useState<string | null>(null);
@@ -1033,7 +1023,7 @@ export default function ProfileSetupWizard({
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <BrandLogo size={20} alt="" />
               <span style={{ fontSize: '12px', fontWeight: '800', color: 'var(--text-link)', letterSpacing: '0.8px', textTransform: 'uppercase' }}>
-                STEP {currentStep} OF 9
+                {currentStep === 9 ? 'Final review' : `Step ${currentStep} of 8`}
               </span>
             </div>
             <span style={{ fontSize: '12px', color: 'var(--text-muted)', fontWeight: '600' }}>
@@ -1082,8 +1072,8 @@ export default function ProfileSetupWizard({
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '12px' }}>
             <span style={{ color: 'var(--text-muted)' }}>
               Progress:{' '}
-              <strong style={{ color: completedSteps.length > 0 ? 'var(--sinc-success)' : 'var(--text-link)' }}>
-                {completedSteps.length} of 8 steps saved
+              <strong style={{ color: savedStepCount > 0 ? 'var(--sinc-success)' : 'var(--text-link)' }}>
+                {savedStepCount} of 8 steps saved
               </strong>
             </span>
             {saveSuccessMessage && (

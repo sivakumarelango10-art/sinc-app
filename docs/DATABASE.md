@@ -22,6 +22,7 @@ migrate and push scripts are deliberately disabled.
 | `20261211000004_content_reports_and_account_deletion.sql` | **New.** `content_reports` table, validation trigger and RLS; `storage_objects_for_user()` for account deletion. |
 | `20261211000005_realtime_publication.sql` | **New.** Adds the 10 tables the apps subscribe to to the `supabase_realtime` publication. |
 | `20261211000006_trigger_function_search_path.sql` | **New.** Pins `search_path` on `update_posts_updated_at()` and `set_follow_request_accepted_at()`. |
+| `20261226000001_notification_preferences.sql` | Notification switches stored on the account (`user_private_details.notification_preferences`). |
 
 ## Hosted project
 

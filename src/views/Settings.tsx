@@ -45,6 +45,13 @@ import { useToast } from '../context/ToastContext';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import DeleteAccountCard from '../components/settings/DeleteAccountCard';
 
+const DEFAULT_PUSH_PREFS: { [key: string]: boolean } = { direct_messages: true, follow_requests: true, interactions: true };
+
+const describeSignIn = (providers?: string[]): string => {
+  const names = (providers || []).map((p) => (p === 'google' ? 'Google' : p === 'email' ? 'Email & Password' : p));
+  return names.length > 0 ? names.join(' and ') : 'Not available';
+};
+
 export interface SettingsProps {
   currentUser?: any;
   currentProfile?: any;
@@ -122,6 +129,9 @@ export default function Settings({
       if (!currentUser?.id) return;
       try {
         const { data } = await getUserPrivateDetails(currentUser.id);
+        if (data?.notification_preferences && isMounted) {
+          setPushPrefs({ ...DEFAULT_PUSH_PREFS, ...data.notification_preferences });
+        }
         if (data?.privacy_settings && isMounted) {
           setPrivacySettings({
             profile_visibility: data.privacy_settings.profile_visibility || 'everyone',
@@ -245,13 +255,8 @@ export default function Settings({
   const [isTogglingPush, setIsTogglingPush] = useState(false);
   const [pushError, setPushError] = useState<string | null>(null);
   const [testPushStatus, setTestPushStatus] = useState<string | null>(null);
-  const [pushPrefs, setPushPrefs] = useState<{ [key: string]: boolean }>(() => {
-    try {
-      const saved = typeof window !== 'undefined' ? localStorage.getItem('sinc_push_preferences') : null;
-      if (saved) return JSON.parse(saved);
-    } catch (e) {}
-    return { direct_messages: true, follow_requests: true, interactions: true };
-  });
+  const [pushPrefs, setPushPrefs] = useState<{ [key: string]: boolean }>(DEFAULT_PUSH_PREFS);
+  const [savingPref, setSavingPref] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
@@ -306,16 +311,26 @@ export default function Settings({
     }
   };
 
-  const handleTogglePref = (key: string) => {
-    setPushPrefs((prev) => {
-      const next = { ...prev, [key]: !prev[key] };
-      try {
-        if (typeof window !== 'undefined') {
-          localStorage.setItem('sinc_push_preferences', JSON.stringify(next));
-        }
-      } catch (e) {}
-      return next;
-    });
+  // Stored on the account, because the server decides whether to send each push
+  const handleTogglePref = async (key: string) => {
+    if (!currentUser?.id || savingPref) return;
+    const previous = pushPrefs;
+    const next = { ...previous, [key]: !previous[key] };
+    setPushPrefs(next);
+    setSavingPref(true);
+    try {
+      const res = await upsertUserPrivateDetails(currentUser.id, { notification_preferences: next });
+      // The save helper drops columns the database lacks, so check that this one came back
+      if (!res.success || !res.data?.notification_preferences) {
+        throw new Error(res.error || 'notification_preferences was not stored');
+      }
+    } catch (e) {
+      console.warn('[Settings] Notification preference not saved:', e);
+      setPushPrefs(previous);
+      toast.error('Could not save your notification choice. Please try again later.');
+    } finally {
+      setSavingPref(false);
+    }
   };
 
   const handleSendTestPush = async () => {
@@ -859,7 +874,7 @@ export default function Settings({
                               month: 'long',
                               day: 'numeric'
                             })
-                          : 'Active Member'}
+                          : 'Not available'}
                       </div>
                     </div>
                   </div>
@@ -882,9 +897,7 @@ export default function Settings({
                       <div>
                         <div className="security-item-label">Sign-In Provider</div>
                         <div className="security-item-val">
-                          {currentUser?.app_metadata?.provider === 'google' || currentUser?.identities?.some((i: any) => i.provider === 'google')
-                            ? 'Google OAuth 2.0'
-                            : 'Email & Password'}
+                          {describeSignIn(currentUser?.sign_in_providers)}
                         </div>
                       </div>
                     </div>
@@ -1251,6 +1264,7 @@ export default function Settings({
                     type="button"
                     className={`toggle-switch ${pushPrefs.direct_messages ? 'active' : ''}`}
                     onClick={() => handleTogglePref('direct_messages')}
+                    disabled={savingPref}
                     role="switch"
                     aria-checked={pushPrefs.direct_messages}
                     aria-label="Toggle Direct Message Push Alerts"
@@ -1273,6 +1287,7 @@ export default function Settings({
                     type="button"
                     className={`toggle-switch ${pushPrefs.follow_requests ? 'active' : ''}`}
                     onClick={() => handleTogglePref('follow_requests')}
+                    disabled={savingPref}
                     role="switch"
                     aria-checked={pushPrefs.follow_requests}
                     aria-label="Toggle Follow Request Push Alerts"
@@ -1295,6 +1310,7 @@ export default function Settings({
                     type="button"
                     className={`toggle-switch ${pushPrefs.interactions ? 'active' : ''}`}
                     onClick={() => handleTogglePref('interactions')}
+                    disabled={savingPref}
                     role="switch"
                     aria-checked={pushPrefs.interactions}
                     aria-label="Toggle Interaction Push Alerts"
