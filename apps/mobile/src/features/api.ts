@@ -207,10 +207,11 @@ export async function fetchProfile(userId: string): Promise<FullProfile | null> 
     supabase.rpc('get_profile_location', { p_user_id: userId }),
   ]);
   if (error) throw error;
-  if (!data) return null;
+  const profile = data as FullProfile | null;
+  if (!profile) return null;
   // The profile row only has a location shown to everyone; the function also returns one shown to followers, or your own.
-  const { location_city, location_state, location_country } = place.data?.[0] ?? data;
-  return { ...data, location_city, location_state, location_country } as FullProfile;
+  const { location_city, location_state, location_country } = place.data?.[0] ?? profile;
+  return { ...profile, location_city, location_state, location_country };
 }
 
 /** Adds like/save counts and the viewer's own like/save state to raw post rows. */
