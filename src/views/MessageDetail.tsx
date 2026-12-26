@@ -140,7 +140,7 @@ function SharedPostCard({ postId, text, onNavigateToPostView, conversation }: Sh
               width: '100%',
               padding: '5px 10px',
               borderRadius: '6px',
-              backgroundColor: '#2563eb',
+              backgroundColor: 'var(--sinc-brand)',
               color: '#ffffff',
               border: 'none',
               fontWeight: 600,

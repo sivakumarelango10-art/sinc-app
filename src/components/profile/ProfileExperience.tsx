@@ -147,7 +147,7 @@ export default function ProfileExperience({
             type="button"
             onClick={onAddClick}
             style={{
-              backgroundColor: '#0d6efd',
+              backgroundColor: 'var(--sinc-brand)',
               color: '#ffffff',
               border: 'none',
               borderRadius: '10px',
@@ -161,8 +161,8 @@ export default function ProfileExperience({
               boxShadow: '0 4px 10px rgba(13, 110, 253, 0.25)',
               transition: 'transform 0.15s, background-color 0.15s'
             }}
-            onMouseOver={(e) => (e.currentTarget.style.backgroundColor = '#0b5ed7')}
-            onMouseOut={(e) => (e.currentTarget.style.backgroundColor = '#0d6efd')}
+            onMouseOver={(e) => (e.currentTarget.style.backgroundColor = 'var(--sinc-brand-hover)')}
+            onMouseOut={(e) => (e.currentTarget.style.backgroundColor = 'var(--sinc-brand)')}
           >
             <span style={{ fontSize: '16px', lineHeight: 1 }}>+</span> Add Experience
           </button>

@@ -103,7 +103,7 @@
   --fill-bottom-nav: #dbeaff;
   --border-bottom-nav: #96beed;
   --shadow-bottom-nav: 0 6px 24px rgba(37, 99, 235, 0.18), 0 2px 8px rgba(0, 0, 0, 0.06);
-  --bottom-nav-item-color: #3b82f6;
+  --bottom-nav-item-color: var(--sinc-brand-hover);
   --bottom-nav-item-active-color: #1d4ed8;
   --bottom-nav-item-active-bg: #ffffff;
   --bottom-nav-indicator: #2563eb;
@@ -113,6 +113,19 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+/* Form controls: browsers give these their own font and colours. :where() keeps the
+   specificity at zero, so any class still overrides them. */
+:where(button, input, select, textarea) {
+  font-family: inherit;
+}
+:where(input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file'], [type='button'], [type='submit'], [type='reset']), select, textarea) {
+  background-color: var(--bg-input);
+  color: var(--text-primary);
+}
+:where(input, textarea)::placeholder {
+  color: var(--text-placeholder);
 }
 
 html, body {
@@ -508,7 +521,7 @@ html, body {
 }
 
 .bottom-nav .nav-item:hover {
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   background-color: rgba(67, 142, 255, 0.08);
 }
 
@@ -789,7 +802,7 @@ html, body {
 
 .updates-kicker {
   display: block;
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -829,7 +842,7 @@ html, body {
 .update-composer button:hover,
 .story-view-controls button:hover {
   border-color: var(--color-primary-blue);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   background: var(--color-blue-surface);
 }
 
@@ -882,8 +895,8 @@ html, body {
   white-space: nowrap;
   transition: all 0.15s ease;
 }
-.update-filter-pill:hover { border-color: var(--color-primary-blue); color: var(--color-bright-blue); }
-.update-filter-pill.selected { border-color: var(--color-primary-blue); background: var(--color-blue-surface); color: var(--color-bright-blue); }
+.update-filter-pill:hover { border-color: var(--color-primary-blue); color: var(--text-link); }
+.update-filter-pill.selected { border-color: var(--color-primary-blue); background: var(--color-blue-surface); color: var(--text-link); }
 
 .story-user-strip {
   display: flex;
@@ -932,7 +945,7 @@ html, body {
   height: 52px;
   border-radius: 50%;
   background: var(--bg-surface-secondary);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   font-size: 12px;
   font-weight: 800;
   overflow: hidden;
@@ -1375,7 +1388,7 @@ html, body {
 .sinc-welcome-fullname {
   font-size: 11px;
   font-weight: 600;
-  color: var(--color-bright-blue, #438eff);
+  color: var(--text-link);
   letter-spacing: 0.5px;
   text-transform: uppercase;
   margin-bottom: 6px;
@@ -1397,7 +1410,7 @@ html, body {
   background: rgba(40, 120, 255, 0.08);
   border: 1px solid rgba(67, 142, 255, 0.28);
   border-radius: 9999px;
-  color: var(--color-bright-blue, #438eff);
+  color: var(--text-link);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -3167,7 +3180,7 @@ html, body {
 
 .sidebar-toggle-btn:hover {
   background-color: var(--bg-card);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   border-color: var(--border-subtle);
   transform: translateY(-1px);
 }
@@ -3237,7 +3250,7 @@ html, body {
   padding: 2px 6px;
   border-radius: 6px;
   background: var(--color-blue-surface);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   border: 1px solid rgba(40, 120, 255, 0.25);
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -3351,7 +3364,7 @@ html, body {
 
 .header-action-btn.active {
   background-color: var(--color-blue-surface);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   border-color: var(--color-primary-blue);
 }
 
@@ -3423,7 +3436,7 @@ html, body {
   border-radius: var(--radius-full);
   overflow: hidden;
   background-color: var(--color-blue-surface);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   font-size: 12px;
   font-weight: 700;
   display: flex;
@@ -3521,7 +3534,7 @@ html, body {
 
 .dropdown-item.active {
   background-color: var(--color-blue-surface);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   font-weight: 600;
 }
 
@@ -3546,7 +3559,7 @@ html, body {
   border-radius: var(--radius-full);
   overflow: hidden;
   background: var(--color-blue-surface);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3573,7 +3586,7 @@ html, body {
 
 .dropdown-user-role {
   font-size: 10px;
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   font-weight: 600;
 }
 
@@ -3680,7 +3693,7 @@ html, body {
 
 .sidebar-collapse-btn:hover {
   background-color: var(--bg-card);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   border-color: var(--border-subtle);
   transform: translateX(-1px);
 }
@@ -3748,7 +3761,7 @@ html, body {
 
 .sidebar-nav-item.active {
   background-color: var(--color-blue-surface);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   font-weight: 700;
 }
 
@@ -3828,7 +3841,7 @@ html, body {
   border-radius: var(--radius-full);
   overflow: hidden;
   background-color: var(--color-blue-surface);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3974,7 +3987,7 @@ html, body {
 .feed-category-chip.active {
   background-color: var(--color-blue-surface);
   border-color: var(--color-primary-blue);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   font-weight: 600;
   box-shadow: 0 0 0 1px var(--color-primary-blue);
 }
@@ -4009,7 +4022,7 @@ html, body {
   border-radius: var(--radius-full);
   overflow: hidden;
   background: var(--color-blue-surface);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4092,7 +4105,7 @@ html, body {
 .quick-action-pill:hover {
   background-color: var(--color-blue-surface);
   border-color: rgba(40, 120, 255, 0.3);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   transform: translateY(-1px);
 }
 
@@ -4176,7 +4189,7 @@ html, body {
 }
 
 .empty-state-icon-wrapper .empty-state-icon {
-  color: var(--color-bright-blue);
+  color: var(--text-link);
 }
 
 .empty-state-title {
@@ -4289,7 +4302,7 @@ html, body {
   border-radius: var(--radius-full);
   overflow: hidden;
   background: var(--color-blue-surface);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4355,7 +4368,7 @@ html, body {
   padding: 3px 8px;
   border-radius: 6px;
   background-color: var(--color-blue-surface);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   border: 1px solid rgba(40, 120, 255, 0.2);
   text-transform: capitalize;
 }
@@ -4431,7 +4444,7 @@ html, body {
 }
 
 .post-attached-link-box a {
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   text-decoration: none;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -4542,7 +4555,7 @@ html, body {
   border-radius: var(--radius-full);
   overflow: hidden;
   background: var(--color-blue-surface);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4693,7 +4706,7 @@ html, body {
   padding: 2px 6px;
   border-radius: 4px;
   background-color: var(--color-blue-surface);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
 }
 
 .who-to-follow-list {
@@ -4733,7 +4746,7 @@ html, body {
   height: 36px;
   border-radius: var(--radius-full);
   background-color: var(--color-blue-surface);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4839,7 +4852,7 @@ html, body {
   padding: 2px 7px;
   border-radius: var(--radius-full);
   background-color: var(--color-blue-surface);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
 }
 
 .conv-search-box {
@@ -4918,7 +4931,7 @@ html, body {
   height: 42px;
   border-radius: var(--radius-full);
   background: var(--color-blue-surface);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -5026,7 +5039,7 @@ html, body {
   border-radius: var(--radius-full);
   overflow: hidden;
   background: var(--color-blue-surface);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -5180,7 +5193,7 @@ html, body {
 .shared-post-kicker {
   font-size: 11px;
   font-weight: 700;
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   display: flex;
   align-items: center;
   gap: 4px;
@@ -5202,7 +5215,7 @@ html, body {
 .shared-post-btn {
   font-size: 11px;
   font-weight: 600;
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   margin-top: 4px;
 }
 
@@ -5322,7 +5335,7 @@ html, body {
 .search-tab-pill.active {
   background-color: var(--color-blue-surface);
   border-color: var(--color-primary-blue);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
 }
 
 .search-results-section {
@@ -5362,7 +5375,7 @@ html, body {
   border-radius: var(--radius-full);
   overflow: hidden;
   background: var(--color-blue-surface);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -5507,7 +5520,7 @@ html, body {
 .domain-filter-pill.active {
   background-color: var(--color-blue-surface);
   border-color: var(--color-primary-blue);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
 }
 
 .domains-grid {
@@ -5559,7 +5572,7 @@ html, body {
   gap: 6px;
   font-size: 11px;
   font-weight: 700;
-  color: var(--color-bright-blue);
+  color: var(--text-link);
 }
 
 .domain-name {
@@ -5604,7 +5617,7 @@ html, body {
   gap: 4px;
   font-size: 12.5px;
   font-weight: 600;
-  color: var(--color-bright-blue);
+  color: var(--text-link);
 }
 
 .domain-join-btn {
@@ -5622,7 +5635,7 @@ html, body {
 .domain-join-btn.joined {
   background-color: var(--color-blue-surface);
   border: 1px solid var(--color-primary-blue);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
 }
 
 .domain-join-btn:not(.joined) {
@@ -5721,7 +5734,7 @@ html, body {
   border: 4px solid var(--bg-card);
   overflow: hidden;
   background: var(--color-blue-surface);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -5809,7 +5822,7 @@ html, body {
 
 .btn-profile-edit:hover {
   border-color: var(--color-primary-blue);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
 }
 
 .profile-identity-section {
@@ -5834,7 +5847,7 @@ html, body {
 }
 
 .profile-verified-badge {
-  color: var(--color-bright-blue);
+  color: var(--text-link);
 }
 
 .profile-username-handle {
@@ -5848,7 +5861,7 @@ html, body {
   padding: 2px 8px;
   border-radius: 6px;
   background: var(--color-blue-surface);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   border: 1px solid rgba(40, 120, 255, 0.25);
 }
 
@@ -5938,7 +5951,7 @@ html, body {
 }
 
 .profile-tab-btn.active {
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   border-bottom-color: var(--color-primary-blue);
   font-weight: 700;
 }
@@ -5960,7 +5973,7 @@ html, body {
   height: 56px;
   border-radius: 50%;
   background-color: var(--color-blue-surface);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -6069,7 +6082,7 @@ html, body {
 .settings-page-layout .settings-nav-item.active {
   background-color: var(--color-blue-surface);
   border-color: rgba(40, 120, 255, 0.28);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   box-shadow: 0 1px 3px rgba(40, 120, 255, 0.08);
 }
 
@@ -6135,7 +6148,7 @@ html, body {
 }
 
 .settings-page-layout .settings-nav-item.active .settings-nav-arrow {
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   opacity: 1;
 }
 
@@ -7032,7 +7045,7 @@ html, body {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--color-bright-blue);
+  color: var(--text-link);
 }
 
 .trending-growth {
@@ -7382,7 +7395,7 @@ html, body {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   font-weight: 700;
   transition: transform 0.15s ease;
 }
@@ -7502,7 +7515,7 @@ html, body {
   height: 20px;
   border-radius: var(--radius-full, 9999px);
   background-color: var(--color-blue-surface);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   border: 1px solid rgba(40, 120, 255, 0.25);
 }
 
@@ -7611,7 +7624,7 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   font-weight: 700;
   font-size: 13.5px;
   flex-shrink: 0;
@@ -7803,7 +7816,7 @@ html, body {
 
 .mobile-back-to-convs-btn:hover {
   background-color: var(--bg-card-hover);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   border-color: var(--color-primary-blue);
 }
 
@@ -7812,7 +7825,7 @@ html, body {
   height: 42px;
   border-radius: var(--radius-full, 50%);
   background: var(--color-blue-surface);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -8224,7 +8237,7 @@ html, body {
 
 .mark-all-read-btn:hover:not(:disabled) {
   background-color: var(--bg-card-hover);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   border-color: var(--color-primary-blue);
 }
 
@@ -8352,7 +8365,7 @@ html, body {
   border-radius: var(--radius-full);
   overflow: hidden;
   background: var(--color-blue-surface);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -8512,7 +8525,7 @@ html, body {
 .notif-profile-btn:hover:not(:disabled) {
   background-color: var(--bg-card-hover);
   border-color: var(--color-primary-blue);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   transform: translateY(-1px);
 }
 
@@ -8766,7 +8779,7 @@ html, body {
 .see-all-link {
   background: none;
   border: none;
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
@@ -8822,7 +8835,7 @@ html, body {
 .search-domain-tag {
   padding: 2px 8px;
   background-color: var(--color-blue-surface);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   border-radius: var(--radius-full);
   font-size: 11px;
   font-weight: 700;
@@ -8864,7 +8877,7 @@ html, body {
 
 .card-explore-btn {
   font-size: 12px;
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   font-weight: 700;
 }
 
@@ -9104,7 +9117,7 @@ html, body {
 }
 
 .profile-verified-badge {
-  color: var(--color-bright-blue);
+  color: var(--text-link);
 }
 
 .profile-handle {
@@ -9143,7 +9156,7 @@ html, body {
 }
 
 .meta-chip.meta-link {
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   text-decoration: none;
 }
 
@@ -9227,7 +9240,7 @@ html, body {
 .completion-percentage {
   font-size: 14px;
   font-weight: 800;
-  color: var(--color-bright-blue);
+  color: var(--text-link);
 }
 
 .completion-progress-track {
@@ -9402,7 +9415,7 @@ html, body {
   padding: 3px 8px;
   border-radius: var(--radius-full);
   background-color: var(--color-blue-surface);
-  color: var(--color-bright-blue);
+  color: var(--text-link);
   font-size: 11px;
   font-weight: 700;
 }

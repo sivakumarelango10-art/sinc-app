@@ -1140,7 +1140,7 @@ export default function PostInsightsModal({
                   padding: '10px 14px',
                   borderRadius: '10px',
                   border: 'none',
-                  backgroundColor: isUpdating ? '#93c5fd' : '#2563eb',
+                  backgroundColor: isUpdating ? '#93c5fd' : 'var(--sinc-brand)',
                   color: '#ffffff',
                   fontSize: '13px',
                   fontWeight: '700',

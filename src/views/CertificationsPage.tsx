@@ -104,8 +104,8 @@ export default function CertificationsPage({ onBack, onViewAllUpdates }: Certifi
         minHeight: '0',
         overflowY: 'auto',
         display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'flex-start',
+        justifyContent: 'flex-start',
+        alignItems: 'stretch',
         padding: 'clamp(12px, 2vw, 24px) clamp(10px, 2vw, 16px)',
         boxSizing: 'border-box'
       }}

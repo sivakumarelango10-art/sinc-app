@@ -306,7 +306,7 @@ export default function LocationSelector({
                 border: '1.5px solid var(--border-color)',
                 fontSize: '13px',
                 outline: 'none',
-                backgroundColor: 'var(--bg-card)',
+                backgroundColor: 'var(--bg-input)',
                 boxSizing: 'border-box'
               }}
             />

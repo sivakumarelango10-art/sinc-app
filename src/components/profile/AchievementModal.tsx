@@ -439,7 +439,7 @@ export default function AchievementModal({ isOpen, onClose, onSave, initialData 
                 padding: '9px 22px',
                 borderRadius: '10px',
                 border: 'none',
-                backgroundColor: '#0d6efd',
+                backgroundColor: 'var(--sinc-brand)',
                 color: '#ffffff',
                 fontSize: '13.5px',
                 fontWeight: '700',

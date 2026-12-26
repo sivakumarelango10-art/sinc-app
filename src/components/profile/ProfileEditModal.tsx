@@ -714,7 +714,7 @@ export default function ProfileEditModal({
             <button type="button" onClick={onClose} disabled={isSubmitting} style={{ padding: '10px 18px', borderRadius: '10px', backgroundColor: 'var(--bg-surface-secondary)', border: '1px solid var(--sinc-border-strong)', color: 'var(--text-secondary)', fontWeight: '700', fontSize: '13px', cursor: 'pointer' }}>
               Cancel
             </button>
-            <button type="submit" disabled={isSubmitting} style={{ padding: '10px 22px', borderRadius: '10px', backgroundColor: '#2563eb', border: 'none', color: '#ffffff', fontWeight: '700', fontSize: '13px', cursor: 'pointer' }}>
+            <button type="submit" disabled={isSubmitting} style={{ padding: '10px 22px', borderRadius: '10px', backgroundColor: 'var(--sinc-brand)', border: 'none', color: '#ffffff', fontWeight: '700', fontSize: '13px', cursor: 'pointer' }}>
               {isSubmitting ? 'Saving...' : 'Save Changes'}
             </button>
           </div>

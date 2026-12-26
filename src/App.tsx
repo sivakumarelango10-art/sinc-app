@@ -184,13 +184,9 @@ export function MainAppContent() {
   // Independent Navigation Visibility Preferences
   const [isLeftSidebarOpen, setIsLeftSidebarOpen] = useState(() => {
     try {
-      const stored = localStorage.getItem('sinc_left_sidebar_open');
-      if (stored !== null) return stored !== 'false';
-      // Below the desktop breakpoint the sidebar is a drawer: start closed.
-      if (typeof window !== 'undefined' && window.innerWidth < 1024) {
-        return false;
-      }
-      return true;
+      // Below the desktop breakpoint the sidebar is a drawer over the page: always start closed.
+      if (typeof window !== 'undefined' && !window.matchMedia(DESKTOP_QUERY).matches) return false;
+      return localStorage.getItem('sinc_left_sidebar_open') !== 'false';
     } catch (e) {
       return true;
     }
@@ -236,34 +232,44 @@ export function MainAppContent() {
   }, []);
 
   useEffect(() => {
+    const desktop = window.matchMedia(DESKTOP_QUERY);
     const handleNavPrefsSync = () => {
       try {
         const storedBottom = localStorage.getItem('sinc_show_bottom_nav');
         if (storedBottom !== null) setShowBottomNav(storedBottom !== 'false');
         const storedRail = localStorage.getItem('sinc_show_vertical_rail');
         if (storedRail !== null) setShowVerticalRail(storedRail !== 'false');
+        // The saved choice is for the desktop sidebar; it must not open the drawer.
         const storedSidebar = localStorage.getItem('sinc_left_sidebar_open');
-        if (storedSidebar !== null) setIsLeftSidebarOpen(storedSidebar !== 'false');
+        if (storedSidebar !== null && desktop.matches) setIsLeftSidebarOpen(storedSidebar !== 'false');
       } catch (e) {}
+    };
+    const handleBreakpointChange = () => {
+      let open = desktop.matches;
+      try {
+        open = open && localStorage.getItem('sinc_left_sidebar_open') !== 'false';
+      } catch {}
+      setIsLeftSidebarOpen(open);
     };
 
     window.addEventListener('sinc_nav_preferences_changed', handleNavPrefsSync);
     window.addEventListener('storage', handleNavPrefsSync);
+    desktop.addEventListener('change', handleBreakpointChange);
     return () => {
       window.removeEventListener('sinc_nav_preferences_changed', handleNavPrefsSync);
       window.removeEventListener('storage', handleNavPrefsSync);
+      desktop.removeEventListener('change', handleBreakpointChange);
     };
   }, []);
 
   const handleToggleLeftSidebar = () => {
-    setIsLeftSidebarOpen((prev) => {
-      const next = !prev;
-      try {
-        localStorage.setItem('sinc_left_sidebar_open', String(next));
-        window.dispatchEvent(new Event('sinc_nav_preferences_changed'));
-      } catch (e) {}
-      return next;
-    });
+    const next = !isLeftSidebarOpen;
+    setIsLeftSidebarOpen(next);
+    if (!isDesktop) return;
+    try {
+      localStorage.setItem('sinc_left_sidebar_open', String(next));
+      window.dispatchEvent(new Event('sinc_nav_preferences_changed'));
+    } catch (e) {}
   };
 
   // Filter available domains based on authenticated user's selected domain memberships
@@ -414,7 +420,7 @@ export function MainAppContent() {
                 style={{
                   padding: '10px 20px',
                   borderRadius: '8px',
-                  backgroundColor: '#2563eb',
+                  backgroundColor: 'var(--sinc-brand)',
                   color: '#ffffff',
                   fontWeight: 600,
                   fontSize: '14px',

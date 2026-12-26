@@ -60,6 +60,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     root.setAttribute('data-theme', effectiveTheme);
     root.classList.remove('theme-light', 'theme-dark');
     root.classList.add(`theme-${effectiveTheme}`);
+    // Native controls (date pickers, scrollbars, checkboxes) follow this, not data-theme.
+    root.style.colorScheme = effectiveTheme;
 
     // Update meta theme-color for mobile browsers
     const metaThemeColor = document.querySelector('meta[name="theme-color"]');

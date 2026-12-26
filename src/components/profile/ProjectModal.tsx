@@ -345,7 +345,7 @@ export default function ProjectModal({
                     border: '1.5px solid var(--border-app, #b5d2fd)',
                     fontSize: '13px',
                     color: isCurrent ? 'var(--text-muted)' : 'var(--text-primary)',
-                    backgroundColor: isCurrent ? 'var(--bg-surface-secondary)' : 'var(--bg-card)',
+                    backgroundColor: isCurrent ? 'var(--bg-surface-secondary)' : 'var(--bg-input)',
                     outline: 'none',
                     boxSizing: 'border-box',
                     cursor: isCurrent ? 'not-allowed' : 'auto'
@@ -401,7 +401,7 @@ export default function ProjectModal({
                 padding: '9px 24px',
                 borderRadius: '12px',
                 border: 'none',
-                backgroundColor: '#2563eb',
+                backgroundColor: 'var(--sinc-brand)',
                 color: '#ffffff',
                 fontSize: '13.5px',
                 fontWeight: '700',

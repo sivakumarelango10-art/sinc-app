@@ -189,7 +189,7 @@ export default function SavedPosts({
             onClick={fetchPosts}
             style={{
               padding: '8px 16px',
-              backgroundColor: '#2563eb',
+              backgroundColor: 'var(--sinc-brand)',
               color: '#ffffff',
               border: 'none',
               borderRadius: '8px',
@@ -244,7 +244,7 @@ export default function SavedPosts({
             onClick={onExplorePosts}
             style={{
               padding: '9px 20px',
-              backgroundColor: '#2563eb',
+              backgroundColor: 'var(--sinc-brand)',
               color: '#ffffff',
               border: 'none',
               borderRadius: '10px',

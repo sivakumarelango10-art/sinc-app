@@ -1069,7 +1069,7 @@ export default function ProfileSetupWizard({
                     flex: 1,
                     height: '8px',
                     borderRadius: '4px',
-                    backgroundColor: isCompleted ? '#16a34a' : isCurrent ? '#2563eb' : 'var(--sinc-border)',
+                    backgroundColor: isCompleted ? '#16a34a' : isCurrent ? 'var(--sinc-brand)' : 'var(--sinc-border)',
                     cursor: (isCompleted || s <= currentStep || currentStep === 9) ? 'pointer' : 'default',
                     transition: 'all 0.25s ease'
                   }}
@@ -2486,7 +2486,7 @@ export default function ProfileSetupWizard({
                         width: '20px',
                         height: '20px',
                         borderRadius: '50%',
-                        backgroundColor: isSelected ? '#2563eb' : 'var(--sinc-border)',
+                        backgroundColor: isSelected ? 'var(--sinc-brand)' : 'var(--sinc-border)',
                         color: '#ffffff',
                         display: 'flex',
                         alignItems: 'center',
@@ -2981,7 +2981,7 @@ export default function ProfileSetupWizard({
                 style={{
                   padding: '11px 24px',
                   borderRadius: '12px',
-                  backgroundColor: '#2563eb',
+                  backgroundColor: 'var(--sinc-brand)',
                   border: 'none',
                   color: '#ffffff',
                   fontWeight: '700',

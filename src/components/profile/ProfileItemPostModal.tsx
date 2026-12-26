@@ -276,7 +276,7 @@ function ProfileItemPostModalBody({
                 borderRadius: '8px',
                 border: '1px solid var(--sinc-border-strong)',
                 fontSize: '12.5px',
-                backgroundColor: 'var(--bg-card)',
+                backgroundColor: 'var(--bg-input)',
                 color: 'var(--text-primary)',
                 fontWeight: '600'
               }}
@@ -314,7 +314,7 @@ function ProfileItemPostModalBody({
               style={{
                 padding: '10px 22px',
                 borderRadius: '10px',
-                backgroundColor: postSuccess ? '#16a34a' : '#2563eb',
+                backgroundColor: postSuccess ? '#16a34a' : 'var(--sinc-brand)',
                 color: '#ffffff',
                 border: 'none',
                 fontWeight: '700',
