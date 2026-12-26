@@ -224,6 +224,8 @@ export default function ProfileEditModal({
         // Profession
         profession_type: professionType,
         profession_details: {
+          // Keep what only the setup wizard asks for, such as the graduation year
+          ...(profileUser?.profession_details || {}),
           jobTitle: roleTitle.trim(),
           company: companyOrSchool.trim(),
           institution: companyOrSchool.trim(),

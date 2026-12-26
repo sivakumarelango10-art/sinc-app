@@ -463,7 +463,7 @@ export default function ProfileSetupWizard({
   // ----------------------------------------------------
   // STEP 4: SKILLS & EXPERTISE
   // ----------------------------------------------------
-  const [technicalSkills, setTechnicalSkills] = useState(profileUser?.skills_technical || []);
+  const [technicalSkills, setTechnicalSkills] = useState(profileUser?.skills_technical || profileUser?.skills || []);
   const [softSkills, setSoftSkills] = useState(profileUser?.skills_soft || []);
   const [programmingLanguages, setProgrammingLanguages] = useState(profileUser?.skills_languages || []);
   const [tools, setTools] = useState(profileUser?.skills_tools || []);
@@ -709,8 +709,8 @@ export default function ProfileSetupWizard({
       const res = await saveStepProfile(profileUser?.id, currentStep, stepData);
       if (res.success) {
         setCompletedSteps((prev) => Array.from(new Set([...prev, currentStep])));
-        if (res.pendingMigration) {
-          setSaveSuccessMessage('⚠️ Saved, except your private details. Please try again later.');
+        if (res.warning) {
+          setSaveSuccessMessage(`⚠️ ${res.warning}`);
         } else if (res.serverSaved) {
           setSaveSuccessMessage('✓ Saved to server');
         } else {
@@ -924,9 +924,9 @@ export default function ProfileSetupWizard({
 
     try {
       await onSave?.(payload);
-    } catch (err) {
+    } catch (err: any) {
       console.error('[ProfileSetupWizard] Save failed:', err);
-      setErrors({ submit: 'Failed to save profile. Please check your network and try again.' });
+      setErrors({ submit: err?.message || 'Failed to save profile. Please check your network and try again.' });
       setIsSaving(false);
     }
   };

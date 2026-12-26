@@ -18,6 +18,7 @@ import {
   getProfileLocation
 } from '../lib/profileService';
 import { isPrivateVisibility, normalizePrivacySettings } from '../lib/privacySettings';
+import { loadProfileFields } from '../lib/profileFields';
 import { getOrCreateDirectConversation } from '../messaging/services/conversationService';
 
 import ProfileHeader from '../components/profile/ProfileHeader';
@@ -237,7 +238,7 @@ export default function Profile({
             is_private: Boolean(dbProfile.is_private),
             isPrivate: Boolean(dbProfile.is_private),
             locationData: savedLocationData,
-            ...(isSelf ? savedWizardMeta : {}),
+            ...loadProfileFields(dbProfile, privateDetails, isSelf ? savedWizardMeta : {}),
             // After the device's cached copy, so an old choice can't override the saved one
             ...(isSelf && privateDetails?.date_of_birth ? { date_of_birth: privateDetails.date_of_birth } : {}),
             ...(isSelf && privateDetails?.gender ? { gender: privateDetails.gender, gender_custom: privateDetails.gender_custom } : {}),
@@ -564,24 +565,17 @@ export default function Profile({
         avatar_url: updates.avatarUrl || updates.avatar_url || prev?.avatar_url
       }));
 
-      // Cache wizard metadata only after successful database save
-      try {
-        localStorage.setItem(`sync_profile_wizard_${currentUser.id}`, JSON.stringify(updates));
-        if (updates.locationData || updates.location) {
-          localStorage.setItem(`sync_profile_location_${currentUser.id}`, JSON.stringify(updates.locationData || { displayLocation: updates.location }));
-        }
-      } catch (e) {}
-
       setIsWizardOpen(false);
       setShowEditModal(false);
-      if (saved?._privPendingMigration) {
-        toast.warning('Profile saved, except your private details. Please try again later.');
+      if (saved?._notice) {
+        toast.warning(saved._notice);
       } else {
         toast.success('Profile updated successfully.');
       }
     } catch (err: any) {
       console.error('[Profile] Save profile error:', err);
-      toast.error(err?.message || 'Failed to update profile.');
+      // The form stays open and shows the message, so nothing typed is lost
+      throw err;
     }
   };
 

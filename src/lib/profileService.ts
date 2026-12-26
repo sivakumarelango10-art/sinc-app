@@ -1,5 +1,6 @@
 import { supabase, isSupabaseConfigured } from './supabase';
 import { isPrivateVisibility } from './privacySettings';
+import { saveProfileRow, toProfileColumns, unsavedNotice } from './profileFields';
 
 const profileListeners = new Set<() => void>();
 export const notifyProfileListeners = (): void => {
@@ -604,8 +605,49 @@ const PRIVATE_FIELD_NAMES = [
   'location_pincode',
   'location_latitude',
   'location_longitude',
-  'privacy_settings'
+  'privacy_settings',
+  'profession_details',
+  'preferred_work_location',
+  'preferences'
 ];
+
+const LOCATION_KEYS = ['locationData', ...PRIVATE_FIELD_NAMES.filter((key) => key.startsWith('location'))];
+
+// This device only keeps what the account could not store, so an old copy can't hide newer saved details
+const updateDeviceCopy = (userId: string, saved: any, unsaved: string[], privatePending: boolean) => {
+  try {
+    const key = `sync_profile_wizard_${userId}`;
+    const copy = JSON.parse(localStorage.getItem(key) || '{}');
+    for (const field of Object.keys(saved)) {
+      const kept = unsaved.includes(field) || (privatePending && PRIVATE_FIELD_NAMES.includes(field));
+      if (kept && !String(saved[field] ?? '').startsWith('data:')) copy[field] = saved[field];
+      else delete copy[field];
+    }
+    if (Object.keys(copy).length > 0) localStorage.setItem(key, JSON.stringify(copy));
+    else localStorage.removeItem(key);
+
+    if (LOCATION_KEYS.some((field) => saved[field])) {
+      localStorage.setItem(
+        `sync_profile_location_${userId}`,
+        JSON.stringify(
+          saved.locationData || {
+            displayLocation: saved.location,
+            placeName: saved.location_place_name,
+            address: saved.location_address,
+            area: saved.location_area,
+            landmark: saved.location_landmark,
+            city: saved.location_city,
+            state: saved.location_state,
+            country: saved.location_country,
+            pincode: saved.location_pincode,
+            latitude: saved.location_latitude,
+            longitude: saved.location_longitude
+          }
+        )
+      );
+    }
+  } catch (e) {}
+};
 
 export const upsertUserPrivateDetails = async (userId: string, privateData: any): Promise<any> => {
   if (!userId) return { success: false, serverSaved: false, isLocalOnly: false, error: 'Missing user ID' };
@@ -644,6 +686,9 @@ export const upsertUserPrivateDetails = async (userId: string, privateData: any)
     if (privateData.location_latitude !== undefined) payload.location_latitude = privateData.location_latitude ?? null;
     if (privateData.location_longitude !== undefined) payload.location_longitude = privateData.location_longitude ?? null;
     if (privateData.privacy_settings !== undefined) payload.privacy_settings = privateData.privacy_settings;
+    if (privateData.profession_details !== undefined) payload.profession_details = privateData.profession_details;
+    if (privateData.preferred_work_location !== undefined) payload.preferred_work_location = privateData.preferred_work_location;
+    if (privateData.preferences !== undefined) payload.preferences = privateData.preferences;
     if (privateData.notification_preferences !== undefined) payload.notification_preferences = privateData.notification_preferences;
 
     const { data, error } = await supabase
@@ -743,97 +788,30 @@ export const updateBasicProfile = async (userId: string, profileData: any): Prom
   // 2. Only public fields are sent to public.profiles
   if (isSupabaseConfigured) {
     try {
-      const baseUpdates: Record<string, any> = {};
-      if (sanitizedProfileData.name !== undefined) baseUpdates.name = sanitizedProfileData.name;
-      if (sanitizedProfileData.username !== undefined) baseUpdates.username = sanitizedProfileData.username;
-      if (sanitizedProfileData.role !== undefined) baseUpdates.role = sanitizedProfileData.role;
-      if (sanitizedProfileData.bio !== undefined) baseUpdates.bio = sanitizedProfileData.bio;
-      if (sanitizedProfileData.avatarUrl !== undefined) baseUpdates.avatar_url = sanitizedProfileData.avatarUrl;
-      if (sanitizedProfileData.avatar_url !== undefined) baseUpdates.avatar_url = sanitizedProfileData.avatar_url;
-      if (sanitizedProfileData.skills !== undefined) baseUpdates.skills = sanitizedProfileData.skills;
-      if (sanitizedProfileData.domains !== undefined) baseUpdates.domains = sanitizedProfileData.domains;
+      const updates = toProfileColumns(sanitizedProfileData);
       // The database enforces this flag, so it has to follow the chosen visibility
       if (sanitizedProfileData.privacy_settings?.profile_visibility) {
-        baseUpdates.is_private = isPrivateVisibility(sanitizedProfileData.privacy_settings.profile_visibility);
+        updates.is_private = isPrivateVisibility(sanitizedProfileData.privacy_settings.profile_visibility);
       }
-      baseUpdates.updated_at = new Date().toISOString();
-
-      const publicUpdates = { ...baseUpdates };
-      // Onboarding public fields
-      if (sanitizedProfileData.first_name !== undefined) publicUpdates.first_name = sanitizedProfileData.first_name;
-      if (sanitizedProfileData.last_name !== undefined) publicUpdates.last_name = sanitizedProfileData.last_name;
-      if (sanitizedProfileData.languages !== undefined) publicUpdates.languages = sanitizedProfileData.languages;
-      if (sanitizedProfileData.profession_type !== undefined) publicUpdates.profession_type = sanitizedProfileData.profession_type;
-      if (sanitizedProfileData.profession_details !== undefined) publicUpdates.profession_details = sanitizedProfileData.profession_details;
-      if (sanitizedProfileData.skills_technical !== undefined) publicUpdates.skills_technical = sanitizedProfileData.skills_technical;
-      if (sanitizedProfileData.skills_soft !== undefined) publicUpdates.skills_soft = sanitizedProfileData.skills_soft;
-      if (sanitizedProfileData.skills_languages !== undefined) publicUpdates.skills_languages = sanitizedProfileData.skills_languages;
-      if (sanitizedProfileData.skills_tools !== undefined) publicUpdates.skills_tools = sanitizedProfileData.skills_tools;
-      if (sanitizedProfileData.skills_technologies !== undefined) publicUpdates.skills_technologies = sanitizedProfileData.skills_technologies;
-      if (sanitizedProfileData.skills_expertise !== undefined) publicUpdates.skills_expertise = sanitizedProfileData.skills_expertise;
-      if (sanitizedProfileData.portfolio_url !== undefined) publicUpdates.portfolio_url = sanitizedProfileData.portfolio_url;
-      if (sanitizedProfileData.github_url !== undefined) publicUpdates.github_url = sanitizedProfileData.github_url;
-      if (sanitizedProfileData.linkedin_url !== undefined) publicUpdates.linkedin_url = sanitizedProfileData.linkedin_url;
-      if (sanitizedProfileData.other_links !== undefined) publicUpdates.other_links = sanitizedProfileData.other_links;
-      if (sanitizedProfileData.preferred_work_location !== undefined) publicUpdates.preferred_work_location = sanitizedProfileData.preferred_work_location;
-      if (sanitizedProfileData.preferences !== undefined) publicUpdates.preferences = sanitizedProfileData.preferences;
-      if (sanitizedProfileData.onboarding_completed !== undefined) publicUpdates.onboarding_completed = sanitizedProfileData.onboarding_completed;
-      if (sanitizedProfileData.professional_photo_url !== undefined) publicUpdates.professional_photo_url = sanitizedProfileData.professional_photo_url;
-
-      let { data, error } = await supabase
-        .from('profiles')
-        .update(publicUpdates)
-        .eq('id', userId)
-        .select()
-        .single();
-
-      // If missing column error occurs before onboarding migration is run, fallback to base updates
-      if (
-        error &&
-        (error.code === '42703' ||
-          error.code === 'PGRST204' ||
-          error.message?.includes('column') ||
-          error.message?.includes('schema cache'))
-      ) {
-        console.warn('[ProfileService] Some columns not in schema yet, saving base fields:', error.message);
-        const fallbackRes = await supabase
-          .from('profiles')
-          .update(baseUpdates)
-          .eq('id', userId)
-          .select()
-          .single();
-        data = fallbackRes.data;
-        error = fallbackRes.error;
+      if (sanitizedProfileData.profile_setup_completed_steps !== undefined) {
+        updates.profile_setup_completed_steps = sanitizedProfileData.profile_setup_completed_steps;
       }
+      updates.updated_at = new Date().toISOString();
+
+      const { data, error, unsaved } = await saveProfileRow(updates, (fields) =>
+        supabase.from('profiles').update(fields).eq('id', userId).select().single()
+      );
 
       if (!error && data) {
-        // Update local read cache only on verified database success
-        try {
-          localStorage.setItem(`sync_profile_wizard_${userId}`, JSON.stringify(sanitizedProfileData));
-          if (sanitizedProfileData.locationData || sanitizedProfileData.location) {
-            const locPayload = sanitizedProfileData.locationData || {
-              displayLocation: sanitizedProfileData.location,
-              placeName: sanitizedProfileData.location_place_name,
-              address: sanitizedProfileData.location_address,
-              area: sanitizedProfileData.location_area,
-              landmark: sanitizedProfileData.location_landmark,
-              city: sanitizedProfileData.location_city,
-              state: sanitizedProfileData.location_state,
-              country: sanitizedProfileData.location_country,
-              pincode: sanitizedProfileData.location_pincode,
-              latitude: sanitizedProfileData.location_latitude,
-              longitude: sanitizedProfileData.location_longitude
-            };
-            localStorage.setItem(`sync_profile_location_${userId}`, JSON.stringify(locPayload));
-          }
-        } catch (e) {}
-
+        const privatePending = Boolean(privResult?.pendingMigration);
+        updateDeviceCopy(userId, sanitizedProfileData, unsaved, privatePending);
         notifyProfileListeners();
         return {
           ...data,
           _serverSaved: true,
           _isLocalOnly: false,
-          _privPendingMigration: Boolean(privResult?.pendingMigration)
+          _unsaved: unsaved,
+          _notice: unsavedNotice(unsaved, privatePending)
         };
       }
 
@@ -903,28 +881,7 @@ export const saveStepProfile = async (
   }
 
   try {
-    // Build update object for public.profiles containing ONLY permitted non-sensitive columns
-    const publicUpdates: Record<string, any> = {};
-    const publicFieldMap: Record<string, string> = {
-      first_name: 'first_name', last_name: 'last_name', name: 'name',
-      username: 'username', role: 'role', bio: 'bio',
-      avatar_url: 'avatar_url', avatarUrl: 'avatar_url',
-      languages: 'languages', professional_photo_url: 'professional_photo_url',
-      profession_type: 'profession_type', profession_details: 'profession_details',
-      skills: 'skills', skills_technical: 'skills_technical', skills_soft: 'skills_soft',
-      skills_languages: 'skills_languages', skills_tools: 'skills_tools',
-      skills_technologies: 'skills_technologies', skills_expertise: 'skills_expertise',
-      portfolio_url: 'portfolio_url', github_url: 'github_url',
-      linkedin_url: 'linkedin_url', other_links: 'other_links',
-      preferred_work_location: 'preferred_work_location', preferences: 'preferences',
-      domains: 'domains', onboarding_completed: 'onboarding_completed'
-    };
-
-    for (const [srcKey, dbKey] of Object.entries(publicFieldMap)) {
-      if (sanitizedStepData[srcKey] !== undefined) {
-        publicUpdates[dbKey] = sanitizedStepData[srcKey];
-      }
-    }
+    const publicUpdates = toProfileColumns(sanitizedStepData);
 
     // The database enforces this flag, so it has to follow the chosen visibility
     if (sanitizedStepData.privacy_settings?.profile_visibility) {
@@ -947,61 +904,9 @@ export const saveStepProfile = async (
     const newSteps = Array.from(new Set([...existingSteps, stepNumber])).sort((a, b) => a - b);
     publicUpdates.profile_setup_completed_steps = newSteps;
 
-    // Execute update with progressive omission of unmigrated schema columns
-    let { data, error } = await supabase
-      .from('profiles')
-      .update(publicUpdates)
-      .eq('id', userId)
-      .select()
-      .single();
-
-    let retries = 0;
-    while (
-      error &&
-      (error.code === '42703' ||
-        error.code === 'PGRST204' ||
-        error.message?.includes('column') ||
-        error.message?.includes('schema cache')) &&
-      retries < 10
-    ) {
-      retries++;
-      const match =
-        error.message.match(/'([^']+)' column/i) ||
-        error.message.match(/column "?([^"\s]+)"?/i);
-
-      if (match && match[1] && publicUpdates[match[1]] !== undefined) {
-        delete publicUpdates[match[1]];
-      } else {
-        // Fallback: keep only existing base columns
-        const baseAllowed = ['name', 'username', 'role', 'bio', 'avatar_url', 'skills', 'domains', 'is_private', 'updated_at'];
-        for (const k of Object.keys(publicUpdates)) {
-          if (!baseAllowed.includes(k)) {
-            delete publicUpdates[k];
-          }
-        }
-      }
-
-      if (Object.keys(publicUpdates).length === 0) {
-        notifyProfileListeners();
-        return {
-          success: true,
-          serverSaved: false,
-          isLocalOnly: true,
-          pendingMigration: true,
-          warning: 'Remote database schema is missing required columns. Data has been saved locally on this device.',
-          data: sanitizedStepData
-        };
-      }
-
-      const retryRes = await supabase
-        .from('profiles')
-        .update(publicUpdates)
-        .eq('id', userId)
-        .select()
-        .single();
-      data = retryRes.data;
-      error = retryRes.error;
-    }
+    const { data, error, unsaved } = await saveProfileRow(publicUpdates, (fields) =>
+      supabase.from('profiles').update(fields).eq('id', userId).select().single()
+    );
 
     if (error) {
       console.error('[ProfileService] saveStepProfile DB error:', error);
@@ -1018,38 +923,14 @@ export const saveStepProfile = async (
       };
     }
 
-    // Update local read cache only on verified database success
-    try {
-      const existing = JSON.parse(localStorage.getItem(`sync_profile_wizard_${userId}`) || '{}');
-      const merged = { ...existing, ...sanitizedStepData };
-      localStorage.setItem(`sync_profile_wizard_${userId}`, JSON.stringify(merged));
-
-      if (sanitizedStepData.locationData || sanitizedStepData.location) {
-        const locPayload = sanitizedStepData.locationData || {
-          displayLocation: sanitizedStepData.location,
-          placeName: sanitizedStepData.location_place_name,
-          address: sanitizedStepData.location_address,
-          area: sanitizedStepData.location_area,
-          landmark: sanitizedStepData.location_landmark,
-          city: sanitizedStepData.location_city,
-          state: sanitizedStepData.location_state,
-          country: sanitizedStepData.location_country,
-          pincode: sanitizedStepData.location_pincode,
-          latitude: sanitizedStepData.location_latitude,
-          longitude: sanitizedStepData.location_longitude
-        };
-        localStorage.setItem(`sync_profile_location_${userId}`, JSON.stringify(locPayload));
-      }
-    } catch (e) {}
-
+    const privatePending = Boolean(privRes?.pendingMigration);
+    updateDeviceCopy(userId, sanitizedStepData, unsaved, privatePending);
     notifyProfileListeners();
-    const isPrivatePending = Boolean(privRes?.pendingMigration);
     return {
       success: true,
       serverSaved: true,
       isLocalOnly: false,
-      pendingMigration: isPrivatePending,
-      warning: isPrivatePending ? 'Profile saved to server, but private details table migration is pending.' : null,
+      warning: unsavedNotice(unsaved, privatePending),
       data: data || sanitizedStepData
     };
   } catch (err: any) {

@@ -533,8 +533,8 @@ export function MainAppContent() {
                 onSave={async (updates: any) => {
                   if (user?.id) {
                     const saved = await updateBasicProfile(user.id, updates);
-                    if (saved?._privPendingMigration) {
-                      toast.warning('Profile saved, except your private details. Please try again later.');
+                    if (saved?._notice) {
+                      toast.warning(saved._notice);
                     }
                   }
                   if (updateAuthProfile) {
