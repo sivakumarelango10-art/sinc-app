@@ -611,14 +611,14 @@ isOneToOne: false
                   ]
                 },"user_private_details": {
                   Row: {
-                    "created_at": string,"email": string | null,"location_data": Json | null,"phone": string | null,"updated_at": string,"user_id": string
+                    "created_at": string,"date_of_birth": string | null,"email": string | null,"gender": string | null,"gender_custom": string | null,"location": string | null,"location_address": string | null,"location_area": string | null,"location_city": string | null,"location_country": string | null,"location_data": Json | null,"location_landmark": string | null,"location_latitude": number | null,"location_longitude": number | null,"location_pincode": string | null,"location_place_name": string | null,"location_state": string | null,"notification_preferences": Json,"phone": string | null,"privacy_settings": Json | null,"updated_at": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"email"?: string | null,"location_data"?: Json | null,"phone"?: string | null,"updated_at"?: string,"user_id": string
+                    "created_at"?: string,"date_of_birth"?: string | null,"email"?: string | null,"gender"?: string | null,"gender_custom"?: string | null,"location"?: string | null,"location_address"?: string | null,"location_area"?: string | null,"location_city"?: string | null,"location_country"?: string | null,"location_data"?: Json | null,"location_landmark"?: string | null,"location_latitude"?: number | null,"location_longitude"?: number | null,"location_pincode"?: string | null,"location_place_name"?: string | null,"location_state"?: string | null,"notification_preferences"?: Json,"phone"?: string | null,"privacy_settings"?: Json | null,"updated_at"?: string,"user_id": string
                   }
                   Update: {
-                    "created_at"?: string,"email"?: string | null,"location_data"?: Json | null,"phone"?: string | null,"updated_at"?: string,"user_id"?: string
+                    "created_at"?: string,"date_of_birth"?: string | null,"email"?: string | null,"gender"?: string | null,"gender_custom"?: string | null,"location"?: string | null,"location_address"?: string | null,"location_area"?: string | null,"location_city"?: string | null,"location_country"?: string | null,"location_data"?: Json | null,"location_landmark"?: string | null,"location_latitude"?: number | null,"location_longitude"?: number | null,"location_pincode"?: string | null,"location_place_name"?: string | null,"location_state"?: string | null,"notification_preferences"?: Json,"phone"?: string | null,"privacy_settings"?: Json | null,"updated_at"?: string,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -685,6 +685,11 @@ isOneToOne: false
 "get_my_blocked_users":
 { Args: Record<PropertyKey, never>; Returns: {
               "avatar_url": string,"id": string,"name": string,"username": string
+            }[]
+                           },
+"get_profile_location":
+{ Args: { "p_user_id": string }; Returns: {
+              "location": string,"location_city": string,"location_country": string,"location_state": string
             }[]
                            },
 "get_or_create_direct_conversation":

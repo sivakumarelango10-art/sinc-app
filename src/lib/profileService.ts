@@ -578,10 +578,26 @@ export const getUserPrivateDetails = async (userId: string | null | undefined): 
   }
 };
 
+// Another member's location, or null when they don't share it with the viewer. The database decides.
+export const getProfileLocation = async (userId: string): Promise<any> => {
+  if (!userId || !isSupabaseConfigured) return null;
+  const { data, error } = await supabase.rpc('get_profile_location', { p_user_id: userId });
+  if (error) {
+    console.warn('[ProfileService] getProfileLocation notice:', error.message);
+    return null;
+  }
+  return data?.[0] || null;
+};
+
 const PRIVATE_FIELD_NAMES = [
   'date_of_birth',
   'gender',
   'gender_custom',
+  'location',
+  'location_place_name',
+  'location_city',
+  'location_state',
+  'location_country',
   'location_address',
   'location_area',
   'location_landmark',
@@ -615,6 +631,12 @@ export const upsertUserPrivateDetails = async (userId: string, privateData: any)
     if (privateData.date_of_birth !== undefined) payload.date_of_birth = privateData.date_of_birth || null;
     if (privateData.gender !== undefined) payload.gender = privateData.gender || null;
     if (privateData.gender_custom !== undefined) payload.gender_custom = privateData.gender_custom || null;
+    // The database copies the city, state and country to the public profile only when the member shows them to everyone
+    if (privateData.location !== undefined) payload.location = privateData.location || null;
+    if (privateData.location_place_name !== undefined) payload.location_place_name = privateData.location_place_name || null;
+    if (privateData.location_city !== undefined) payload.location_city = privateData.location_city || null;
+    if (privateData.location_state !== undefined) payload.location_state = privateData.location_state || null;
+    if (privateData.location_country !== undefined) payload.location_country = privateData.location_country || null;
     if (privateData.location_address !== undefined) payload.location_address = privateData.location_address || null;
     if (privateData.location_area !== undefined) payload.location_area = privateData.location_area || null;
     if (privateData.location_landmark !== undefined) payload.location_landmark = privateData.location_landmark || null;
@@ -737,13 +759,6 @@ export const updateBasicProfile = async (userId: string, profileData: any): Prom
       baseUpdates.updated_at = new Date().toISOString();
 
       const publicUpdates = { ...baseUpdates };
-      // Broad discovery location fields (safe for public)
-      if (sanitizedProfileData.location !== undefined) publicUpdates.location = sanitizedProfileData.location;
-      if (sanitizedProfileData.location_place_name !== undefined) publicUpdates.location_place_name = sanitizedProfileData.location_place_name;
-      if (sanitizedProfileData.location_city !== undefined) publicUpdates.location_city = sanitizedProfileData.location_city;
-      if (sanitizedProfileData.location_state !== undefined) publicUpdates.location_state = sanitizedProfileData.location_state;
-      if (sanitizedProfileData.location_country !== undefined) publicUpdates.location_country = sanitizedProfileData.location_country;
-
       // Onboarding public fields
       if (sanitizedProfileData.first_name !== undefined) publicUpdates.first_name = sanitizedProfileData.first_name;
       if (sanitizedProfileData.last_name !== undefined) publicUpdates.last_name = sanitizedProfileData.last_name;
@@ -866,7 +881,7 @@ export const saveStepProfile = async (
   if (hasPrivateFields) {
     privRes = await upsertUserPrivateDetails(userId, sanitizedStepData);
     // A step made only of private fields has nothing else to save, so it failed
-    const onlyPrivate = Object.keys(sanitizedStepData).every((key) => PRIVATE_FIELD_NAMES.includes(key));
+    const onlyPrivate = Object.keys(sanitizedStepData).every((key) => key === 'locationData' || PRIVATE_FIELD_NAMES.includes(key));
     if (!privRes.success && (onlyPrivate || !privRes.pendingMigration)) {
       return {
         success: false,
@@ -895,9 +910,6 @@ export const saveStepProfile = async (
       username: 'username', role: 'role', bio: 'bio',
       avatar_url: 'avatar_url', avatarUrl: 'avatar_url',
       languages: 'languages', professional_photo_url: 'professional_photo_url',
-      location: 'location', location_place_name: 'location_place_name',
-      location_city: 'location_city', location_state: 'location_state',
-      location_country: 'location_country',
       profession_type: 'profession_type', profession_details: 'profession_details',
       skills: 'skills', skills_technical: 'skills_technical', skills_soft: 'skills_soft',
       skills_languages: 'skills_languages', skills_tools: 'skills_tools',

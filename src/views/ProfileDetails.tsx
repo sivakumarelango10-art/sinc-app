@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
-import { getProfileStats, calculateAge, getUserPrivateDetails } from '../lib/profileService';
+import { getProfileStats, calculateAge, getUserPrivateDetails, getProfileLocation } from '../lib/profileService';
 import { getFollowStatus, sendFollowRequest } from '../lib/socialService';
 import { getUserProjects } from '../lib/projectService';
 import { getExperiencesByUserId } from '../lib/experienceService';
@@ -124,6 +124,8 @@ export default function ProfileDetails({
           .maybeSingle();
 
         if (!pErr && dbProfile) {
+          // This device's cached copy is only for your own profile
+          const place = isSelf ? privateDetails : await getProfileLocation(activeUserId);
           baseProfile = {
             id: dbProfile.id,
             name: dbProfile.name || baseProfile?.name || 'User',
@@ -134,7 +136,7 @@ export default function ProfileDetails({
             avatar_url: dbProfile.avatar_url || null,
             skills: dbProfile.skills || [],
             domains: dbProfile.domains || [],
-            location: dbProfile.location || savedLocationData?.displayLocation || baseProfile?.location || '',
+            location: place?.location || (isSelf ? savedLocationData?.displayLocation : '') || '',
             first_name: dbProfile.first_name || (isSelf ? savedWizardMeta.first_name : ''),
             last_name: dbProfile.last_name || (isSelf ? savedWizardMeta.last_name : ''),
             date_of_birth: isSelf ? (privateDetails?.date_of_birth || savedWizardMeta.date_of_birth || null) : null,
@@ -161,6 +163,7 @@ export default function ProfileDetails({
               delete meta.is_verified;
               // The device's cached copy must not override what is saved on the account
               if (privateDetails?.privacy_settings) delete meta.privacy_settings;
+              if (privateDetails?.location) delete meta.location;
               if (privateDetails?.date_of_birth) delete meta.date_of_birth;
               if (privateDetails?.gender) {
                 delete meta.gender;

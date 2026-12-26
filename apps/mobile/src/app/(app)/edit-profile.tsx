@@ -260,7 +260,7 @@ export default function EditProfile() {
         </Section>
 
         <Section onLayout={at('location')}>
-          <SectionTitle title="Location" required done={done('location')} hint="City and country are shown on your profile." />
+          <SectionTitle title="Location" required done={done('location')} hint="Shown to your followers. You can change who sees it in Settings on the website." />
           <TextField label="City" icon="location-outline" value={form.location_city} onChangeText={(v) => set('location_city', v)} error={errors.location_city} autoComplete="postal-address-locality" placeholder="e.g. Chennai" />
           <TextField label="State or region (optional)" value={form.location_state} onChangeText={(v) => set('location_state', v)} error={errors.location_state} autoComplete="postal-address-region" />
           <TextField label="Country" icon="globe-outline" value={form.location_country} onChangeText={(v) => set('location_country', v)} error={errors.location_country} autoComplete="postal-address-country" placeholder="e.g. India" />

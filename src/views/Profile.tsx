@@ -14,7 +14,8 @@ import {
   getProfileStats,
   updateBasicProfile,
   subscribeToProfileState,
-  getUserPrivateDetails
+  getUserPrivateDetails,
+  getProfileLocation
 } from '../lib/profileService';
 import { isPrivateVisibility, normalizePrivacySettings } from '../lib/privacySettings';
 import { getOrCreateDirectConversation } from '../messaging/services/conversationService';
@@ -205,6 +206,9 @@ export default function Profile({
           .maybeSingle();
 
         if (!pErr && dbProfile) {
+          // This device's cached copy is only for your own profile
+          const place = isSelf ? privateDetails : await getProfileLocation(activeUserId);
+          if (!isSelf) savedLocationData = {};
           userObj = {
             id: dbProfile.id,
             name: dbProfile.name || userObj?.name || 'User',
@@ -216,11 +220,11 @@ export default function Profile({
             avatar_url: dbProfile.avatar_url || null,
             skills: dbProfile.skills || [],
             domains: dbProfile.domains || [],
-            location: dbProfile.location || savedLocationData?.displayLocation || userObj?.location || '',
-            location_place_name: dbProfile.location_place_name || savedLocationData?.placeName || '',
-            location_city: dbProfile.location_city || savedLocationData?.city || '',
-            location_state: dbProfile.location_state || savedLocationData?.state || '',
-            location_country: dbProfile.location_country || savedLocationData?.country || 'India',
+            location: place?.location || savedLocationData?.displayLocation || '',
+            location_place_name: place?.location_place_name || savedLocationData?.placeName || '',
+            location_city: place?.location_city || savedLocationData?.city || '',
+            location_state: place?.location_state || savedLocationData?.state || '',
+            location_country: place?.location_country || savedLocationData?.country || (isSelf ? 'India' : ''),
             location_address: isSelf ? (privateDetails?.location_address || savedLocationData?.address || '') : '',
             location_area: isSelf ? (privateDetails?.location_area || savedLocationData?.area || '') : '',
             location_landmark: isSelf ? (privateDetails?.location_landmark || savedLocationData?.landmark || '') : '',
@@ -237,6 +241,15 @@ export default function Profile({
             // After the device's cached copy, so an old choice can't override the saved one
             ...(isSelf && privateDetails?.date_of_birth ? { date_of_birth: privateDetails.date_of_birth } : {}),
             ...(isSelf && privateDetails?.gender ? { gender: privateDetails.gender, gender_custom: privateDetails.gender_custom } : {}),
+            ...(isSelf && (privateDetails?.location || privateDetails?.location_city)
+              ? {
+                  location: privateDetails.location || '',
+                  location_place_name: privateDetails.location_place_name || '',
+                  location_city: privateDetails.location_city || '',
+                  location_state: privateDetails.location_state || '',
+                  location_country: privateDetails.location_country || ''
+                }
+              : {}),
             privacy_settings: isSelf
               ? normalizePrivacySettings(privateDetails?.privacy_settings || savedWizardMeta.privacy_settings, Boolean(dbProfile.is_private))
               : {}

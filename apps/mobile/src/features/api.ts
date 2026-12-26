@@ -202,9 +202,15 @@ const PROFILE_COLUMNS =
   'id, name, username, role, bio, avatar_url, skills, domains, profession_type, location_city, location_state, location_country, portfolio_url, github_url, linkedin_url, other_links';
 
 export async function fetchProfile(userId: string): Promise<FullProfile | null> {
-  const { data, error } = await supabase.from('profiles').select(PROFILE_COLUMNS).eq('id', userId).maybeSingle();
+  const [{ data, error }, place] = await Promise.all([
+    supabase.from('profiles').select(PROFILE_COLUMNS).eq('id', userId).maybeSingle(),
+    supabase.rpc('get_profile_location', { p_user_id: userId }),
+  ]);
   if (error) throw error;
-  return data as FullProfile | null;
+  if (!data) return null;
+  // The profile row only has a location shown to everyone; the function also returns one shown to followers, or your own.
+  const { location_city, location_state, location_country } = place.data?.[0] ?? data;
+  return { ...data, location_city, location_state, location_country } as FullProfile;
 }
 
 /** Adds like/save counts and the viewer's own like/save state to raw post rows. */
