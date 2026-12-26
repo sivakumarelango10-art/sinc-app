@@ -18,7 +18,7 @@ export default function PrivacyPage() {
         <li><strong>Account:</strong> your name and email address, and a password. Passwords are stored only as a salted hash by our authentication provider.</li>
         <li><strong>Profile:</strong> anything you add, such as a headline, bio, photo, skills, domains, experience, education, projects, certifications and achievements.</li>
         <li><strong>Content:</strong> posts, comments, likes, saved posts, updates, and messages you send in direct conversations or domain channels.</li>
-        <li><strong>Private details (optional):</strong> date of birth, gender and location, if you enter them in Settings. These are visible only to you.</li>
+        <li><strong>Private details (optional):</strong> date of birth, gender and location, if you enter them. These are visible only to you, except your city, state and country, which you can show to your followers or to everyone in Settings.</li>
       </ul>
 
       <h2>Information collected automatically</h2>

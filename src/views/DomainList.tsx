@@ -44,6 +44,8 @@ export default function DomainList({ domains = defaultDomains, onSelectDomain }:
     }
   };
 
+  const joinedCount = (domains as any[]).filter((d) => checkIsDomainMember(userDomainIds, d.id, d.name)).length;
+
   const filteredDomains = (domains as any[]).filter((d) => {
     const isJoined = checkIsDomainMember(userDomainIds, d.id, d.name);
     if (domainFilter === 'joined' && !isJoined) return false;
@@ -97,7 +99,7 @@ export default function DomainList({ domains = defaultDomains, onSelectDomain }:
                 className={`filter-pill ${domainFilter === 'joined' ? 'active' : ''}`}
                 onClick={() => setDomainFilter('joined')}
               >
-                Joined ({userDomainIds.length})
+                Joined ({joinedCount})
               </button>
               <button
                 type="button"

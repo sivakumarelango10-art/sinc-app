@@ -3,7 +3,8 @@ import LocationSelector from './LocationSelector';
 import SkillMultiSelect from './SkillMultiSelect';
 import { validateLocationFields } from '../../lib/locationService';
 import { checkUsernameAvailability, calculateAge, saveStepProfile, uploadProfilePhoto, isValidUrl } from '../../lib/profileService';
-import { domains as platformDomains } from '../../data/mockData';
+import { DOMAINS } from '@sinc/shared';
+import { normalizePrivacySettings } from '../../lib/privacySettings';
 import { SKILL_OPTIONS } from '../../data/skillsData';
 import BrandLogo from '../brand/BrandLogo';
 
@@ -180,20 +181,8 @@ const POPULAR_LANGUAGES = [
   'Bengali', 'Marathi', 'Gujarati', 'Punjabi', 'Urdu'
 ];
 
-const AVAILABLE_DOMAINS = [
-  { id: 'tech', name: 'Technology' },
-  { id: 'ai', name: 'Artificial Intelligence' },
-  { id: 'ml', name: 'Machine Learning' },
-  { id: 'cybersecurity', name: 'Cybersecurity' },
-  { id: 'marketing', name: 'Marketing' },
-  { id: 'finance', name: 'Finance' },
-  { id: 'design', name: 'Design & UI/UX' },
-  { id: 'business', name: 'Business & Entrepreneurship' },
-  { id: 'education', name: 'Education' },
-  { id: 'research', name: 'Research & Science' },
-  { id: 'social_media', name: 'Social Media' },
-  { id: 'food', name: 'Food & Culinary' }
-];
+// Same names and order as everywhere else in SINC
+const AVAILABLE_DOMAINS = DOMAINS;
 
 export interface ProfileSetupWizardProps {
   profileUser?: any;
@@ -221,6 +210,8 @@ export default function ProfileSetupWizard({
     }
     return [];
   });
+  // Step 9 is the final review, not a section to save
+  const savedStepCount = completedSteps.filter((s) => s >= 1 && s <= 8).length;
   const [isStepSaving, setIsStepSaving] = useState(false);
   const [savingAction, setSavingAction] = useState<'save' | 'continue' | null>(null);
   const [saveSuccessMessage, setSaveSuccessMessage] = useState<string | null>(null);
@@ -472,7 +463,7 @@ export default function ProfileSetupWizard({
   // ----------------------------------------------------
   // STEP 4: SKILLS & EXPERTISE
   // ----------------------------------------------------
-  const [technicalSkills, setTechnicalSkills] = useState(profileUser?.skills_technical || []);
+  const [technicalSkills, setTechnicalSkills] = useState(profileUser?.skills_technical || profileUser?.skills || []);
   const [softSkills, setSoftSkills] = useState(profileUser?.skills_soft || []);
   const [programmingLanguages, setProgrammingLanguages] = useState(profileUser?.skills_languages || []);
   const [tools, setTools] = useState(profileUser?.skills_tools || []);
@@ -505,12 +496,9 @@ export default function ProfileSetupWizard({
   // ----------------------------------------------------
   // STEP 7: PRIVACY SETTINGS
   // ----------------------------------------------------
-  const [privacySettings, setPrivacySettings] = useState(() => ({
-    dob_visibility: profileUser?.privacy_settings?.dob_visibility || 'followers',
-    gender_visibility: profileUser?.privacy_settings?.gender_visibility || 'only_me',
-    location_visibility: profileUser?.privacy_settings?.location_visibility || 'followers',
-    profile_visibility: profileUser?.privacy_settings?.profile_visibility || 'everyone'
-  }));
+  const [privacySettings, setPrivacySettings] = useState(() =>
+    normalizePrivacySettings(profileUser?.privacy_settings, profileUser?.is_private)
+  );
 
   // ----------------------------------------------------
   // STEP 8: DOMAIN SELECTION
@@ -591,7 +579,7 @@ export default function ProfileSetupWizard({
           avatarUrl: avatarUrl,
           date_of_birth: dateOfBirth || null,
           gender,
-          gender_custom: gender === 'custom' ? customGender.trim() : null,
+          gender_custom: gender === 'other' ? customGender.trim() : null,
           bio: bio.trim(),
           languages,
           professional_photo_url: professionalPhotoUrl || null
@@ -721,7 +709,9 @@ export default function ProfileSetupWizard({
       const res = await saveStepProfile(profileUser?.id, currentStep, stepData);
       if (res.success) {
         setCompletedSteps((prev) => Array.from(new Set([...prev, currentStep])));
-        if (res.serverSaved) {
+        if (res.warning) {
+          setSaveSuccessMessage(`⚠️ ${res.warning}`);
+        } else if (res.serverSaved) {
           setSaveSuccessMessage('✓ Saved to server');
         } else {
           setSaveSuccessMessage('⚠️ Saved locally (server migration pending)');
@@ -934,9 +924,9 @@ export default function ProfileSetupWizard({
 
     try {
       await onSave?.(payload);
-    } catch (err) {
+    } catch (err: any) {
       console.error('[ProfileSetupWizard] Save failed:', err);
-      setErrors({ submit: 'Failed to save profile. Please check your network and try again.' });
+      setErrors({ submit: err?.message || 'Failed to save profile. Please check your network and try again.' });
       setIsSaving(false);
     }
   };
@@ -1033,7 +1023,7 @@ export default function ProfileSetupWizard({
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <BrandLogo size={20} alt="" />
               <span style={{ fontSize: '12px', fontWeight: '800', color: 'var(--text-link)', letterSpacing: '0.8px', textTransform: 'uppercase' }}>
-                STEP {currentStep} OF 9
+                {currentStep === 9 ? 'Final review' : `Step ${currentStep} of 8`}
               </span>
             </div>
             <span style={{ fontSize: '12px', color: 'var(--text-muted)', fontWeight: '600' }}>
@@ -1082,8 +1072,8 @@ export default function ProfileSetupWizard({
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '12px' }}>
             <span style={{ color: 'var(--text-muted)' }}>
               Progress:{' '}
-              <strong style={{ color: completedSteps.length > 0 ? 'var(--sinc-success)' : 'var(--text-link)' }}>
-                {completedSteps.length} of 8 steps saved
+              <strong style={{ color: savedStepCount > 0 ? 'var(--sinc-success)' : 'var(--text-link)' }}>
+                {savedStepCount} of 8 steps saved
               </strong>
             </span>
             {saveSuccessMessage && (
@@ -1531,8 +1521,8 @@ export default function ProfileSetupWizard({
                 lineHeight: '1.4'
               }}
             >
-              🔒 <strong>Privacy guarantee:</strong> Your public profile will only show your city and state (e.g.{' '}
-              <em>📍 {locationData.city || 'Mangaluru'}, {locationData.state || 'Karnataka'}</em>). Specific flat, street, and coordinates are never publicly exposed.
+              🔒 <strong>Who sees this:</strong> your followers, unless you choose otherwise in Privacy Settings. They see your city, state and country (e.g.{' '}
+              <em>📍 {locationData.city || 'Mangaluru'}, {locationData.state || 'Karnataka'}</em>). Your street address and coordinates are visible only to you.
             </div>
           </div>
         )}

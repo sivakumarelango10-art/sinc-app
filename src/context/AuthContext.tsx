@@ -36,6 +36,13 @@ const AuthContext = createContext<AuthContextType | null>(null);
 // In-flight profile fetch cache to guarantee idempotency and prevent duplicate concurrent database queries/inserts
 const activeProfileFetchPromises = new Map<string, Promise<UserProfile | null>>();
 
+// Every way this account can sign in, e.g. ['email', 'google']
+const getSignInProviders = (authUser: any): string[] => {
+  const meta = authUser?.app_metadata;
+  if (Array.isArray(meta?.providers) && meta.providers.length > 0) return meta.providers;
+  return meta?.provider ? [meta.provider] : [];
+};
+
 // Global generation counter for uniquely identifying every authentication event lifecycle
 let globalAuthEventCounter = 0;
 
@@ -186,6 +193,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             name: dbProfile.name || rawGoogleName,
             username: dbProfile.username || emailUsername || 'user',
             email: authUser.email,
+            created_at: authUser.created_at,
+            sign_in_providers: getSignInProviders(authUser),
             role: dbProfile.role || 'Member',
             bio: dbProfile.bio || '',
             avatarUrl: userAvatar,
@@ -247,6 +256,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           name: newRecord?.name || rawGoogleName,
           username: newRecord?.username || uniqueUsername,
           email: authUser.email,
+          created_at: authUser.created_at,
+          sign_in_providers: getSignInProviders(authUser),
           role: newRecord?.role || 'Member',
           avatarUrl: rawGoogleAvatar,
           avatar_url: rawGoogleAvatar,
@@ -264,6 +275,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           name: rawGoogleName,
           username: emailUsername || 'user',
           email: authUser.email,
+          created_at: authUser.created_at,
+          sign_in_providers: getSignInProviders(authUser),
           role: 'Member',
           avatarUrl: rawGoogleAvatar,
           avatar_url: rawGoogleAvatar,
@@ -385,6 +398,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                     name: session.user.user_metadata?.name || session.user.email?.split('@')[0] || 'User',
                     username: session.user.email?.split('@')[0] || 'user',
                     email: session.user.email,
+                    created_at: session.user.created_at,
+                    sign_in_providers: getSignInProviders(session.user),
                     role: 'Member',
                     bio: '',
                     avatarUrl: session.user.user_metadata?.avatar_url || null,
@@ -601,13 +616,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           dbUpdates.onboarding_completed = sanitized.onboarding_completed;
         }
 
-        const { error } = await supabase
-          .from('profiles')
-          .update(dbUpdates)
-          .eq('id', user.id);
+        // Some fields live only in the app's state or in another table
+        if (Object.keys(dbUpdates).length > 0) {
+          const { error } = await supabase
+            .from('profiles')
+            .update(dbUpdates)
+            .eq('id', user.id);
 
-        if (error) {
-          throw new Error(error.message);
+          if (error) {
+            throw new Error(error.message);
+          }
         }
       } catch (e: any) {
         console.error('Update profile error:', e);

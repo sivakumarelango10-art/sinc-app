@@ -164,9 +164,20 @@ serve(async (req: Request) => {
         .maybeSingle();
 
       const notifPrefs = privateDetails?.notification_preferences;
-      if (notifPrefs && notifPrefs.web_push_enabled === false) {
+      // Keep in step with PREFERENCE_BY_TYPE in src/lib/serverPushDispatcher.cjs
+      const preferenceByType: Record<string, string> = {
+        message: 'direct_messages',
+        follow_request: 'follow_requests',
+        follow_accepted: 'follow_requests',
+        post_like: 'interactions',
+        post_comment: 'interactions',
+        post_share: 'interactions'
+      };
+      const preferenceKey = preferenceByType[type];
+      if (notifPrefs && (notifPrefs.web_push_enabled === false || (preferenceKey && notifPrefs[preferenceKey] === false))) {
         return new Response(
-          JSON.stringify({ message: 'Push notifications disabled by recipient preferences', delivered: 0 }),
+          // success: true, or the client would retry through /api/send-web-push
+          JSON.stringify({ success: true, message: 'Push notifications disabled by recipient preferences', delivered: 0 }),
           { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
         );
       }

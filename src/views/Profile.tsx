@@ -14,8 +14,11 @@ import {
   getProfileStats,
   updateBasicProfile,
   subscribeToProfileState,
-  getUserPrivateDetails
+  getUserPrivateDetails,
+  getProfileLocation
 } from '../lib/profileService';
+import { isPrivateVisibility, normalizePrivacySettings } from '../lib/privacySettings';
+import { loadProfileFields } from '../lib/profileFields';
 import { getOrCreateDirectConversation } from '../messaging/services/conversationService';
 
 import ProfileHeader from '../components/profile/ProfileHeader';
@@ -34,6 +37,9 @@ import { getEducationByUserId } from '../lib/educationService';
 import ProfileProjects from '../components/profile/ProfileProjects';
 import ProfileExperience from '../components/profile/ProfileExperience';
 import ProfileEducation from '../components/profile/ProfileEducation';
+import ProjectsPage from './ProjectsPage';
+import ExperiencePage from './ExperiencePage';
+import EducationPage from './EducationPage';
 import { categoryLabel } from '@sinc/shared';
 import { Lock, FileText, FolderGit2, Briefcase, GraduationCap, Info, Sparkles, Plus } from 'lucide-react';
 
@@ -45,6 +51,7 @@ export interface ProfileProps {
   onNavigateToProfile?: (user: any) => void;
   onOpenMenu?: () => void;
   onOpenProfileDetails?: (user: any) => void;
+  onViewAllUpdates?: (itemType: string, item: any) => void;
 }
 
 function formatTimeAgo(isoString?: string | null): string {
@@ -66,7 +73,8 @@ export default function Profile({
   onOpenCreatePost,
   onNavigateToProfile,
   onOpenMenu,
-  onOpenProfileDetails
+  onOpenProfileDetails,
+  onViewAllUpdates
 }: ProfileProps) {
   const { user: currentUser, updateProfile: updateAuthProfile } = useAuth();
   const terms = useCommunityTermsGate();
@@ -111,9 +119,9 @@ export default function Profile({
   const [educationList, setEducationList] = useState<any[]>([]);
   const [, setLoadingSectionTab] = useState<boolean>(false);
 
-  // Tab data loader
+  // Tab data loader for other members' profiles (your own tabs load and edit their own data)
   useEffect(() => {
-    if (!activeUserId) return;
+    if (!activeUserId || isSelf) return;
     let isMounted = true;
     async function loadTabData() {
       if (activeProfileTab === 'projects' && projectsList.length === 0) {
@@ -132,7 +140,7 @@ export default function Profile({
     }
     loadTabData();
     return () => { isMounted = false; };
-  }, [activeProfileTab, activeUserId, projectsList.length, experienceList.length, educationList.length]);
+  }, [activeProfileTab, activeUserId, isSelf, projectsList.length, experienceList.length, educationList.length]);
 
   // Create post modal state (internal fallback)
   const [showCreatePostModal, setShowCreatePostModal] = useState(false);
@@ -199,6 +207,9 @@ export default function Profile({
           .maybeSingle();
 
         if (!pErr && dbProfile) {
+          // This device's cached copy is only for your own profile
+          const place = isSelf ? privateDetails : await getProfileLocation(activeUserId);
+          if (!isSelf) savedLocationData = {};
           userObj = {
             id: dbProfile.id,
             name: dbProfile.name || userObj?.name || 'User',
@@ -210,11 +221,11 @@ export default function Profile({
             avatar_url: dbProfile.avatar_url || null,
             skills: dbProfile.skills || [],
             domains: dbProfile.domains || [],
-            location: dbProfile.location || savedLocationData?.displayLocation || userObj?.location || '',
-            location_place_name: dbProfile.location_place_name || savedLocationData?.placeName || '',
-            location_city: dbProfile.location_city || savedLocationData?.city || '',
-            location_state: dbProfile.location_state || savedLocationData?.state || '',
-            location_country: dbProfile.location_country || savedLocationData?.country || 'India',
+            location: place?.location || savedLocationData?.displayLocation || '',
+            location_place_name: place?.location_place_name || savedLocationData?.placeName || '',
+            location_city: place?.location_city || savedLocationData?.city || '',
+            location_state: place?.location_state || savedLocationData?.state || '',
+            location_country: place?.location_country || savedLocationData?.country || (isSelf ? 'India' : ''),
             location_address: isSelf ? (privateDetails?.location_address || savedLocationData?.address || '') : '',
             location_area: isSelf ? (privateDetails?.location_area || savedLocationData?.area || '') : '',
             location_landmark: isSelf ? (privateDetails?.location_landmark || savedLocationData?.landmark || '') : '',
@@ -224,11 +235,25 @@ export default function Profile({
             date_of_birth: isSelf ? (privateDetails?.date_of_birth || savedWizardMeta.date_of_birth || null) : null,
             gender: isSelf ? (privateDetails?.gender || savedWizardMeta.gender || null) : null,
             gender_custom: isSelf ? (privateDetails?.gender_custom || savedWizardMeta.gender_custom || null) : null,
-            privacy_settings: isSelf ? (privateDetails?.privacy_settings || savedWizardMeta.privacy_settings || {}) : {},
             is_private: Boolean(dbProfile.is_private),
             isPrivate: Boolean(dbProfile.is_private),
             locationData: savedLocationData,
-            ...(isSelf ? savedWizardMeta : {})
+            ...loadProfileFields(dbProfile, privateDetails, isSelf ? savedWizardMeta : {}),
+            // After the device's cached copy, so an old choice can't override the saved one
+            ...(isSelf && privateDetails?.date_of_birth ? { date_of_birth: privateDetails.date_of_birth } : {}),
+            ...(isSelf && privateDetails?.gender ? { gender: privateDetails.gender, gender_custom: privateDetails.gender_custom } : {}),
+            ...(isSelf && (privateDetails?.location || privateDetails?.location_city)
+              ? {
+                  location: privateDetails.location || '',
+                  location_place_name: privateDetails.location_place_name || '',
+                  location_city: privateDetails.location_city || '',
+                  location_state: privateDetails.location_state || '',
+                  location_country: privateDetails.location_country || ''
+                }
+              : {}),
+            privacy_settings: isSelf
+              ? normalizePrivacySettings(privateDetails?.privacy_settings || savedWizardMeta.privacy_settings, Boolean(dbProfile.is_private))
+              : {}
           };
         }
       } else {
@@ -525,30 +550,32 @@ export default function Profile({
     if (!currentUser?.id) return;
 
     try {
-      await updateBasicProfile(currentUser.id, updates);
+      const saved = await updateBasicProfile(currentUser.id, updates);
+      const visibility = updates.privacy_settings?.profile_visibility;
+      const privateFlag = visibility
+        ? { is_private: isPrivateVisibility(visibility), isPrivate: isPrivateVisibility(visibility) }
+        : {};
       if (updateAuthProfile) {
-        updateAuthProfile(updates);
+        updateAuthProfile({ ...updates, ...privateFlag });
       }
       setProfileData((prev: any) => ({
         ...prev,
         ...updates,
+        ...privateFlag,
         avatar_url: updates.avatarUrl || updates.avatar_url || prev?.avatar_url
       }));
 
-      // Cache wizard metadata only after successful database save
-      try {
-        localStorage.setItem(`sync_profile_wizard_${currentUser.id}`, JSON.stringify(updates));
-        if (updates.locationData || updates.location) {
-          localStorage.setItem(`sync_profile_location_${currentUser.id}`, JSON.stringify(updates.locationData || { displayLocation: updates.location }));
-        }
-      } catch (e) {}
-
       setIsWizardOpen(false);
       setShowEditModal(false);
-      toast.success('Profile updated successfully.');
+      if (saved?._notice) {
+        toast.warning(saved._notice);
+      } else {
+        toast.success('Profile updated successfully.');
+      }
     } catch (err: any) {
       console.error('[Profile] Save profile error:', err);
-      toast.error(err?.message || 'Failed to update profile.');
+      // The form stays open and shows the message, so nothing typed is lost
+      throw err;
     }
   };
 
@@ -987,48 +1014,41 @@ export default function Profile({
 
           // TAB 2: PROJECTS
           if (activeProfileTab === 'projects') {
+            if (isSelf) return <ProjectsPage embedded onViewAllUpdates={onViewAllUpdates as any} />;
             return (
               <ProfileProjects
                 projects={projectsList as any}
-                isOwner={Boolean(isSelf)}
-                onOpenAddProject={() => onOpenMenu?.()}
+                isOwner={false}
+                onOpenAddProject={() => {}}
                 onOpenEditProject={() => {}}
                 onDeleteProject={() => {}}
                 onOpenPostModal={() => {}}
                 onOpenUpdateModal={() => {}}
-                onViewAllUpdates={() => {}}
+                onViewAllUpdates={onViewAllUpdates as any}
               />
             );
           }
 
           // TAB 3: EXPERIENCE
           if (activeProfileTab === 'experience') {
+            if (isSelf) return <ExperiencePage embedded onViewAllUpdates={onViewAllUpdates as any} />;
             return (
               <ProfileExperience
                 experiences={experienceList as any}
-                isOwnProfile={Boolean(isSelf)}
-                onAddClick={() => onOpenMenu?.()}
-                onEditClick={() => {}}
-                onDeleteClick={() => {}}
-                onOpenPostModal={() => {}}
-                onOpenUpdateModal={() => {}}
-                onViewAllUpdates={() => {}}
+                isOwnProfile={false}
+                onViewAllUpdates={onViewAllUpdates as any}
               />
             );
           }
 
           // TAB 4: EDUCATION
           if (activeProfileTab === 'education') {
+            if (isSelf) return <EducationPage embedded onViewAllUpdates={onViewAllUpdates as any} />;
             return (
               <ProfileEducation
                 educationList={educationList as any}
-                isOwnProfile={Boolean(isSelf)}
-                onAddClick={() => onOpenMenu?.()}
-                onEditClick={() => {}}
-                onDeleteClick={() => {}}
-                onOpenPostModal={() => {}}
-                onOpenUpdateModal={() => {}}
-                onViewAllUpdates={() => {}}
+                isOwnProfile={false}
+                onViewAllUpdates={onViewAllUpdates as any}
               />
             );
           }

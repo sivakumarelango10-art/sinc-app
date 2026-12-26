@@ -7,8 +7,8 @@ export interface ChannelItem {
 
 export const initialChannels: ChannelItem[] = [
   { id: 'general', title: '# General' },
-  { id: 'doubt', title: '? Doubt' },
-  { id: 'work_job', title: '◦ Work / Job' }
+  { id: 'doubt', title: '? Doubts' },
+  { id: 'work_job', title: '◦ Work & Jobs' }
 ];
 
 export const domains: DomainItem[] = [
@@ -18,8 +18,8 @@ export const domains: DomainItem[] = [
     iconType: 'tech',
     channels: [
       { id: 'general', title: '# General' },
-      { id: 'doubt', title: '? Doubt' },
-      { id: 'work_job', title: '◦ Work / Job' }
+      { id: 'doubt', title: '? Doubts' },
+      { id: 'work_job', title: '◦ Work & Jobs' }
     ],
     feed: {
       title: "Welcome to the Tech Community",
@@ -36,8 +36,8 @@ export const domains: DomainItem[] = [
     iconType: 'marketing',
     channels: [
       { id: 'general', title: '# General' },
-      { id: 'doubt', title: '? Doubt' },
-      { id: 'work_job', title: '◦ Work / Job' }
+      { id: 'doubt', title: '? Doubts' },
+      { id: 'work_job', title: '◦ Work & Jobs' }
     ],
     feed: {
       title: "Marketing Strategies & Campaigns",
@@ -54,8 +54,8 @@ export const domains: DomainItem[] = [
     iconType: 'social',
     channels: [
       { id: 'general', title: '# General' },
-      { id: 'doubt', title: '? Doubt' },
-      { id: 'work_job', title: '◦ Work / Job' }
+      { id: 'doubt', title: '? Doubts' },
+      { id: 'work_job', title: '◦ Work & Jobs' }
     ],
     feed: {
       title: "Social Media Growth & Trends 2026",
@@ -72,8 +72,8 @@ export const domains: DomainItem[] = [
     iconType: 'design',
     channels: [
       { id: 'general', title: '# General' },
-      { id: 'doubt', title: '? Doubt' },
-      { id: 'work_job', title: '◦ Work / Job' }
+      { id: 'doubt', title: '? Doubts' },
+      { id: 'work_job', title: '◦ Work & Jobs' }
     ],
     feed: {
       title: "Welcome to the Design Community",
@@ -90,8 +90,8 @@ export const domains: DomainItem[] = [
     iconType: 'food',
     channels: [
       { id: 'general', title: '# General' },
-      { id: 'doubt', title: '? Doubt' },
-      { id: 'work_job', title: '◦ Work / Job' }
+      { id: 'doubt', title: '? Doubts' },
+      { id: 'work_job', title: '◦ Work & Jobs' }
     ],
     feed: {
       title: "Artisanal Culinary & Food Culture",
@@ -108,8 +108,8 @@ export const domains: DomainItem[] = [
     iconType: 'ai',
     channels: [
       { id: 'general', title: '# General' },
-      { id: 'doubt', title: '? Doubt' },
-      { id: 'work_job', title: '◦ Work / Job' }
+      { id: 'doubt', title: '? Doubts' },
+      { id: 'work_job', title: '◦ Work & Jobs' }
     ],
     feed: {
       title: "AI Breakthroughs & Autonomous Agents",
@@ -126,8 +126,8 @@ export const domains: DomainItem[] = [
     iconType: 'ml',
     channels: [
       { id: 'general', title: '# General' },
-      { id: 'doubt', title: '? Doubt' },
-      { id: 'work_job', title: '◦ Work / Job' }
+      { id: 'doubt', title: '? Doubts' },
+      { id: 'work_job', title: '◦ Work & Jobs' }
     ],
     feed: {
       title: "ML Engineering & Data Science",
@@ -144,8 +144,8 @@ export const domains: DomainItem[] = [
     iconType: 'cybersecurity',
     channels: [
       { id: 'general', title: '# General' },
-      { id: 'doubt', title: '? Doubt' },
-      { id: 'work_job', title: '◦ Work / Job' }
+      { id: 'doubt', title: '? Doubts' },
+      { id: 'work_job', title: '◦ Work & Jobs' }
     ],
     feed: {
       title: "InfoSec, Threat Intel & AppSec",
@@ -162,8 +162,8 @@ export const domains: DomainItem[] = [
     iconType: 'finance',
     channels: [
       { id: 'general', title: '# General' },
-      { id: 'doubt', title: '? Doubt' },
-      { id: 'work_job', title: '◦ Work / Job' }
+      { id: 'doubt', title: '? Doubts' },
+      { id: 'work_job', title: '◦ Work & Jobs' }
     ],
     feed: {
       title: "Global Markets & Financial Engineering",
@@ -180,8 +180,8 @@ export const domains: DomainItem[] = [
     iconType: 'business',
     channels: [
       { id: 'general', title: '# General' },
-      { id: 'doubt', title: '? Doubt' },
-      { id: 'work_job', title: '◦ Work / Job' }
+      { id: 'doubt', title: '? Doubts' },
+      { id: 'work_job', title: '◦ Work & Jobs' }
     ],
     feed: {
       title: "Entrepreneurship & Venture Strategy",
@@ -198,8 +198,8 @@ export const domains: DomainItem[] = [
     iconType: 'education',
     channels: [
       { id: 'general', title: '# General' },
-      { id: 'doubt', title: '? Doubt' },
-      { id: 'work_job', title: '◦ Work / Job' }
+      { id: 'doubt', title: '? Doubts' },
+      { id: 'work_job', title: '◦ Work & Jobs' }
     ],
     feed: {
       title: "Higher Ed, Academics & Skill Acquisition",
@@ -216,8 +216,8 @@ export const domains: DomainItem[] = [
     iconType: 'research',
     channels: [
       { id: 'general', title: '# General' },
-      { id: 'doubt', title: '? Doubt' },
-      { id: 'work_job', title: '◦ Work / Job' }
+      { id: 'doubt', title: '? Doubts' },
+      { id: 'work_job', title: '◦ Work & Jobs' }
     ],
     feed: {
       title: "Frontier Science & Interdisciplinary Studies",

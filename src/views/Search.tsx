@@ -406,7 +406,7 @@ export default function Search({ onSelectDomain, onSelectProfile, onNavigateToPo
         {/* Search Header Bar */}
         <div className="search-header-area">
           <div className="search-page-heading-row">
-            <h1 className="search-title">Explore & Search</h1>
+            <h1 className="search-title">Search</h1>
           </div>
 
           <SearchModeSelector

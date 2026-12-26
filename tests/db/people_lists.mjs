@@ -80,7 +80,13 @@ try {
     .eq('id', a.id)
     .select('profession_type, location_city, portfolio_url')
     .single();
-  check('profile details save', !upd.error && upd.data?.location_city === 'Chennai', upd.error?.message);
+  check('profile details save', !upd.error && upd.data?.profession_type === 'student', upd.error?.message);
+  // Location is followers-only until the member chooses otherwise.
+  check('location is kept off the public profile', upd.data?.location_city === null);
+  const own = await ca.rpc('get_profile_location', { p_user_id: a.id });
+  check('owner reads their own location', own.data?.[0]?.location_city === 'Chennai', own.error?.message);
+  const stranger = await cc.rpc('get_profile_location', { p_user_id: a.id });
+  check('non-follower gets no location', !stranger.error && stranger.data?.length === 0, stranger.error?.message);
   const big = await ca.from('profiles').update({ location_city: 'x'.repeat(81) }).eq('id', a.id);
   check('oversized city is rejected', big.error?.code === '23514', big.error?.message ?? 'no error');
   const other = await cb.from('profiles').update({ location_city: 'Hacked' }).eq('id', a.id).select('id');
@@ -96,7 +102,8 @@ try {
   console.log(`FAIL unexpected error: ${e.message}`);
 } finally {
   await reset();
-  await admin.from('profiles').update({ profession_type: null, location_city: null, location_country: null, location: null, portfolio_url: null }).eq('id', a.id);
+  await admin.from('profiles').update({ profession_type: null, portfolio_url: null }).eq('id', a.id);
+  await admin.from('user_private_details').update({ location_city: null, location_country: null, location: null }).eq('user_id', a.id);
 }
 console.log(`${total - failed}/${total} people-list checks passed`);
 process.exit(failed ? 1 : 0);

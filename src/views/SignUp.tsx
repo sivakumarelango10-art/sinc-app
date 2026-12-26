@@ -233,6 +233,14 @@ export default function SignUp() {
                 Create Account
               </AuthButton>
             </form>
+
+            {/* Opens in a new tab so the form keeps what was typed */}
+            <p style={{ fontSize: '12px', color: 'var(--text-muted)', textAlign: 'center', margin: '14px 0 0', lineHeight: 1.5 }}>
+              Read our{' '}
+              <a href="/terms" target="_blank" rel="noreferrer" style={{ color: 'var(--text-link)', fontWeight: 600 }}>Terms</a>
+              {' '}and{' '}
+              <a href="/privacy" target="_blank" rel="noreferrer" style={{ color: 'var(--text-link)', fontWeight: 600 }}>Privacy Policy</a>.
+            </p>
           </>
         )}
 

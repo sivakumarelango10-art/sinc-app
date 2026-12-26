@@ -1,4 +1,6 @@
 import React, { useState, useRef, useMemo } from 'react';
+import { DOMAINS } from '@sinc/shared';
+import { normalizePrivacySettings } from '../../lib/privacySettings';
 import LocationSelector from './LocationSelector';
 import SkillMultiSelect from './SkillMultiSelect';
 import { validateLocationFields, NormalizedLocation } from '../../lib/locationService';
@@ -10,20 +12,8 @@ const POPULAR_LANGUAGES = [
   'Spanish', 'French', 'German', 'Mandarin', 'Japanese'
 ];
 
-const AVAILABLE_DOMAINS = [
-  { id: 'tech', name: 'Technology' },
-  { id: 'ai', name: 'Artificial Intelligence' },
-  { id: 'ml', name: 'Machine Learning' },
-  { id: 'cybersecurity', name: 'Cybersecurity' },
-  { id: 'marketing', name: 'Marketing' },
-  { id: 'finance', name: 'Finance' },
-  { id: 'design', name: 'Design & UI/UX' },
-  { id: 'business', name: 'Business & Entrepreneurship' },
-  { id: 'education', name: 'Education' },
-  { id: 'research', name: 'Research & Science' },
-  { id: 'social_media', name: 'Social Media' },
-  { id: 'food', name: 'Food & Culinary' }
-];
+// Same names and order as everywhere else in SINC
+const AVAILABLE_DOMAINS = DOMAINS;
 
 export interface ProfileEditModalProps {
   profileUser?: any;
@@ -111,12 +101,9 @@ export default function ProfileEditModal({
   const [preferredWorkLocation, setPreferredWorkLocation] = useState<string[]>(profileUser?.preferred_work_location || ['Remote']);
 
   // 7. Privacy
-  const [privacySettings, setPrivacySettings] = useState(() => ({
-    dob_visibility: profileUser?.privacy_settings?.dob_visibility || 'followers',
-    gender_visibility: profileUser?.privacy_settings?.gender_visibility || 'only_me',
-    location_visibility: profileUser?.privacy_settings?.location_visibility || 'followers',
-    profile_visibility: profileUser?.privacy_settings?.profile_visibility || 'everyone'
-  }));
+  const [privacySettings, setPrivacySettings] = useState(() =>
+    normalizePrivacySettings(profileUser?.privacy_settings, profileUser?.is_private)
+  );
 
   // 8. Domains
   const [selectedDomains, setSelectedDomains] = useState<string[]>(profileUser?.domains || ['tech']);
@@ -237,6 +224,8 @@ export default function ProfileEditModal({
         // Profession
         profession_type: professionType,
         profession_details: {
+          // Keep what only the setup wizard asks for, such as the graduation year
+          ...(profileUser?.profession_details || {}),
           jobTitle: roleTitle.trim(),
           company: companyOrSchool.trim(),
           institution: companyOrSchool.trim(),

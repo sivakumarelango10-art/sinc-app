@@ -497,14 +497,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "appearance": string,"avatar_url": string | null,"bio": string | null,"community_terms_accepted_at": string | null,"created_at": string | null,"domains": (string)[] | null,"github_url": string | null,"id": string,"is_private": boolean,"is_verified": boolean,"linkedin_url": string | null,"location": string | null,"location_city": string | null,"location_country": string | null,"location_state": string | null,"name": string,"other_links": NonNullable<Json>,"portfolio_url": string | null,"profession_type": string | null,"role": string | null,"skills": (string)[] | null,"updated_at": string | null,"username": string,"verification_status": string
+                    "appearance": string,"avatar_url": string | null,"bio": string | null,"community_terms_accepted_at": string | null,"created_at": string | null,"domains": (string)[] | null,"first_name": string | null,"github_url": string | null,"id": string,"is_private": boolean,"is_verified": boolean,"languages": (string)[] | null,"last_name": string | null,"linkedin_url": string | null,"location": string | null,"location_city": string | null,"location_country": string | null,"location_state": string | null,"name": string,"onboarding_completed": boolean,"other_links": NonNullable<Json>,"portfolio_url": string | null,"profession_type": string | null,"professional_photo_url": string | null,"profile_setup_completed_steps": (number)[],"role": string | null,"skills": (string)[] | null,"skills_expertise": (string)[] | null,"skills_languages": (string)[] | null,"skills_soft": (string)[] | null,"skills_technical": (string)[] | null,"skills_technologies": (string)[] | null,"skills_tools": (string)[] | null,"updated_at": string | null,"username": string,"verification_status": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "appearance"?: string,"avatar_url"?: string | null,"bio"?: string | null,"community_terms_accepted_at"?: string | null,"created_at"?: string | null,"domains"?: (string)[] | null,"github_url"?: string | null,"id": string,"is_private"?: boolean,"is_verified"?: boolean,"linkedin_url"?: string | null,"location"?: string | null,"location_city"?: string | null,"location_country"?: string | null,"location_state"?: string | null,"name": string,"other_links"?: NonNullable<Json>,"portfolio_url"?: string | null,"profession_type"?: string | null,"role"?: string | null,"skills"?: (string)[] | null,"updated_at"?: string | null,"username": string,"verification_status"?: string
+                    "appearance"?: string,"avatar_url"?: string | null,"bio"?: string | null,"community_terms_accepted_at"?: string | null,"created_at"?: string | null,"domains"?: (string)[] | null,"first_name"?: string | null,"github_url"?: string | null,"id": string,"is_private"?: boolean,"is_verified"?: boolean,"languages"?: (string)[] | null,"last_name"?: string | null,"linkedin_url"?: string | null,"location"?: string | null,"location_city"?: string | null,"location_country"?: string | null,"location_state"?: string | null,"name": string,"onboarding_completed"?: boolean,"other_links"?: NonNullable<Json>,"portfolio_url"?: string | null,"profession_type"?: string | null,"professional_photo_url"?: string | null,"profile_setup_completed_steps"?: (number)[],"role"?: string | null,"skills"?: (string)[] | null,"skills_expertise"?: (string)[] | null,"skills_languages"?: (string)[] | null,"skills_soft"?: (string)[] | null,"skills_technical"?: (string)[] | null,"skills_technologies"?: (string)[] | null,"skills_tools"?: (string)[] | null,"updated_at"?: string | null,"username": string,"verification_status"?: string
                   }
                   Update: {
-                    "appearance"?: string,"avatar_url"?: string | null,"bio"?: string | null,"community_terms_accepted_at"?: string | null,"created_at"?: string | null,"domains"?: (string)[] | null,"github_url"?: string | null,"id"?: string,"is_private"?: boolean,"is_verified"?: boolean,"linkedin_url"?: string | null,"location"?: string | null,"location_city"?: string | null,"location_country"?: string | null,"location_state"?: string | null,"name"?: string,"other_links"?: NonNullable<Json>,"portfolio_url"?: string | null,"profession_type"?: string | null,"role"?: string | null,"skills"?: (string)[] | null,"updated_at"?: string | null,"username"?: string,"verification_status"?: string
+                    "appearance"?: string,"avatar_url"?: string | null,"bio"?: string | null,"community_terms_accepted_at"?: string | null,"created_at"?: string | null,"domains"?: (string)[] | null,"first_name"?: string | null,"github_url"?: string | null,"id"?: string,"is_private"?: boolean,"is_verified"?: boolean,"languages"?: (string)[] | null,"last_name"?: string | null,"linkedin_url"?: string | null,"location"?: string | null,"location_city"?: string | null,"location_country"?: string | null,"location_state"?: string | null,"name"?: string,"onboarding_completed"?: boolean,"other_links"?: NonNullable<Json>,"portfolio_url"?: string | null,"profession_type"?: string | null,"professional_photo_url"?: string | null,"profile_setup_completed_steps"?: (number)[],"role"?: string | null,"skills"?: (string)[] | null,"skills_expertise"?: (string)[] | null,"skills_languages"?: (string)[] | null,"skills_soft"?: (string)[] | null,"skills_technical"?: (string)[] | null,"skills_technologies"?: (string)[] | null,"skills_tools"?: (string)[] | null,"updated_at"?: string | null,"username"?: string,"verification_status"?: string
                   }
                   Relationships: [
                     
@@ -611,14 +611,14 @@ isOneToOne: false
                   ]
                 },"user_private_details": {
                   Row: {
-                    "created_at": string,"email": string | null,"location_data": Json | null,"phone": string | null,"updated_at": string,"user_id": string
+                    "created_at": string,"date_of_birth": string | null,"email": string | null,"gender": string | null,"gender_custom": string | null,"location": string | null,"location_address": string | null,"location_area": string | null,"location_city": string | null,"location_country": string | null,"location_data": Json | null,"location_landmark": string | null,"location_latitude": number | null,"location_longitude": number | null,"location_pincode": string | null,"location_place_name": string | null,"location_state": string | null,"notification_preferences": Json,"phone": string | null,"preferences": Json | null,"preferred_work_location": (string)[] | null,"privacy_settings": Json | null,"profession_details": Json | null,"updated_at": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"email"?: string | null,"location_data"?: Json | null,"phone"?: string | null,"updated_at"?: string,"user_id": string
+                    "created_at"?: string,"date_of_birth"?: string | null,"email"?: string | null,"gender"?: string | null,"gender_custom"?: string | null,"location"?: string | null,"location_address"?: string | null,"location_area"?: string | null,"location_city"?: string | null,"location_country"?: string | null,"location_data"?: Json | null,"location_landmark"?: string | null,"location_latitude"?: number | null,"location_longitude"?: number | null,"location_pincode"?: string | null,"location_place_name"?: string | null,"location_state"?: string | null,"notification_preferences"?: Json,"phone"?: string | null,"preferences"?: Json | null,"preferred_work_location"?: (string)[] | null,"privacy_settings"?: Json | null,"profession_details"?: Json | null,"updated_at"?: string,"user_id": string
                   }
                   Update: {
-                    "created_at"?: string,"email"?: string | null,"location_data"?: Json | null,"phone"?: string | null,"updated_at"?: string,"user_id"?: string
+                    "created_at"?: string,"date_of_birth"?: string | null,"email"?: string | null,"gender"?: string | null,"gender_custom"?: string | null,"location"?: string | null,"location_address"?: string | null,"location_area"?: string | null,"location_city"?: string | null,"location_country"?: string | null,"location_data"?: Json | null,"location_landmark"?: string | null,"location_latitude"?: number | null,"location_longitude"?: number | null,"location_pincode"?: string | null,"location_place_name"?: string | null,"location_state"?: string | null,"notification_preferences"?: Json,"phone"?: string | null,"preferences"?: Json | null,"preferred_work_location"?: (string)[] | null,"privacy_settings"?: Json | null,"profession_details"?: Json | null,"updated_at"?: string,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -685,6 +685,11 @@ isOneToOne: false
 "get_my_blocked_users":
 { Args: Record<PropertyKey, never>; Returns: {
               "avatar_url": string,"id": string,"name": string,"username": string
+            }[]
+                           },
+"get_profile_location":
+{ Args: { "p_user_id": string }; Returns: {
+              "location": string,"location_city": string,"location_country": string,"location_state": string
             }[]
                            },
 "get_or_create_direct_conversation":

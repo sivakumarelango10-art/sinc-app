@@ -4,7 +4,7 @@ import { createPost as createPostService } from '../lib/postService';
 import { useCommunityTermsGate } from '../components/moderation/useCommunityTermsGate';
 import { FEED_CATEGORIES } from '../data/mockData';
 
-const MAX_VIDEO_SIZE = 100 * 1024 * 1024; // 100 MB
+const MAX_VIDEO_SIZE = 50 * 1024 * 1024; // 50 MB, the post-media bucket's limit
 const MAX_IMAGE_SIZE = 20 * 1024 * 1024;  // 20 MB
 
 export interface CreatePostProps {
@@ -135,13 +135,13 @@ export default function CreatePost({
     });
   };
 
-  // Handle video upload (up to 100 MB)
+  // Handle video upload (up to 50 MB)
   const handleVideoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
     if (file.size > MAX_VIDEO_SIZE) {
-      setErrorMessage('Video must be 100 MB or smaller.');
+      setErrorMessage('Video must be 50 MB or smaller.');
       if (videoInputRef.current) videoInputRef.current.value = '';
       return;
     }
@@ -491,7 +491,7 @@ export default function CreatePost({
           {/* Media Attachments Toolbar */}
           <div>
             <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: 'var(--text-secondary)', marginBottom: '8px' }}>
-              Attach Media (Up to 5 Photos or 1 Video up to 100 MB)
+              Attach Media (Up to 5 Photos or 1 Video up to 50 MB)
             </label>
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '12px' }}>
               {/* Photo Upload Trigger */}
@@ -536,7 +536,7 @@ export default function CreatePost({
                   gap: '6px'
                 }}
               >
-                🎥 Video (Max 100 MB)
+                🎥 Video (Max 50 MB)
               </button>
 
               {/* Link Trigger */}
@@ -768,7 +768,7 @@ export default function CreatePost({
               <div style={{ position: 'relative', marginTop: '10px', borderRadius: '14px', overflow: 'hidden', border: '1px solid var(--sinc-border-strong)', backgroundColor: '#000000' }}>
                 <video src={videoPreview} controls style={{ width: '100%', maxHeight: '240px', display: 'block' }} />
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 12px', backgroundColor: '#0f172a', color: '#ffffff', fontSize: '11.5px' }}>
-                  <span>🎥 {videoFile?.name || 'Attached Video'} ({videoSizeMb} MB / 100 MB max)</span>
+                  <span>🎥 {videoFile?.name || 'Attached Video'} ({videoSizeMb} MB / 50 MB max)</span>
                   <button
                     type="button"
                     onClick={handleRemoveVideo}
