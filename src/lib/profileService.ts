@@ -1,4 +1,5 @@
 import { supabase, isSupabaseConfigured } from './supabase';
+import { isPrivateVisibility } from './privacySettings';
 
 const profileListeners = new Set<() => void>();
 export const notifyProfileListeners = (): void => {
@@ -577,6 +578,19 @@ export const getUserPrivateDetails = async (userId: string | null | undefined): 
   }
 };
 
+const PRIVATE_FIELD_NAMES = [
+  'date_of_birth',
+  'gender',
+  'gender_custom',
+  'location_address',
+  'location_area',
+  'location_landmark',
+  'location_pincode',
+  'location_latitude',
+  'location_longitude',
+  'privacy_settings'
+];
+
 export const upsertUserPrivateDetails = async (userId: string, privateData: any): Promise<any> => {
   if (!userId) return { success: false, serverSaved: false, isLocalOnly: false, error: 'Missing user ID' };
 
@@ -610,7 +624,7 @@ export const upsertUserPrivateDetails = async (userId: string, privateData: any)
     if (privateData.privacy_settings !== undefined) payload.privacy_settings = privateData.privacy_settings;
     if (privateData.notification_preferences !== undefined) payload.notification_preferences = privateData.notification_preferences;
 
-    let { data, error } = await supabase
+    const { data, error } = await supabase
       .from('user_private_details')
       .upsert(payload, { onConflict: 'user_id' })
       .select()
@@ -619,33 +633,22 @@ export const upsertUserPrivateDetails = async (userId: string, privateData: any)
     if (
       error &&
       (error.code === '42P01' ||
+        error.code === '42703' ||
+        error.code === 'PGRST204' ||
         error.code === 'PGRST205' ||
         error.message?.includes('relation') ||
         error.message?.includes('does not exist'))
     ) {
-      console.warn('[ProfileService] user_private_details table does not exist in DB yet.');
+      // Never drop the missing field and report success: the member would believe it was saved
+      console.warn('[ProfileService] user_private_details is missing a table or column:', error.message);
       return {
         success: false,
         serverSaved: false,
         isLocalOnly: false,
         pendingMigration: true,
-        error: 'The remote user_private_details table is not yet migrated.',
+        error: 'Private details cannot be saved right now. Please try again later.',
         data: payload
       };
-    }
-
-    if (error && (error.code === '42703' || error.message?.includes('column'))) {
-      const match = error.message.match(/'([^']+)' column/i) || error.message.match(/column "?([^"\s]+)"?/i);
-      if (match && match[1] && payload[match[1]] !== undefined) {
-        delete payload[match[1]];
-        const retry = await supabase
-          .from('user_private_details')
-          .upsert(payload, { onConflict: 'user_id' })
-          .select()
-          .maybeSingle();
-        data = retry.data;
-        error = retry.error;
-      }
     }
 
     if (error && (error.code === '42501' || error.message?.includes('policy') || error.message?.includes('permission denied'))) {
@@ -704,19 +707,7 @@ export const updateBasicProfile = async (userId: string, profileData: any): Prom
   }
 
   // 1. If any sensitive private fields exist, persist them strictly into user_private_details
-  const privateFieldNames = [
-    'date_of_birth',
-    'gender',
-    'gender_custom',
-    'location_address',
-    'location_area',
-    'location_landmark',
-    'location_pincode',
-    'location_latitude',
-    'location_longitude',
-    'privacy_settings'
-  ];
-  const hasPrivateFields = privateFieldNames.some((key) => sanitizedProfileData[key] !== undefined);
+  const hasPrivateFields = PRIVATE_FIELD_NAMES.some((key) => sanitizedProfileData[key] !== undefined);
 
   let privResult: any = null;
   if (hasPrivateFields) {
@@ -739,6 +730,10 @@ export const updateBasicProfile = async (userId: string, profileData: any): Prom
       if (sanitizedProfileData.avatar_url !== undefined) baseUpdates.avatar_url = sanitizedProfileData.avatar_url;
       if (sanitizedProfileData.skills !== undefined) baseUpdates.skills = sanitizedProfileData.skills;
       if (sanitizedProfileData.domains !== undefined) baseUpdates.domains = sanitizedProfileData.domains;
+      // The database enforces this flag, so it has to follow the chosen visibility
+      if (sanitizedProfileData.privacy_settings?.profile_visibility) {
+        baseUpdates.is_private = isPrivateVisibility(sanitizedProfileData.privacy_settings.profile_visibility);
+      }
       baseUpdates.updated_at = new Date().toISOString();
 
       const publicUpdates = { ...baseUpdates };
@@ -865,24 +860,14 @@ export const saveStepProfile = async (
   }
 
   // Check and isolate private fields
-  const privateFieldNames = [
-    'date_of_birth',
-    'gender',
-    'gender_custom',
-    'location_address',
-    'location_area',
-    'location_landmark',
-    'location_pincode',
-    'location_latitude',
-    'location_longitude',
-    'privacy_settings'
-  ];
-  const hasPrivateFields = privateFieldNames.some((key) => sanitizedStepData[key] !== undefined);
+  const hasPrivateFields = PRIVATE_FIELD_NAMES.some((key) => sanitizedStepData[key] !== undefined);
 
   let privRes: any = null;
   if (hasPrivateFields) {
     privRes = await upsertUserPrivateDetails(userId, sanitizedStepData);
-    if (!privRes.success && !privRes.pendingMigration) {
+    // A step made only of private fields has nothing else to save, so it failed
+    const onlyPrivate = Object.keys(sanitizedStepData).every((key) => PRIVATE_FIELD_NAMES.includes(key));
+    if (!privRes.success && (onlyPrivate || !privRes.pendingMigration)) {
       return {
         success: false,
         serverSaved: false,
@@ -929,6 +914,11 @@ export const saveStepProfile = async (
       }
     }
 
+    // The database enforces this flag, so it has to follow the chosen visibility
+    if (sanitizedStepData.privacy_settings?.profile_visibility) {
+      publicUpdates.is_private = isPrivateVisibility(sanitizedStepData.privacy_settings.profile_visibility);
+    }
+
     publicUpdates.updated_at = new Date().toISOString();
 
     // Fetch current completed steps safely
@@ -971,7 +961,7 @@ export const saveStepProfile = async (
         delete publicUpdates[match[1]];
       } else {
         // Fallback: keep only existing base columns
-        const baseAllowed = ['name', 'username', 'role', 'bio', 'avatar_url', 'skills', 'domains', 'updated_at'];
+        const baseAllowed = ['name', 'username', 'role', 'bio', 'avatar_url', 'skills', 'domains', 'is_private', 'updated_at'];
         for (const k of Object.keys(publicUpdates)) {
           if (!baseAllowed.includes(k)) {
             delete publicUpdates[k];

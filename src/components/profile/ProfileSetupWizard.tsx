@@ -4,6 +4,7 @@ import SkillMultiSelect from './SkillMultiSelect';
 import { validateLocationFields } from '../../lib/locationService';
 import { checkUsernameAvailability, calculateAge, saveStepProfile, uploadProfilePhoto, isValidUrl } from '../../lib/profileService';
 import { DOMAINS } from '@sinc/shared';
+import { normalizePrivacySettings } from '../../lib/privacySettings';
 import { SKILL_OPTIONS } from '../../data/skillsData';
 import BrandLogo from '../brand/BrandLogo';
 
@@ -495,12 +496,9 @@ export default function ProfileSetupWizard({
   // ----------------------------------------------------
   // STEP 7: PRIVACY SETTINGS
   // ----------------------------------------------------
-  const [privacySettings, setPrivacySettings] = useState(() => ({
-    dob_visibility: profileUser?.privacy_settings?.dob_visibility || 'followers',
-    gender_visibility: profileUser?.privacy_settings?.gender_visibility || 'only_me',
-    location_visibility: profileUser?.privacy_settings?.location_visibility || 'followers',
-    profile_visibility: profileUser?.privacy_settings?.profile_visibility || 'everyone'
-  }));
+  const [privacySettings, setPrivacySettings] = useState(() =>
+    normalizePrivacySettings(profileUser?.privacy_settings, profileUser?.is_private)
+  );
 
   // ----------------------------------------------------
   // STEP 8: DOMAIN SELECTION
@@ -581,7 +579,7 @@ export default function ProfileSetupWizard({
           avatarUrl: avatarUrl,
           date_of_birth: dateOfBirth || null,
           gender,
-          gender_custom: gender === 'custom' ? customGender.trim() : null,
+          gender_custom: gender === 'other' ? customGender.trim() : null,
           bio: bio.trim(),
           languages,
           professional_photo_url: professionalPhotoUrl || null
@@ -711,7 +709,9 @@ export default function ProfileSetupWizard({
       const res = await saveStepProfile(profileUser?.id, currentStep, stepData);
       if (res.success) {
         setCompletedSteps((prev) => Array.from(new Set([...prev, currentStep])));
-        if (res.serverSaved) {
+        if (res.pendingMigration) {
+          setSaveSuccessMessage('⚠️ Saved, except your private details. Please try again later.');
+        } else if (res.serverSaved) {
           setSaveSuccessMessage('✓ Saved to server');
         } else {
           setSaveSuccessMessage('⚠️ Saved locally (server migration pending)');

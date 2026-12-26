@@ -616,13 +616,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           dbUpdates.onboarding_completed = sanitized.onboarding_completed;
         }
 
-        const { error } = await supabase
-          .from('profiles')
-          .update(dbUpdates)
-          .eq('id', user.id);
+        // Some fields live only in the app's state or in another table
+        if (Object.keys(dbUpdates).length > 0) {
+          const { error } = await supabase
+            .from('profiles')
+            .update(dbUpdates)
+            .eq('id', user.id);
 
-        if (error) {
-          throw new Error(error.message);
+          if (error) {
+            throw new Error(error.message);
+          }
         }
       } catch (e: any) {
         console.error('Update profile error:', e);

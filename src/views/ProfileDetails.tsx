@@ -159,6 +159,13 @@ export default function ProfileDetails({
             ...(isSelf ? (() => {
               const meta = { ...savedWizardMeta };
               delete meta.is_verified;
+              // The device's cached copy must not override what is saved on the account
+              if (privateDetails?.privacy_settings) delete meta.privacy_settings;
+              if (privateDetails?.date_of_birth) delete meta.date_of_birth;
+              if (privateDetails?.gender) {
+                delete meta.gender;
+                delete meta.gender_custom;
+              }
               return meta;
             })() : {})
           };

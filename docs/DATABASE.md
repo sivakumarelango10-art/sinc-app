@@ -23,6 +23,7 @@ migrate and push scripts are deliberately disabled.
 | `20261211000005_realtime_publication.sql` | **New.** Adds the 10 tables the apps subscribe to to the `supabase_realtime` publication. |
 | `20261211000006_trigger_function_search_path.sql` | **New.** Pins `search_path` on `update_posts_updated_at()` and `set_follow_request_accepted_at()`. |
 | `20261226000001_notification_preferences.sql` | Notification switches stored on the account (`user_private_details.notification_preferences`). |
+| `20261226000002_private_profile_fields.sql` | Date of birth, gender, exact address and privacy choices in `user_private_details` (owner-only). |
 
 ## Hosted project
 

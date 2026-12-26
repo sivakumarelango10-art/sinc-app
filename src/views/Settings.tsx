@@ -31,6 +31,7 @@ import {
 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { getUserPrivateDetails, upsertUserPrivateDetails } from '../lib/profileService';
+import { isPrivateVisibility, normalizePrivacySettings } from '../lib/privacySettings';
 import { getBlockedUserList, unblockUser } from '../lib/blockService';
 import { playSincIntro } from '../lib/sinc-intro';
 import {
@@ -90,11 +91,9 @@ export default function Settings({
   const [activeSection, setActiveSection] = useState('appearance');
 
   // Privacy state
-  const [privacySettings, setPrivacySettings] = useState(() => ({
-    profile_visibility: currentProfile?.privacy_settings?.profile_visibility || 'everyone',
-    dob_visibility: currentProfile?.privacy_settings?.dob_visibility || 'followers',
-    location_visibility: currentProfile?.privacy_settings?.location_visibility || 'followers'
-  }));
+  const [privacySettings, setPrivacySettings] = useState(() =>
+    normalizePrivacySettings(currentProfile?.privacy_settings, currentProfile?.is_private)
+  );
   const [savingPrivacy, setSavingPrivacy] = useState(false);
   const [privacySavedMsg, setPrivacySavedMsg] = useState<string | boolean>(false);
 
@@ -133,11 +132,12 @@ export default function Settings({
           setPushPrefs({ ...DEFAULT_PUSH_PREFS, ...data.notification_preferences });
         }
         if (data?.privacy_settings && isMounted) {
-          setPrivacySettings({
-            profile_visibility: data.privacy_settings.profile_visibility || 'everyone',
-            dob_visibility: data.privacy_settings.dob_visibility || 'followers',
-            location_visibility: data.privacy_settings.location_visibility || 'followers'
-          });
+          const { data: account } = await supabase
+            .from('profiles')
+            .select('is_private')
+            .eq('id', currentUser.id)
+            .maybeSingle();
+          if (isMounted) setPrivacySettings(normalizePrivacySettings(data.privacy_settings, account?.is_private));
         }
       } catch (e) {
         console.warn('[Settings] Error loading private settings:', e);
@@ -151,17 +151,10 @@ export default function Settings({
 
   // Sync privacy settings when profile updates
   useEffect(() => {
-    if (currentProfile?.privacy_settings) {
-      setPrivacySettings({
-        profile_visibility: currentProfile.privacy_settings.profile_visibility || (currentProfile?.is_private ? 'followers' : 'everyone'),
-        dob_visibility: currentProfile.privacy_settings.dob_visibility || 'followers',
-        location_visibility: currentProfile.privacy_settings.location_visibility || 'followers'
-      });
-    } else if (currentProfile?.is_private !== undefined) {
-      setPrivacySettings((prev) => ({
-        ...prev,
-        profile_visibility: currentProfile.is_private ? 'followers' : 'everyone'
-      }));
+    if (currentProfile?.privacy_settings || currentProfile?.is_private !== undefined) {
+      setPrivacySettings((prev) =>
+        normalizePrivacySettings(currentProfile.privacy_settings || prev, currentProfile.is_private)
+      );
     }
   }, [currentProfile]);
 
@@ -213,30 +206,22 @@ export default function Settings({
     setSavingPrivacy(true);
     setPrivacySavedMsg(false);
     try {
-      const isPrivateAccount = nextSettings.profile_visibility === 'followers' || nextSettings.profile_visibility === 'private';
+      const changesAccount = updated.profile_visibility !== undefined;
+      const isPrivateAccount = isPrivateVisibility(nextSettings.profile_visibility);
 
-      // 1. Persist private settings into user_private_details
-      const privPromise = upsertUserPrivateDetails(currentUser.id, {
-        privacy_settings: nextSettings
-      });
-
-      // 2. Persist account-level is_private flag on public.profiles
-      const profilePromise = isSupabaseConfigured
-        ? supabase.from('profiles').update({ is_private: isPrivateAccount }).eq('id', currentUser.id)
-        : Promise.resolve({ error: null });
-
-      const [resPriv, resProfile] = await Promise.all([privPromise, profilePromise]);
-
-      if (resProfile?.error) {
-        throw new Error(resProfile.error.message);
+      // 1. The private-account flag, which the database enforces
+      if (changesAccount && isSupabaseConfigured) {
+        const { error } = await supabase.from('profiles').update({ is_private: isPrivateAccount }).eq('id', currentUser.id);
+        if (error) throw new Error(error.message);
+        updateAuthProfile?.({ is_private: isPrivateAccount, isPrivate: isPrivateAccount });
       }
-      if (!resPriv.success && !resPriv.pendingMigration) {
+
+      // 2. The detailed choices. The flag above is enough for the account setting on its own.
+      const resPriv = await upsertUserPrivateDetails(currentUser.id, { privacy_settings: nextSettings });
+      if (!resPriv.success && !(changesAccount && resPriv.pendingMigration)) {
         throw new Error(resPriv.error || 'Failed to update private settings');
       }
-
-      if (updateAuthProfile) {
-        updateAuthProfile({ is_private: isPrivateAccount, privacy_settings: nextSettings });
-      }
+      if (resPriv.success) updateAuthProfile?.({ privacy_settings: nextSettings });
 
       setPrivacySavedMsg('Saved to server!');
       toast.success('Privacy settings saved successfully.');
@@ -320,10 +305,7 @@ export default function Settings({
     setSavingPref(true);
     try {
       const res = await upsertUserPrivateDetails(currentUser.id, { notification_preferences: next });
-      // The save helper drops columns the database lacks, so check that this one came back
-      if (!res.success || !res.data?.notification_preferences) {
-        throw new Error(res.error || 'notification_preferences was not stored');
-      }
+      if (!res.success) throw new Error(res.error);
     } catch (e) {
       console.warn('[Settings] Notification preference not saved:', e);
       setPushPrefs(previous);
@@ -992,8 +974,7 @@ export default function Settings({
                   {/* Private / Followers Only */}
                   <label
                     className={`privacy-option-card ${
-                      privacySettings.profile_visibility === 'followers' ||
-                      privacySettings.profile_visibility === 'private'
+                      isPrivateVisibility(privacySettings.profile_visibility)
                         ? 'selected'
                         : ''
                     }`}
@@ -1003,10 +984,9 @@ export default function Settings({
                       name="profile_visibility"
                       value="followers"
                       checked={
-                        privacySettings.profile_visibility === 'followers' ||
-                        privacySettings.profile_visibility === 'private'
+                        isPrivateVisibility(privacySettings.profile_visibility)
                       }
-                      onChange={() => handleSavePrivacy({ profile_visibility: 'followers' })}
+                      onChange={() => handleSavePrivacy({ profile_visibility: 'followers_only' })}
                       className="privacy-radio"
                     />
                     <div className="privacy-option-content">

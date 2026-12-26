@@ -76,6 +76,7 @@ import { updateBasicProfile } from './lib/profileService';
 import { useConversations } from './messaging/hooks/useConversations';
 import { useNotifications } from './notifications/hooks/useNotifications';
 import { checkIsDomainMember } from './lib/domainUtils';
+import { isPrivateVisibility } from './lib/privacySettings';
 import { getOrCreateDirectConversation, markConversationAsRead } from './messaging/services/conversationService';
 import { domains, FEED_CATEGORIES } from './data/mockData';
 import { parseRoute, pushRoute, replaceRoute } from './lib/routeUtils';
@@ -531,10 +532,14 @@ export function MainAppContent() {
                 initialStep={(user as any)?.firstIncompleteStep || 1}
                 onSave={async (updates: any) => {
                   if (user?.id) {
-                    await updateBasicProfile(user.id, updates);
+                    const saved = await updateBasicProfile(user.id, updates);
+                    if (saved?._privPendingMigration) {
+                      toast.warning('Profile saved, except your private details. Please try again later.');
+                    }
                   }
                   if (updateAuthProfile) {
-                    updateAuthProfile({ ...updates, onboarding_completed: true, isNewUser: false });
+                    const isPrivate = isPrivateVisibility(updates.privacy_settings?.profile_visibility);
+                    updateAuthProfile({ ...updates, is_private: isPrivate, isPrivate, onboarding_completed: true, isNewUser: false });
                   }
                   setIsOnboardingActive(false);
                   setActiveTab('home');

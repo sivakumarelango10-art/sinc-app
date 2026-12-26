@@ -16,6 +16,7 @@ import {
   subscribeToProfileState,
   getUserPrivateDetails
 } from '../lib/profileService';
+import { isPrivateVisibility, normalizePrivacySettings } from '../lib/privacySettings';
 import { getOrCreateDirectConversation } from '../messaging/services/conversationService';
 
 import ProfileHeader from '../components/profile/ProfileHeader';
@@ -229,11 +230,16 @@ export default function Profile({
             date_of_birth: isSelf ? (privateDetails?.date_of_birth || savedWizardMeta.date_of_birth || null) : null,
             gender: isSelf ? (privateDetails?.gender || savedWizardMeta.gender || null) : null,
             gender_custom: isSelf ? (privateDetails?.gender_custom || savedWizardMeta.gender_custom || null) : null,
-            privacy_settings: isSelf ? (privateDetails?.privacy_settings || savedWizardMeta.privacy_settings || {}) : {},
             is_private: Boolean(dbProfile.is_private),
             isPrivate: Boolean(dbProfile.is_private),
             locationData: savedLocationData,
-            ...(isSelf ? savedWizardMeta : {})
+            ...(isSelf ? savedWizardMeta : {}),
+            // After the device's cached copy, so an old choice can't override the saved one
+            ...(isSelf && privateDetails?.date_of_birth ? { date_of_birth: privateDetails.date_of_birth } : {}),
+            ...(isSelf && privateDetails?.gender ? { gender: privateDetails.gender, gender_custom: privateDetails.gender_custom } : {}),
+            privacy_settings: isSelf
+              ? normalizePrivacySettings(privateDetails?.privacy_settings || savedWizardMeta.privacy_settings, Boolean(dbProfile.is_private))
+              : {}
           };
         }
       } else {
@@ -530,13 +536,18 @@ export default function Profile({
     if (!currentUser?.id) return;
 
     try {
-      await updateBasicProfile(currentUser.id, updates);
+      const saved = await updateBasicProfile(currentUser.id, updates);
+      const visibility = updates.privacy_settings?.profile_visibility;
+      const privateFlag = visibility
+        ? { is_private: isPrivateVisibility(visibility), isPrivate: isPrivateVisibility(visibility) }
+        : {};
       if (updateAuthProfile) {
-        updateAuthProfile(updates);
+        updateAuthProfile({ ...updates, ...privateFlag });
       }
       setProfileData((prev: any) => ({
         ...prev,
         ...updates,
+        ...privateFlag,
         avatar_url: updates.avatarUrl || updates.avatar_url || prev?.avatar_url
       }));
 
@@ -550,7 +561,11 @@ export default function Profile({
 
       setIsWizardOpen(false);
       setShowEditModal(false);
-      toast.success('Profile updated successfully.');
+      if (saved?._privPendingMigration) {
+        toast.warning('Profile saved, except your private details. Please try again later.');
+      } else {
+        toast.success('Profile updated successfully.');
+      }
     } catch (err: any) {
       console.error('[Profile] Save profile error:', err);
       toast.error(err?.message || 'Failed to update profile.');
