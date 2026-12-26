@@ -50,7 +50,7 @@ function PageLoadingFallback() {
         justifyContent: 'center',
         minHeight: '200px',
         width: '100%',
-        color: '#64748b',
+        color: 'var(--text-muted)',
         fontSize: '13px'
       }}
     >
@@ -60,7 +60,7 @@ function PageLoadingFallback() {
             width: '18px',
             height: '18px',
             border: '2px solid rgba(40, 120, 255, 0.2)',
-            borderTopColor: '#2878ff',
+            borderTopColor: 'var(--sinc-brand)',
             borderRadius: '50%',
             animation: 'spin 0.8s linear infinite'
           }}
@@ -402,8 +402,8 @@ export function MainAppContent() {
         <div className="app-shell" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'var(--bg-app, #080E18)', padding: '24px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '20px', maxWidth: '420px', textAlign: 'center' }}>
             <BrandLogo size={72} alt="SINC" priority={true} />
-            <div style={{ color: '#f8fafc', fontSize: '18px', fontWeight: 600 }}>Connection taking longer than expected</div>
-            <div style={{ color: '#94a3b8', fontSize: '14px', lineHeight: 1.5 }}>
+            <div style={{ color: 'var(--text-primary)', fontSize: '18px', fontWeight: 600 }}>Connection taking longer than expected</div>
+            <div style={{ color: 'var(--text-muted)', fontSize: '14px', lineHeight: 1.5 }}>
               Initialization timed out. You can retry connecting or proceed directly to sign in.
             </div>
             <div style={{ display: 'flex', gap: '12px', marginTop: '8px' }}>
@@ -432,7 +432,7 @@ export function MainAppContent() {
                   padding: '10px 20px',
                   borderRadius: '8px',
                   backgroundColor: 'rgba(255, 255, 255, 0.08)',
-                  color: '#e2e8f0',
+                  color: 'var(--text-secondary)',
                   fontWeight: 500,
                   fontSize: '14px',
                   border: '1px solid rgba(255, 255, 255, 0.15)',

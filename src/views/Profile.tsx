@@ -650,7 +650,7 @@ export default function Profile({
   if (loadingProfile && !profileData) {
     return (
       <div className="main-content">
-        <div className="content-card" style={{ padding: '60px 20px', textAlign: 'center', color: '#64748b' }}>
+        <div className="content-card" style={{ padding: '60px 20px', textAlign: 'center', color: 'var(--text-muted)' }}>
           <div style={{ fontSize: '14px', fontWeight: 600 }}>Loading profile...</div>
         </div>
       </div>
@@ -1140,7 +1140,7 @@ export default function Profile({
         >
           <div
             style={{
-              backgroundColor: '#ffffff',
+              backgroundColor: 'var(--bg-card)',
               borderRadius: '20px',
               width: '100%',
               maxWidth: '520px',
@@ -1157,7 +1157,7 @@ export default function Profile({
               <button
                 type="button"
                 onClick={() => setShowCreatePostModal(false)}
-                style={{ background: 'none', border: 'none', fontSize: '20px', cursor: 'pointer', color: '#64748b' }}
+                style={{ background: 'none', border: 'none', fontSize: '20px', cursor: 'pointer', color: 'var(--text-muted)' }}
               >
                 ✕
               </button>
@@ -1165,7 +1165,7 @@ export default function Profile({
 
             <form onSubmit={handlePublishPost} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#64748b', marginBottom: '6px' }}>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '6px' }}>
                   Post Title (Optional)
                 </label>
                 <input
@@ -1177,7 +1177,7 @@ export default function Profile({
                     width: '100%',
                     padding: '10px 14px',
                     borderRadius: '10px',
-                    border: '1px solid #cbd5e1',
+                    border: '1px solid var(--sinc-border-strong)',
                     fontSize: '14px',
                     outline: 'none'
                   }}
@@ -1185,7 +1185,7 @@ export default function Profile({
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#64748b', marginBottom: '6px' }}>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '6px' }}>
                   Domain / Category
                 </label>
                 <select
@@ -1195,10 +1195,10 @@ export default function Profile({
                     width: '100%',
                     padding: '10px 14px',
                     borderRadius: '10px',
-                    border: '1px solid #cbd5e1',
+                    border: '1px solid var(--sinc-border-strong)',
                     fontSize: '14px',
                     outline: 'none',
-                    backgroundColor: '#ffffff'
+                    backgroundColor: 'var(--bg-card)'
                   }}
                 >
                   {FEED_CATEGORIES.filter((c) => c.id !== 'all').map((cat) => (
@@ -1210,7 +1210,7 @@ export default function Profile({
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#64748b', marginBottom: '6px' }}>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '6px' }}>
                   Content *
                 </label>
                 <textarea
@@ -1223,7 +1223,7 @@ export default function Profile({
                     width: '100%',
                     padding: '10px 14px',
                     borderRadius: '10px',
-                    border: '1px solid #cbd5e1',
+                    border: '1px solid var(--sinc-border-strong)',
                     fontSize: '14px',
                     outline: 'none',
                     resize: 'vertical'

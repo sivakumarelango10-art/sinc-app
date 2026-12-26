@@ -65,7 +65,7 @@ export default function ProfileFollowingModal({ userId, onClose, onSelectUser }:
     >
       <div
         style={{
-          backgroundColor: '#ffffff',
+          backgroundColor: 'var(--bg-card)',
           borderRadius: '20px',
           width: '100%',
           maxWidth: '420px',
@@ -92,7 +92,7 @@ export default function ProfileFollowingModal({ userId, onClose, onSelectUser }:
               border: 'none',
               fontSize: '18px',
               cursor: 'pointer',
-              color: '#64748b',
+              color: 'var(--text-muted)',
               padding: '4px 8px',
               borderRadius: '8px'
             }}
@@ -112,11 +112,11 @@ export default function ProfileFollowingModal({ userId, onClose, onSelectUser }:
           }}
         >
           {loading ? (
-            <div style={{ textAlign: 'center', padding: '30px 0', color: '#64748b', fontSize: '13px' }}>
+            <div style={{ textAlign: 'center', padding: '30px 0', color: 'var(--text-muted)', fontSize: '13px' }}>
               Loading following...
             </div>
           ) : following.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '30px 10px', color: '#94a3b8', fontSize: '13px' }}>
+            <div style={{ textAlign: 'center', padding: '30px 10px', color: 'var(--text-muted)', fontSize: '13px' }}>
               Not following anyone yet.
             </div>
           ) : (
@@ -139,27 +139,27 @@ export default function ProfileFollowingModal({ userId, onClose, onSelectUser }:
                     gap: '12px',
                     padding: '10px 12px',
                     borderRadius: '12px',
-                    backgroundColor: '#ffffff',
-                    border: '1px solid #e2e8f0',
+                    backgroundColor: 'var(--bg-card)',
+                    border: '1px solid var(--border-color)',
                     cursor: 'pointer',
                     transition: 'all 0.15s ease'
                   }}
-                  onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#f8fafc')}
-                  onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '#ffffff')}
+                  onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--bg-surface-secondary)')}
+                  onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'var(--bg-card)')}
                 >
                   <div
                     style={{
                       width: '38px',
                       height: '38px',
                       borderRadius: '50%',
-                      backgroundColor: '#bcd5fa',
-                      border: '1.5px solid #b5d2fd',
+                      backgroundColor: 'var(--sinc-brand-surface-strong)',
+                      border: '1.5px solid var(--border-color)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       fontWeight: '700',
                       fontSize: '13px',
-                      color: '#1e3860',
+                      color: 'var(--text-primary)',
                       overflow: 'hidden',
                       flexShrink: 0
                     }}
@@ -175,7 +175,7 @@ export default function ProfileFollowingModal({ userId, onClose, onSelectUser }:
                     <div style={{ fontSize: '13.5px', fontWeight: '700', color: 'var(--text-main, #1e3860)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                       {user.name}
                     </div>
-                    <div style={{ fontSize: '11.5px', color: '#64748b' }}>
+                    <div style={{ fontSize: '11.5px', color: 'var(--text-muted)' }}>
                       @{user.username || 'user'} • {user.role || 'Member'}
                     </div>
                   </div>

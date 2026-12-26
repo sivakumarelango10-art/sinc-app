@@ -65,9 +65,9 @@ export default function ProfileAchievements({
   return (
     <div
       style={{
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--bg-card)',
         borderRadius: '20px',
-        border: '1.5px solid #b5d2fd',
+        border: '1.5px solid var(--border-color)',
         padding: '24px',
         boxShadow: '0 4px 20px -2px rgba(13, 110, 253, 0.05)',
         boxSizing: 'border-box',
@@ -92,8 +92,8 @@ export default function ProfileAchievements({
               width: '36px',
               height: '36px',
               borderRadius: '10px',
-              backgroundColor: '#eff6ff',
-              border: '1px solid #bfdbfe',
+              backgroundColor: 'var(--sinc-brand-surface)',
+              border: '1px solid var(--brand-border)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -108,13 +108,13 @@ export default function ProfileAchievements({
                 margin: 0,
                 fontSize: '18px',
                 fontWeight: '800',
-                color: '#1e3860',
+                color: 'var(--text-primary)',
                 letterSpacing: '-0.01em'
               }}
             >
               Achievements
             </h2>
-            <span style={{ fontSize: '12px', color: '#64748b' }}>
+            <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
               {achievements.length} {achievements.length === 1 ? 'honor' : 'honors'}
             </span>
           </div>
@@ -154,17 +154,17 @@ export default function ProfileAchievements({
           style={{
             padding: '36px 16px',
             textAlign: 'center',
-            backgroundColor: '#f8fafc',
+            backgroundColor: 'var(--bg-surface-secondary)',
             borderRadius: '14px',
-            border: '1px dashed #cbd5e1'
+            border: '1px dashed var(--sinc-border-strong)'
           }}
         >
           <div style={{ fontSize: '32px', marginBottom: '8px' }}>🏆</div>
-          <p style={{ margin: 0, fontSize: '14.5px', fontWeight: '600', color: '#64748b' }}>
+          <p style={{ margin: 0, fontSize: '14.5px', fontWeight: '600', color: 'var(--text-muted)' }}>
             No achievements added yet.
           </p>
           {isOwnProfile && (
-            <p style={{ margin: '6px 0 0 0', fontSize: '13px', color: '#94a3b8' }}>
+            <p style={{ margin: '6px 0 0 0', fontSize: '13px', color: 'var(--text-muted)' }}>
               Add hackathon awards, honors, speaker engagements, or distinguished recognitions.
             </p>
           )}
@@ -178,8 +178,8 @@ export default function ProfileAchievements({
               <div
                 key={ach.id || index}
                 style={{
-                  backgroundColor: '#ffffff',
-                  border: '1.5px solid #e2e8f0',
+                  backgroundColor: 'var(--bg-card)',
+                  border: '1.5px solid var(--border-color)',
                   borderRadius: '16px',
                   padding: '20px',
                   transition: 'border-color 0.2s, box-shadow 0.2s',
@@ -189,11 +189,11 @@ export default function ProfileAchievements({
                   gap: '12px'
                 }}
                 onMouseOver={(e) => {
-                  e.currentTarget.style.borderColor = '#93c5fd';
+                  e.currentTarget.style.borderColor = 'var(--brand-border)';
                   e.currentTarget.style.boxShadow = '0 6px 18px -4px rgba(13, 110, 253, 0.08)';
                 }}
                 onMouseOut={(e) => {
-                  e.currentTarget.style.borderColor = '#e2e8f0';
+                  e.currentTarget.style.borderColor = 'var(--border-color)';
                   e.currentTarget.style.boxShadow = 'none';
                 }}
               >
@@ -214,7 +214,7 @@ export default function ProfileAchievements({
                           margin: 0,
                           fontSize: '16px',
                           fontWeight: '800',
-                          color: '#1e3860'
+                          color: 'var(--text-primary)'
                         }}
                       >
                         {ach.title}
@@ -226,7 +226,7 @@ export default function ProfileAchievements({
                         style={{
                           marginTop: '4px',
                           fontWeight: '700',
-                          color: '#0d6efd',
+                          color: 'var(--text-link)',
                           fontSize: '14px'
                         }}
                       >
@@ -238,7 +238,7 @@ export default function ProfileAchievements({
                       style={{
                         marginTop: '4px',
                         fontSize: '12.5px',
-                        color: '#64748b',
+                        color: 'var(--text-muted)',
                         display: 'flex',
                         alignItems: 'center',
                         gap: '8px',
@@ -248,8 +248,8 @@ export default function ProfileAchievements({
                       {formattedDate && <span>🗓️ {formattedDate}</span>}
                       {ach.credential_id && (
                         <>
-                          {formattedDate && <span style={{ color: '#cbd5e1' }}>•</span>}
-                          <span style={{ fontFamily: 'monospace', color: '#475569' }}>
+                          {formattedDate && <span style={{ color: 'var(--sinc-border-strong)' }}>•</span>}
+                          <span style={{ fontFamily: 'monospace', color: 'var(--text-secondary)' }}>
                             ID: {ach.credential_id}
                           </span>
                         </>
@@ -264,13 +264,13 @@ export default function ProfileAchievements({
                         type="button"
                         onClick={() => onEditClick && onEditClick(ach)}
                         style={{
-                          background: '#f1f5f9',
-                          border: '1px solid #cbd5e1',
+                          background: 'var(--bg-surface-secondary)',
+                          border: '1px solid var(--sinc-border-strong)',
                           borderRadius: '8px',
                           padding: '5px 12px',
                           fontSize: '12px',
                           fontWeight: '700',
-                          color: '#334155',
+                          color: 'var(--text-secondary)',
                           cursor: 'pointer',
                           display: 'flex',
                           alignItems: 'center',
@@ -283,13 +283,13 @@ export default function ProfileAchievements({
                         type="button"
                         onClick={() => setDeleteConfirmAch(ach)}
                         style={{
-                          background: '#fef2f2',
-                          border: '1px solid #fecaca',
+                          background: 'var(--sinc-danger-surface)',
+                          border: '1px solid var(--danger-border)',
                           borderRadius: '8px',
                           padding: '5px 12px',
                           fontSize: '12px',
                           fontWeight: '700',
-                          color: '#dc2626',
+                          color: 'var(--sinc-danger)',
                           cursor: 'pointer',
                           display: 'flex',
                           alignItems: 'center',
@@ -313,7 +313,7 @@ export default function ProfileAchievements({
                         maxHeight: '180px',
                         objectFit: 'cover',
                         borderRadius: '12px',
-                        border: '1.5px solid #e2e8f0',
+                        border: '1.5px solid var(--border-color)',
                         boxShadow: '0 2px 8px rgba(0,0,0,0.04)'
                       }}
                       onError={(e: any) => { e.target.style.display = 'none'; }}
@@ -328,7 +328,7 @@ export default function ProfileAchievements({
                       margin: '2px 0 0 0',
                       fontSize: '13.5px',
                       lineHeight: '1.55',
-                      color: '#475569',
+                      color: 'var(--text-secondary)',
                       whiteSpace: 'pre-line'
                     }}
                   >
@@ -343,9 +343,9 @@ export default function ProfileAchievements({
                       <span
                         key={sIdx}
                         style={{
-                          backgroundColor: '#eff6ff',
-                          color: '#0d6efd',
-                          border: '1px solid #bfdbfe',
+                          backgroundColor: 'var(--sinc-brand-surface)',
+                          color: 'var(--text-link)',
+                          border: '1px solid var(--brand-border)',
                           borderRadius: '10px',
                           padding: '3px 10px',
                           fontSize: '11.5px',
@@ -369,21 +369,21 @@ export default function ProfileAchievements({
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '6px',
-                        color: '#0d6efd',
+                        color: 'var(--text-link)',
                         textDecoration: 'none',
                         fontSize: '13px',
                         fontWeight: '700',
                         padding: '5px 12px',
                         borderRadius: '8px',
-                        backgroundColor: '#eff6ff',
-                        border: '1px solid #bfdbfe',
+                        backgroundColor: 'var(--sinc-brand-surface)',
+                        border: '1px solid var(--brand-border)',
                         transition: 'background-color 0.15s',
                         wordBreak: 'break-word',
                         maxWidth: '100%',
                         boxSizing: 'border-box'
                       }}
-                      onMouseOver={(e) => (e.currentTarget.style.backgroundColor = '#dbeafe')}
-                      onMouseOut={(e) => (e.currentTarget.style.backgroundColor = '#eff6ff')}
+                      onMouseOver={(e) => (e.currentTarget.style.backgroundColor = 'var(--sinc-brand-surface-strong)')}
+                      onMouseOut={(e) => (e.currentTarget.style.backgroundColor = 'var(--sinc-brand-surface)')}
                     >
                       <span>Show credential</span>
                       <span style={{ fontSize: '14px' }}>↗</span>
@@ -403,9 +403,9 @@ export default function ProfileAchievements({
                         gap: '6px',
                         padding: '6px 12px',
                         borderRadius: '8px',
-                        backgroundColor: '#eff6ff',
-                        border: '1.5px solid #bfdbfe',
-                        color: '#1d4ed8',
+                        backgroundColor: 'var(--sinc-brand-surface)',
+                        border: '1.5px solid var(--brand-border)',
+                        color: 'var(--text-link)',
                         fontSize: '12.5px',
                         fontWeight: '700',
                         cursor: 'pointer',
@@ -426,9 +426,9 @@ export default function ProfileAchievements({
                         gap: '6px',
                         padding: '6px 12px',
                         borderRadius: '8px',
-                        backgroundColor: '#f8fafc',
-                        border: '1.5px solid #cbd5e1',
-                        color: '#1e3860',
+                        backgroundColor: 'var(--bg-surface-secondary)',
+                        border: '1.5px solid var(--sinc-border-strong)',
+                        color: 'var(--text-primary)',
                         fontSize: '12.5px',
                         fontWeight: '700',
                         cursor: 'pointer',
@@ -477,9 +477,9 @@ export default function ProfileAchievements({
         >
           <div
             style={{
-              backgroundColor: '#ffffff',
+              backgroundColor: 'var(--bg-card)',
               borderRadius: '18px',
-              border: '1.5px solid #fecaca',
+              border: '1.5px solid var(--danger-border)',
               padding: '24px',
               maxWidth: '420px',
               width: '100%',
@@ -489,11 +489,11 @@ export default function ProfileAchievements({
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
               <span style={{ fontSize: '24px' }}>🗑️</span>
-              <h3 style={{ margin: 0, fontSize: '17px', fontWeight: '800', color: '#991b1b' }}>
+              <h3 style={{ margin: 0, fontSize: '17px', fontWeight: '800', color: 'var(--sinc-danger)' }}>
                 Delete Achievement
               </h3>
             </div>
-            <p style={{ margin: '0 0 20px 0', fontSize: '13.5px', color: '#475569', lineHeight: 1.5 }}>
+            <p style={{ margin: '0 0 20px 0', fontSize: '13.5px', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
               Are you sure you want to delete <strong>"{deleteConfirmAch.title}"</strong>
               {deleteConfirmAch.organization ? ` from ${deleteConfirmAch.organization}` : ''}? This action cannot be undone.
             </p>
@@ -505,11 +505,11 @@ export default function ProfileAchievements({
                 style={{
                   padding: '8px 16px',
                   borderRadius: '9px',
-                  border: '1px solid #cbd5e1',
-                  background: '#ffffff',
+                  border: '1px solid var(--sinc-border-strong)',
+                  background: 'var(--bg-card)',
                   fontSize: '13px',
                   fontWeight: '600',
-                  color: '#475569',
+                  color: 'var(--text-secondary)',
                   cursor: 'pointer'
                 }}
               >

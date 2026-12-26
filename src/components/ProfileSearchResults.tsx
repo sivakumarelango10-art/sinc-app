@@ -110,7 +110,7 @@ export default function ProfileSearchResults({
                     {user.name}
                     {user.is_verified && (
                       <span
-                        style={{ color: '#2563eb', fontWeight: 800, fontSize: '13.5px', marginLeft: '5px' }}
+                        style={{ color: 'var(--text-link)', fontWeight: 800, fontSize: '13.5px', marginLeft: '5px' }}
                         title="Verified Profile"
                       >
                         ✓
@@ -169,13 +169,13 @@ export default function ProfileSearchResults({
                     fontSize: '13px',
                     backgroundColor:
                       status === 'accepted'
-                        ? '#e2e8f0'
+                        ? 'var(--sinc-border)'
                         : status === 'pending_sent'
-                        ? '#cbd5e1'
+                        ? 'var(--sinc-border-strong)'
                         : undefined,
                     color:
                       status === 'accepted' || status === 'pending_sent'
-                        ? '#334155'
+                        ? 'var(--text-secondary)'
                         : undefined
                   }}
                   disabled={status === 'pending_sent' || status === 'accepted'}

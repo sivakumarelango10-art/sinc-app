@@ -27,15 +27,15 @@ function formatUpdateDate(dateString: string) {
 function getStatusBadgeStyle(status: string) {
   switch (status) {
     case 'Completed':
-      return { backgroundColor: '#dcfce7', color: '#166534', border: '1px solid #bbf7d0' };
+      return { backgroundColor: 'var(--sinc-success-surface)', color: 'var(--sinc-success)', border: '1px solid var(--success-border)' };
     case 'In Progress':
-      return { backgroundColor: '#e0f2fe', color: '#0369a1', border: '1px solid #bae6fd' };
+      return { backgroundColor: 'var(--sinc-brand-surface)', color: 'var(--text-link)', border: '1px solid var(--brand-border)' };
     case 'Planned':
-      return { backgroundColor: '#fef3c7', color: '#92400e', border: '1px solid #fde68a' };
+      return { backgroundColor: 'var(--sinc-warning-surface)', color: 'var(--sinc-warning)', border: '1px solid var(--warning-border)' };
     case 'Updated':
-      return { backgroundColor: '#f3e8ff', color: '#6b21a8', border: '1px solid #e9d5ff' };
+      return { backgroundColor: 'var(--accent-surface)', color: 'var(--text-accent)', border: '1px solid var(--accent-border)' };
     default:
-      return { backgroundColor: '#f1f5f9', color: '#475569', border: '1px solid #e2e8f0' };
+      return { backgroundColor: 'var(--bg-surface-secondary)', color: 'var(--text-secondary)', border: '1px solid var(--border-color)' };
   }
 }
 
@@ -130,7 +130,7 @@ export default function ItemUpdatesPage({
           display: 'flex',
           flexDirection: 'column',
           gap: '20px',
-          backgroundColor: '#ffffff',
+          backgroundColor: 'var(--bg-card)',
           borderRadius: '20px',
           padding: '24px',
           border: '1.5px solid var(--border-app, #b5d2fd)',
@@ -138,7 +138,7 @@ export default function ItemUpdatesPage({
         }}
       >
         {/* Navigation Bar */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1.5px solid #e2e8f0', paddingBottom: '16px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1.5px solid var(--border-color)', paddingBottom: '16px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <button
               type="button"
@@ -150,9 +150,9 @@ export default function ItemUpdatesPage({
                 width: '36px',
                 height: '36px',
                 borderRadius: '10px',
-                backgroundColor: '#f0f7ff',
-                border: '1.5px solid #bfdbfe',
-                color: '#1e3860',
+                backgroundColor: 'var(--sinc-brand-surface)',
+                border: '1.5px solid var(--brand-border)',
+                color: 'var(--text-primary)',
                 cursor: 'pointer'
               }}
               title="Back"
@@ -163,7 +163,7 @@ export default function ItemUpdatesPage({
               </svg>
             </button>
             <div>
-              <div style={{ fontSize: '11.5px', fontWeight: '700', textTransform: 'uppercase', color: '#0369a1' }}>
+              <div style={{ fontSize: '11.5px', fontWeight: '700', textTransform: 'uppercase', color: 'var(--text-link)' }}>
                 {icon} {itemType.toUpperCase()} UPDATES
               </div>
               <h2 style={{ margin: '2px 0 0 0', fontSize: '18px', fontWeight: '800', color: 'var(--text-main, #1e3860)' }}>
@@ -205,9 +205,9 @@ export default function ItemUpdatesPage({
           <div
             style={{
               padding: '10px 16px',
-              backgroundColor: '#ecfdf5',
-              border: '1px solid #a7f3d0',
-              color: '#065f46',
+              backgroundColor: 'var(--sinc-success-surface)',
+              border: '1px solid var(--success-border)',
+              color: 'var(--sinc-success)',
               borderRadius: '10px',
               fontSize: '13px',
               fontWeight: '600'
@@ -219,7 +219,7 @@ export default function ItemUpdatesPage({
 
         {/* Timeline Content */}
         {loading ? (
-          <div style={{ textAlign: 'center', padding: '40px 0', color: '#64748b', fontSize: '13.5px' }}>
+          <div style={{ textAlign: 'center', padding: '40px 0', color: 'var(--text-muted)', fontSize: '13.5px' }}>
             Loading updates...
           </div>
         ) : updates.length === 0 ? (
@@ -227,16 +227,16 @@ export default function ItemUpdatesPage({
             style={{
               textAlign: 'center',
               padding: '40px 16px',
-              backgroundColor: '#f8fafc',
+              backgroundColor: 'var(--bg-surface-secondary)',
               borderRadius: '14px',
-              border: '1.5px dashed #cbd5e1'
+              border: '1.5px dashed var(--sinc-border-strong)'
             }}
           >
             <div style={{ fontSize: '32px', marginBottom: '8px' }}>📝</div>
-            <div style={{ fontSize: '14px', fontWeight: '700', color: '#1e3860', marginBottom: '4px' }}>
+            <div style={{ fontSize: '14px', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '4px' }}>
               No updates yet
             </div>
-            <div style={{ fontSize: '12.5px', color: '#64748b', maxWidth: '360px', margin: '0 auto 14px auto' }}>
+            <div style={{ fontSize: '12.5px', color: 'var(--text-muted)', maxWidth: '360px', margin: '0 auto 14px auto' }}>
               {isOwner
                 ? 'Track progress, milestones, and breakthroughs for this record by adding your first update.'
                 : 'No updates have been posted for this record yet.'}
@@ -251,9 +251,9 @@ export default function ItemUpdatesPage({
                 style={{
                   padding: '8px 16px',
                   borderRadius: '10px',
-                  backgroundColor: '#eff6ff',
-                  border: '1.5px solid #bfdbfe',
-                  color: '#2563eb',
+                  backgroundColor: 'var(--sinc-brand-surface)',
+                  border: '1.5px solid var(--brand-border)',
+                  color: 'var(--text-link)',
                   fontWeight: '700',
                   fontSize: '13px',
                   cursor: 'pointer'
@@ -273,7 +273,7 @@ export default function ItemUpdatesPage({
                 top: '8px',
                 bottom: '8px',
                 width: '2px',
-                backgroundColor: '#cbd5e1'
+                backgroundColor: 'var(--sinc-border-strong)'
               }}
             />
 
@@ -295,15 +295,15 @@ export default function ItemUpdatesPage({
                       borderRadius: '50%',
                       backgroundColor: '#2563eb',
                       border: '3px solid #ffffff',
-                      boxShadow: '0 0 0 2px #bfdbfe'
+                      boxShadow: '0 0 0 2px var(--brand-border)'
                     }}
                   />
 
                   {/* Update Card */}
                   <div
                     style={{
-                      backgroundColor: '#f8fafc',
-                      border: '1.5px solid #e2e8f0',
+                      backgroundColor: 'var(--bg-surface-secondary)',
+                      border: '1.5px solid var(--border-color)',
                       borderRadius: '14px',
                       padding: '16px 18px',
                       display: 'flex',
@@ -333,13 +333,13 @@ export default function ItemUpdatesPage({
                         )}
                       </div>
 
-                      <span style={{ fontSize: '11.5px', color: '#64748b', fontWeight: '500' }}>
+                      <span style={{ fontSize: '11.5px', color: 'var(--text-muted)', fontWeight: '500' }}>
                         {formatUpdateDate(update.created_at)}
                       </span>
                     </div>
 
                     {/* Content text */}
-                    <div style={{ fontSize: '13.5px', color: '#334155', lineHeight: '1.5', whiteSpace: 'pre-line' }}>
+                    <div style={{ fontSize: '13.5px', color: 'var(--text-secondary)', lineHeight: '1.5', whiteSpace: 'pre-line' }}>
                       {update.content}
                     </div>
 
@@ -365,7 +365,7 @@ export default function ItemUpdatesPage({
                           alignItems: 'center',
                           justifyContent: 'space-between',
                           marginTop: '4px',
-                          borderTop: '1px solid #e2e8f0',
+                          borderTop: '1px solid var(--border-color)',
                           paddingTop: '10px',
                           flexWrap: 'wrap',
                           gap: '8px'
@@ -381,10 +381,10 @@ export default function ItemUpdatesPage({
                             gap: '4px',
                             padding: '4px 10px',
                             borderRadius: '8px',
-                            backgroundColor: isShared ? '#dcfce7' : '#eff6ff',
+                            backgroundColor: isShared ? 'var(--sinc-success-surface)' : 'var(--sinc-brand-surface)',
                             border: '1px solid',
-                            borderColor: isShared ? '#86efac' : '#bfdbfe',
-                            color: isShared ? '#166534' : '#2563eb',
+                            borderColor: isShared ? 'var(--success-border)' : 'var(--brand-border)',
+                            color: isShared ? 'var(--sinc-success)' : 'var(--text-link)',
                             fontSize: '12px',
                             fontWeight: '700',
                             cursor: isSharing || isShared ? 'default' : 'pointer'
@@ -405,9 +405,9 @@ export default function ItemUpdatesPage({
                             style={{
                               padding: '4px 10px',
                               borderRadius: '6px',
-                              backgroundColor: '#ffffff',
-                              border: '1px solid #cbd5e1',
-                              color: '#334155',
+                              backgroundColor: 'var(--bg-card)',
+                              border: '1px solid var(--sinc-border-strong)',
+                              color: 'var(--text-secondary)',
                               fontSize: '12px',
                               fontWeight: '600',
                               cursor: 'pointer'
@@ -421,9 +421,9 @@ export default function ItemUpdatesPage({
                             style={{
                               padding: '4px 10px',
                               borderRadius: '6px',
-                              backgroundColor: '#fef2f2',
-                              border: '1px solid #fecaca',
-                              color: '#dc2626',
+                              backgroundColor: 'var(--sinc-danger-surface)',
+                              border: '1px solid var(--danger-border)',
+                              color: 'var(--sinc-danger)',
                               fontSize: '12px',
                               fontWeight: '600',
                               cursor: 'pointer'
@@ -480,7 +480,7 @@ export default function ItemUpdatesPage({
         >
           <div
             style={{
-              backgroundColor: '#ffffff',
+              backgroundColor: 'var(--bg-card)',
               borderRadius: '16px',
               maxWidth: '400px',
               width: '100%',
@@ -491,10 +491,10 @@ export default function ItemUpdatesPage({
               gap: '16px'
             }}
           >
-            <h3 style={{ margin: 0, fontSize: '17px', fontWeight: '800', color: '#1e3860' }}>
+            <h3 style={{ margin: 0, fontSize: '17px', fontWeight: '800', color: 'var(--text-primary)' }}>
               Delete Update?
             </h3>
-            <p style={{ margin: 0, fontSize: '13px', color: '#64748b', lineHeight: '1.4' }}>
+            <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-muted)', lineHeight: '1.4' }}>
               Are you sure you want to delete this update? This action cannot be undone.
             </p>
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
@@ -504,8 +504,8 @@ export default function ItemUpdatesPage({
                 style={{
                   padding: '8px 14px',
                   borderRadius: '8px',
-                  backgroundColor: '#f1f5f9',
-                  color: '#475569',
+                  backgroundColor: 'var(--bg-surface-secondary)',
+                  color: 'var(--text-secondary)',
                   border: 'none',
                   fontSize: '13px',
                   fontWeight: '600',

@@ -87,14 +87,14 @@ function ProfileItemPostModalBody({
       <div
         className="modal-content"
         style={{
-          backgroundColor: '#ffffff',
+          backgroundColor: 'var(--bg-card)',
           borderRadius: '20px',
           width: '100%',
           maxWidth: '520px',
           maxHeight: '90vh',
           overflowY: 'auto',
           boxShadow: '0 20px 40px rgba(0, 0, 0, 0.15)',
-          border: '1.5px solid #bfdbfe',
+          border: '1.5px solid var(--brand-border)',
           display: 'flex',
           flexDirection: 'column',
           animation: 'fadeIn 0.2s ease-out'
@@ -108,7 +108,7 @@ function ProfileItemPostModalBody({
             alignItems: 'center',
             justifyContent: 'space-between',
             padding: '18px 24px',
-            borderBottom: '1px solid #e2e8f0'
+            borderBottom: '1px solid var(--border-color)'
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -126,7 +126,7 @@ function ProfileItemPostModalBody({
               background: 'none',
               border: 'none',
               fontSize: '20px',
-              color: '#94a3b8',
+              color: 'var(--text-muted)',
               cursor: submitting ? 'not-allowed' : 'pointer',
               lineHeight: 1,
               padding: '4px'
@@ -141,9 +141,9 @@ function ProfileItemPostModalBody({
           {errorMessage && (
             <div
               style={{
-                backgroundColor: '#fef2f2',
-                border: '1px solid #fecaca',
-                color: '#dc2626',
+                backgroundColor: 'var(--sinc-danger-surface)',
+                border: '1px solid var(--danger-border)',
+                color: 'var(--sinc-danger)',
                 padding: '10px 14px',
                 borderRadius: '10px',
                 fontSize: '13px'
@@ -156,8 +156,8 @@ function ProfileItemPostModalBody({
           {/* Item Reference Preview Card */}
           <div
             style={{
-              backgroundColor: '#f0f7ff',
-              border: '1.5px solid #bfdbfe',
+              backgroundColor: 'var(--sinc-brand-surface)',
+              border: '1.5px solid var(--brand-border)',
               borderRadius: '14px',
               padding: '16px',
               display: 'flex',
@@ -171,25 +171,25 @@ function ProfileItemPostModalBody({
                   fontSize: '11px',
                   fontWeight: '700',
                   textTransform: 'uppercase',
-                  color: '#0369a1',
+                  color: 'var(--text-link)',
                   letterSpacing: '0.5px'
                 }}
               >
                 {icon} {itemType.toUpperCase()}
               </span>
               {details.date && (
-                <span style={{ fontSize: '11.5px', color: '#64748b', fontWeight: '500' }}>
+                <span style={{ fontSize: '11.5px', color: 'var(--text-muted)', fontWeight: '500' }}>
                   {details.date}
                 </span>
               )}
             </div>
 
-            <div style={{ fontSize: '15px', fontWeight: '800', color: '#1e3860', lineHeight: 1.3 }}>
+            <div style={{ fontSize: '15px', fontWeight: '800', color: 'var(--text-primary)', lineHeight: 1.3 }}>
               {details.title}
             </div>
 
             {details.subtitle && (
-              <div style={{ fontSize: '13px', fontWeight: '600', color: '#475569' }}>
+              <div style={{ fontSize: '13px', fontWeight: '600', color: 'var(--text-secondary)' }}>
                 {details.subtitle}
               </div>
             )}
@@ -198,7 +198,7 @@ function ProfileItemPostModalBody({
               <div
                 style={{
                   fontSize: '12.5px',
-                  color: '#64748b',
+                  color: 'var(--text-muted)',
                   lineHeight: 1.4,
                   display: '-webkit-box',
                   WebkitLineClamp: 3,
@@ -218,8 +218,8 @@ function ProfileItemPostModalBody({
                     style={{
                       fontSize: '11px',
                       fontWeight: '600',
-                      backgroundColor: '#e0f2fe',
-                      color: '#0369a1',
+                      backgroundColor: 'var(--sinc-brand-surface)',
+                      color: 'var(--text-link)',
                       padding: '2px 8px',
                       borderRadius: '6px'
                     }}
@@ -228,7 +228,7 @@ function ProfileItemPostModalBody({
                   </span>
                 ))}
                 {details.tags.length > 5 && (
-                  <span style={{ fontSize: '11px', color: '#94a3b8' }}>
+                  <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
                     +{details.tags.length - 5} more
                   </span>
                 )}
@@ -238,8 +238,8 @@ function ProfileItemPostModalBody({
 
           {/* Caption Input */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <label style={{ fontSize: '13px', fontWeight: '700', color: '#334155' }}>
-              Add a Caption <span style={{ fontWeight: '400', color: '#94a3b8' }}>(Optional)</span>
+            <label style={{ fontSize: '13px', fontWeight: '700', color: 'var(--text-secondary)' }}>
+              Add a Caption <span style={{ fontWeight: '400', color: 'var(--text-muted)' }}>(Optional)</span>
             </label>
             <textarea
               rows={3}
@@ -250,21 +250,21 @@ function ProfileItemPostModalBody({
               style={{
                 padding: '12px 14px',
                 borderRadius: '12px',
-                border: '1.5px solid #cbd5e1',
+                border: '1.5px solid var(--sinc-border-strong)',
                 fontSize: '13.5px',
                 fontFamily: 'inherit',
                 resize: 'vertical',
                 outline: 'none',
                 transition: 'border-color 0.15s ease'
               }}
-              onFocus={(e) => e.currentTarget.style.borderColor = '#2563eb'}
-              onBlur={(e) => e.currentTarget.style.borderColor = '#cbd5e1'}
+              onFocus={(e) => e.currentTarget.style.borderColor = 'var(--sinc-brand)'}
+              onBlur={(e) => e.currentTarget.style.borderColor = 'var(--sinc-border-strong)'}
             />
           </div>
 
           {/* Domain Selector */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px' }}>
-            <label style={{ fontSize: '12.5px', fontWeight: '600', color: '#64748b' }}>
+            <label style={{ fontSize: '12.5px', fontWeight: '600', color: 'var(--text-muted)' }}>
               Publish to Channel:
             </label>
             <select
@@ -274,10 +274,10 @@ function ProfileItemPostModalBody({
               style={{
                 padding: '6px 12px',
                 borderRadius: '8px',
-                border: '1px solid #cbd5e1',
+                border: '1px solid var(--sinc-border-strong)',
                 fontSize: '12.5px',
-                backgroundColor: '#ffffff',
-                color: '#1e3860',
+                backgroundColor: 'var(--bg-card)',
+                color: 'var(--text-primary)',
                 fontWeight: '600'
               }}
             >
@@ -298,8 +298,8 @@ function ProfileItemPostModalBody({
               style={{
                 padding: '10px 18px',
                 borderRadius: '10px',
-                backgroundColor: '#f1f5f9',
-                color: '#475569',
+                backgroundColor: 'var(--bg-surface-secondary)',
+                color: 'var(--text-secondary)',
                 border: 'none',
                 fontWeight: '600',
                 fontSize: '13.5px',

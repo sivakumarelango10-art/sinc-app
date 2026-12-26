@@ -558,7 +558,7 @@ export default function Settings({
                     </div>
                     <p className="theme-desc">
                       Automatically follows your operating system's dark or light mode setting. Currently resolved to:{' '}
-                      <strong style={{ color: 'var(--color-primary-blue)' }}>{resolvedTheme} mode</strong>.
+                      <strong style={{ color: 'var(--text-link)' }}>{resolvedTheme} mode</strong>.
                     </p>
                   </div>
                 </div>
@@ -825,8 +825,8 @@ export default function Settings({
                           >
                             {copiedId ? (
                               <>
-                                <Check size={11} style={{ color: '#10B981' }} />
-                                <span style={{ color: '#10B981' }}>Copied</span>
+                                <Check size={11} style={{ color: 'var(--sinc-success)' }} />
+                                <span style={{ color: 'var(--sinc-success)' }}>Copied</span>
                               </>
                             ) : (
                               <>
@@ -933,7 +933,7 @@ export default function Settings({
                     className="saved-indicator"
                     style={
                       typeof privacySavedMsg === 'string' && privacySavedMsg.includes('locally')
-                        ? { backgroundColor: '#fef3c7', color: '#b45309', borderColor: '#fde68a' }
+                        ? { backgroundColor: 'var(--sinc-warning-surface)', color: 'var(--sinc-warning)', borderColor: 'var(--warning-border)' }
                         : {}
                     }
                   >
@@ -1070,7 +1070,7 @@ export default function Settings({
                       height: '44px',
                       borderRadius: '12px',
                       backgroundColor: pushState === 'granted_subscribed' ? 'rgba(16, 185, 129, 0.12)' : 'rgba(40, 120, 255, 0.12)',
-                      color: pushState === 'granted_subscribed' ? '#10B981' : 'var(--color-primary-blue)',
+                      color: pushState === 'granted_subscribed' ? 'var(--sinc-success)' : 'var(--color-primary-blue)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -1101,9 +1101,9 @@ export default function Settings({
                               : 'rgba(245, 158, 11, 0.15)',
                           color:
                             pushState === 'granted_subscribed'
-                              ? '#10B981'
+                              ? 'var(--sinc-success)'
                               : pushState === 'denied'
-                              ? '#EF4444'
+                              ? 'var(--sinc-danger)'
                               : pushState === 'unsupported'
                               ? '#94A3B8'
                               : '#F59E0B'
@@ -1155,7 +1155,7 @@ export default function Settings({
                     borderRadius: '8px',
                     padding: '12px 14px',
                     fontSize: '13px',
-                    color: '#EF4444',
+                    color: 'var(--sinc-danger)',
                     display: 'flex',
                     alignItems: 'flex-start',
                     gap: '10px',
@@ -1178,7 +1178,7 @@ export default function Settings({
                     borderRadius: '8px',
                     padding: '12px 14px',
                     fontSize: '13px',
-                    color: '#EF4444',
+                    color: 'var(--sinc-danger)',
                     display: 'flex',
                     alignItems: 'center',
                     gap: '10px',
@@ -1210,7 +1210,7 @@ export default function Settings({
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                       {testPushStatus && (
-                        <span style={{ fontSize: '12.5px', color: 'var(--color-primary-blue)', fontWeight: '500' }}>
+                        <span style={{ fontSize: '12.5px', color: 'var(--text-link)', fontWeight: '500' }}>
                           {testPushStatus === 'sending' ? 'Sending...' : testPushStatus}
                         </span>
                       )}

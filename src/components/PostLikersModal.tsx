@@ -59,7 +59,7 @@ export default function PostLikersModal({ postId, onClose }: PostLikersModalProp
     >
       <div
         style={{
-          backgroundColor: '#ffffff',
+          backgroundColor: 'var(--bg-card)',
           borderRadius: '24px',
           width: '100%',
           maxWidth: '420px',
@@ -80,7 +80,7 @@ export default function PostLikersModal({ postId, onClose }: PostLikersModalProp
           <button
             type="button"
             onClick={onClose}
-            style={{ background: 'none', border: 'none', fontSize: '18px', cursor: 'pointer', color: '#64748b' }}
+            style={{ background: 'none', border: 'none', fontSize: '18px', cursor: 'pointer', color: 'var(--text-muted)' }}
           >
             ✕
           </button>
@@ -88,7 +88,7 @@ export default function PostLikersModal({ postId, onClose }: PostLikersModalProp
 
         {/* Error Message */}
         {errorMessage && (
-          <div style={{ padding: '10px 14px', backgroundColor: '#fef2f2', color: '#dc2626', border: '1px solid #fecaca', borderRadius: '12px', fontSize: '13px', fontWeight: '600', marginBottom: '14px', flexShrink: 0 }}>
+          <div style={{ padding: '10px 14px', backgroundColor: 'var(--sinc-danger-surface)', color: 'var(--sinc-danger)', border: '1px solid var(--danger-border)', borderRadius: '12px', fontSize: '13px', fontWeight: '600', marginBottom: '14px', flexShrink: 0 }}>
             {errorMessage}
           </div>
         )}
@@ -96,11 +96,11 @@ export default function PostLikersModal({ postId, onClose }: PostLikersModalProp
         {/* Likers List */}
         <div style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '10px', minHeight: '120px', paddingRight: '4px' }}>
           {loading ? (
-            <div style={{ textAlign: 'center', padding: '30px', color: '#64748b', fontSize: '13px' }}>
+            <div style={{ textAlign: 'center', padding: '30px', color: 'var(--text-muted)', fontSize: '13px' }}>
               Loading likers...
             </div>
           ) : likers.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '30px', color: '#94a3b8', fontSize: '13px', fontStyle: 'italic' }}>
+            <div style={{ textAlign: 'center', padding: '30px', color: 'var(--text-muted)', fontSize: '13px', fontStyle: 'italic' }}>
               No likes found.
             </div>
           ) : (
@@ -122,8 +122,8 @@ export default function PostLikersModal({ postId, onClose }: PostLikersModalProp
                     gap: '12px',
                     padding: '10px 14px',
                     borderRadius: '14px',
-                    border: '1px solid #e2e8f0',
-                    backgroundColor: '#ffffff'
+                    border: '1px solid var(--border-color)',
+                    backgroundColor: 'var(--bg-card)'
                   }}
                 >
                   <div
@@ -131,13 +131,13 @@ export default function PostLikersModal({ postId, onClose }: PostLikersModalProp
                       width: '38px',
                       height: '38px',
                       borderRadius: '50%',
-                      backgroundColor: '#bcd5fa',
+                      backgroundColor: 'var(--sinc-brand-surface-strong)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       fontWeight: '700',
                       fontSize: '13px',
-                      color: '#1e3860',
+                      color: 'var(--text-primary)',
                       overflow: 'hidden',
                       flexShrink: 0
                     }}

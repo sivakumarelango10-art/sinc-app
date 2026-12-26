@@ -93,7 +93,7 @@ export default function PostView({ postId, initialPost = null, onBack, onNavigat
     <div className="main-content post-view-page">
       <div className="content-card post-view-container">
         {/* Navigation Top Row */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', borderBottom: '1px solid #e2e8f0', paddingBottom: '12px', flexShrink: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', borderBottom: '1px solid var(--border-color)', paddingBottom: '12px', flexShrink: 0 }}>
           <button
             type="button"
             className="back-btn"
@@ -127,7 +127,7 @@ export default function PostView({ postId, initialPost = null, onBack, onNavigat
 
         {/* Loading State */}
         {loading && (
-          <div style={{ textAlign: 'center', padding: '60px 20px', color: '#64748b', fontSize: '14px' }}>
+          <div style={{ textAlign: 'center', padding: '60px 20px', color: 'var(--text-muted)', fontSize: '14px' }}>
             Loading post...
           </div>
         )}
@@ -139,7 +139,7 @@ export default function PostView({ postId, initialPost = null, onBack, onNavigat
             <h3 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-main, #1e3860)', margin: '0 0 8px 0' }}>
               This post is no longer available.
             </h3>
-            <p style={{ fontSize: '13px', color: '#64748b', margin: '0 0 20px 0' }}>
+            <p style={{ fontSize: '13px', color: 'var(--text-muted)', margin: '0 0 20px 0' }}>
               The post may have been deleted or the link is invalid.
             </p>
             <button
@@ -148,7 +148,7 @@ export default function PostView({ postId, initialPost = null, onBack, onNavigat
               style={{
                 padding: '8px 20px',
                 borderRadius: '12px',
-                backgroundColor: '#3b82f6',
+                backgroundColor: 'var(--sinc-brand)',
                 color: '#ffffff',
                 border: 'none',
                 fontWeight: 600,
@@ -171,8 +171,8 @@ export default function PostView({ postId, initialPost = null, onBack, onNavigat
                   fontSize: '11.5px',
                   fontWeight: 700,
                   textTransform: 'uppercase',
-                  backgroundColor: '#e0f2fe',
-                  color: '#0369a1',
+                  backgroundColor: 'var(--sinc-brand-surface)',
+                  color: 'var(--text-link)',
                   padding: '4px 12px',
                   borderRadius: '10px'
                 }}
@@ -192,7 +192,7 @@ export default function PostView({ postId, initialPost = null, onBack, onNavigat
                       border: 'none',
                       cursor: 'pointer',
                       padding: '2px 4px',
-                      color: '#64748b',
+                      color: 'var(--text-muted)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -207,7 +207,7 @@ export default function PostView({ postId, initialPost = null, onBack, onNavigat
                     </svg>
                   </button>
                 )}
-                <span style={{ fontSize: '12px', color: '#94a3b8' }}>
+                <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
                   {formatTimeAgo(post.created_at)}
                 </span>
               </div>
@@ -220,14 +220,14 @@ export default function PostView({ postId, initialPost = null, onBack, onNavigat
                   width: '42px',
                   height: '42px',
                   borderRadius: '50%',
-                  backgroundColor: '#bcd5fa',
-                  border: '1.5px solid #b5d2fd',
+                  backgroundColor: 'var(--sinc-brand-surface-strong)',
+                  border: '1.5px solid var(--border-color)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   fontWeight: 700,
                   fontSize: '14px',
-                  color: '#1e3860',
+                  color: 'var(--text-primary)',
                   overflow: 'hidden',
                   flexShrink: 0
                 }}
@@ -245,7 +245,7 @@ export default function PostView({ postId, initialPost = null, onBack, onNavigat
                     {post.author}
                   </span>
                   {post.username && (
-                    <span style={{ fontSize: '12px', color: '#64748b' }}>
+                    <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
                       @{post.username}
                     </span>
                   )}
@@ -283,8 +283,8 @@ export default function PostView({ postId, initialPost = null, onBack, onNavigat
 
               {/* Attached Link */}
               {(post.mediaUrl || post.media_url) && (post.mediaType === 'link' || post.media_type === 'link') && (
-                <div style={{ marginTop: '12px', padding: '12px 16px', background: '#eff6ff', borderRadius: '12px', border: '1px solid #bfdbfe', overflowWrap: 'anywhere', wordBreak: 'break-word' }}>
-                  <a href={(post.mediaUrl || post.media_url) ?? undefined} target="_blank" rel="noopener noreferrer" style={{ fontSize: '13px', color: '#2563eb', fontWeight: 600, textDecoration: 'none', wordBreak: 'break-all' }}>
+                <div style={{ marginTop: '12px', padding: '12px 16px', background: 'var(--sinc-brand-surface)', borderRadius: '12px', border: '1px solid var(--brand-border)', overflowWrap: 'anywhere', wordBreak: 'break-word' }}>
+                  <a href={(post.mediaUrl || post.media_url) ?? undefined} target="_blank" rel="noopener noreferrer" style={{ fontSize: '13px', color: 'var(--text-link)', fontWeight: 600, textDecoration: 'none', wordBreak: 'break-all' }}>
                     🔗 {post.mediaUrl || post.media_url}
                   </a>
                 </div>

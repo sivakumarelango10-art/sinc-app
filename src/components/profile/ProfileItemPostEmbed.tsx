@@ -17,8 +17,8 @@ export default function ProfileItemPostEmbed({ itemRef }: ProfileItemPostEmbedPr
       style={{
         marginTop: '12px',
         marginBottom: '6px',
-        backgroundColor: '#f8fafc',
-        border: '1.5px solid #bfdbfe',
+        backgroundColor: 'var(--bg-surface-secondary)',
+        border: '1.5px solid var(--brand-border)',
         borderRadius: '14px',
         overflow: 'hidden',
         boxShadow: '0 2px 8px rgba(0, 0, 0, 0.03)'
@@ -31,8 +31,8 @@ export default function ProfileItemPostEmbed({ itemRef }: ProfileItemPostEmbedPr
           alignItems: 'center',
           justifyContent: 'space-between',
           padding: '8px 14px',
-          backgroundColor: '#eff6ff',
-          borderBottom: '1px solid #dbeafe'
+          backgroundColor: 'var(--sinc-brand-surface)',
+          borderBottom: '1px solid var(--brand-border)'
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -43,7 +43,7 @@ export default function ProfileItemPostEmbed({ itemRef }: ProfileItemPostEmbedPr
               fontWeight: '700',
               textTransform: 'uppercase',
               letterSpacing: '0.4px',
-              color: '#0369a1'
+              color: 'var(--text-link)'
             }}
           >
             {label}
@@ -54,8 +54,8 @@ export default function ProfileItemPostEmbed({ itemRef }: ProfileItemPostEmbedPr
             style={{
               fontSize: '10.5px',
               fontWeight: '700',
-              backgroundColor: itemRef.status === 'Completed' ? '#dcfce7' : '#e0f2fe',
-              color: itemRef.status === 'Completed' ? '#166534' : '#0369a1',
+              backgroundColor: itemRef.status === 'Completed' ? 'var(--sinc-success-surface)' : 'var(--sinc-brand-surface)',
+              color: itemRef.status === 'Completed' ? 'var(--sinc-success)' : 'var(--text-link)',
               padding: '2px 8px',
               borderRadius: '6px',
               textTransform: 'uppercase'
@@ -73,7 +73,7 @@ export default function ProfileItemPostEmbed({ itemRef }: ProfileItemPostEmbedPr
         </div>
 
         {itemRef.subtitle && (
-          <div style={{ fontSize: '12.5px', fontWeight: '600', color: '#475569' }}>
+          <div style={{ fontSize: '12.5px', fontWeight: '600', color: 'var(--text-secondary)' }}>
             {itemRef.subtitle}
           </div>
         )}
@@ -82,7 +82,7 @@ export default function ProfileItemPostEmbed({ itemRef }: ProfileItemPostEmbedPr
           <div
             style={{
               fontSize: '13px',
-              color: '#334155',
+              color: 'var(--text-secondary)',
               lineHeight: '1.5',
               marginTop: '2px'
             }}
@@ -114,8 +114,8 @@ export default function ProfileItemPostEmbed({ itemRef }: ProfileItemPostEmbedPr
                 style={{
                   fontSize: '11px',
                   fontWeight: '600',
-                  backgroundColor: '#e2e8f0',
-                  color: '#334155',
+                  backgroundColor: 'var(--sinc-border)',
+                  color: 'var(--text-secondary)',
                   padding: '2px 8px',
                   borderRadius: '6px'
                 }}
@@ -135,7 +135,7 @@ export default function ProfileItemPostEmbed({ itemRef }: ProfileItemPostEmbedPr
               rel="noopener noreferrer"
               style={{
                 fontSize: '12.5px',
-                color: '#2563eb',
+                color: 'var(--text-link)',
                 fontWeight: '700',
                 textDecoration: 'none',
                 display: 'inline-flex',

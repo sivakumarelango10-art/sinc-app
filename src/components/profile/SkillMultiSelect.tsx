@@ -195,14 +195,14 @@ export default function SkillMultiSelect({
           style={{
             fontSize: '13.5px',
             fontWeight: '700',
-            color: '#1e3860'
+            color: 'var(--text-primary)'
           }}
           htmlFor={`${containerUniqueId}-trigger`}
         >
           {label}
         </label>
         {helper && (
-          <span style={{ fontSize: '12px', color: '#64748b' }}>{helper}</span>
+          <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>{helper}</span>
         )}
       </div>
 
@@ -224,8 +224,8 @@ export default function SkillMultiSelect({
           minHeight: '42px',
           padding: '8px 36px 8px 10px',
           borderRadius: '10px',
-          border: `1.5px solid ${isOpen ? '#2563eb' : '#cbd5e1'}`,
-          backgroundColor: '#ffffff',
+          border: `1.5px solid ${isOpen ? 'var(--sinc-brand)' : 'var(--sinc-border-strong)'}`,
+          backgroundColor: 'var(--bg-card)',
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'center',
@@ -238,7 +238,7 @@ export default function SkillMultiSelect({
         }}
       >
         {selected.length === 0 && !isOpen && (
-          <span style={{ color: '#94a3b8', fontSize: '13.5px', userSelect: 'none' }}>
+          <span style={{ color: 'var(--text-muted)', fontSize: '13.5px', userSelect: 'none' }}>
             {placeholder}
           </span>
         )}
@@ -252,9 +252,9 @@ export default function SkillMultiSelect({
               gap: '4px',
               padding: '3px 8px',
               borderRadius: '8px',
-              backgroundColor: '#eff6ff',
-              border: '1px solid #bfdbfe',
-              color: '#1e40af',
+              backgroundColor: 'var(--sinc-brand-surface)',
+              border: '1px solid var(--brand-border)',
+              color: 'var(--text-link)',
               fontSize: '12.5px',
               fontWeight: '600',
               maxWidth: '180px',
@@ -275,7 +275,7 @@ export default function SkillMultiSelect({
                 border: 'none',
                 cursor: 'pointer',
                 padding: 0,
-                color: '#3b82f6',
+                color: 'var(--text-link)',
                 fontSize: '14px',
                 display: 'flex',
                 alignItems: 'center',
@@ -297,7 +297,7 @@ export default function SkillMultiSelect({
             top: '50%',
             transform: `translateY(-50%) rotate(${isOpen ? '180deg' : '0deg'})`,
             transition: 'transform 0.2s ease',
-            color: '#64748b',
+            color: 'var(--text-muted)',
             fontSize: '12px',
             pointerEvents: 'none',
             lineHeight: 1
@@ -318,8 +318,8 @@ export default function SkillMultiSelect({
             right: 0,
             zIndex: 50,
             marginTop: '4px',
-            backgroundColor: '#ffffff',
-            border: '1.5px solid #b5d2fd',
+            backgroundColor: 'var(--bg-card)',
+            border: '1.5px solid var(--border-color)',
             borderRadius: '12px',
             boxShadow: '0 8px 24px rgba(0, 0, 0, 0.1)',
             overflow: 'hidden',
@@ -334,13 +334,13 @@ export default function SkillMultiSelect({
           <div
             style={{
               padding: '10px 12px',
-              borderBottom: '1px solid #e2e8f0',
+              borderBottom: '1px solid var(--border-color)',
               display: 'flex',
               alignItems: 'center',
               gap: '8px'
             }}
           >
-            <span style={{ color: '#94a3b8', fontSize: '14px', flexShrink: 0 }}>🔍</span>
+            <span style={{ color: 'var(--text-muted)', fontSize: '14px', flexShrink: 0 }}>🔍</span>
             <input
               ref={searchInputRef}
               type="text"
@@ -353,7 +353,7 @@ export default function SkillMultiSelect({
                 border: 'none',
                 outline: 'none',
                 fontSize: '13.5px',
-                color: '#1e3860',
+                color: 'var(--text-primary)',
                 backgroundColor: 'transparent',
                 padding: 0
               }}
@@ -370,7 +370,7 @@ export default function SkillMultiSelect({
                   background: 'none',
                   border: 'none',
                   cursor: 'pointer',
-                  color: '#94a3b8',
+                  color: 'var(--text-muted)',
                   fontSize: '14px',
                   padding: 0,
                   display: 'flex',
@@ -399,7 +399,7 @@ export default function SkillMultiSelect({
                 style={{
                   padding: '16px 14px',
                   textAlign: 'center',
-                  color: '#94a3b8',
+                  color: 'var(--text-muted)',
                   fontSize: '13px',
                   fontWeight: '600'
                 }}
@@ -429,11 +429,11 @@ export default function SkillMultiSelect({
                     gap: '10px',
                     padding: '9px 14px',
                     cursor: 'pointer',
-                    backgroundColor: highlighted ? '#f0f7ff' : checked ? '#f8fbff' : '#ffffff',
-                    borderBottom: '1px solid #f1f5f9',
+                    backgroundColor: highlighted ? 'var(--sinc-brand-surface)' : checked ? 'var(--bg-surface-secondary)' : 'var(--bg-card)',
+                    borderBottom: '1px solid var(--border-color)',
                     transition: 'background-color 0.1s ease',
                     fontSize: '13.5px',
-                    color: checked ? '#1e40af' : '#334155',
+                    color: checked ? 'var(--text-link)' : 'var(--text-secondary)',
                     fontWeight: checked ? '700' : '500'
                   }}
                 >
@@ -443,8 +443,8 @@ export default function SkillMultiSelect({
                       width: '18px',
                       height: '18px',
                       borderRadius: '5px',
-                      border: `1.5px solid ${checked ? '#2563eb' : '#cbd5e1'}`,
-                      backgroundColor: checked ? '#2563eb' : '#ffffff',
+                      border: `1.5px solid ${checked ? 'var(--sinc-brand)' : 'var(--sinc-border-strong)'}`,
+                      backgroundColor: checked ? '#2563eb' : 'var(--bg-card)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -482,10 +482,10 @@ export default function SkillMultiSelect({
                   gap: '8px',
                   padding: '10px 14px',
                   cursor: 'pointer',
-                  backgroundColor: highlightIdx === filteredOptions.length ? '#f0fdf4' : '#ffffff',
-                  borderTop: filteredOptions.length > 0 ? '1px solid #e2e8f0' : 'none',
+                  backgroundColor: highlightIdx === filteredOptions.length ? 'var(--sinc-success-surface)' : 'var(--bg-card)',
+                  borderTop: filteredOptions.length > 0 ? '1px solid var(--border-color)' : 'none',
                   fontSize: '13.5px',
-                  color: '#059669',
+                  color: 'var(--sinc-success)',
                   fontWeight: '700',
                   transition: 'background-color 0.1s ease'
                 }}
@@ -501,11 +501,11 @@ export default function SkillMultiSelect({
             <div
               style={{
                 padding: '8px 14px',
-                borderTop: '1px solid #e2e8f0',
+                borderTop: '1px solid var(--border-color)',
                 fontSize: '12px',
-                color: '#64748b',
+                color: 'var(--text-muted)',
                 fontWeight: '600',
-                backgroundColor: '#f8fafc'
+                backgroundColor: 'var(--bg-surface-secondary)'
               }}
               aria-live="polite"
             >

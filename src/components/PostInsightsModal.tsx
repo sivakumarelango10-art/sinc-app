@@ -199,14 +199,14 @@ export default function PostInsightsModal({
           width: '38px',
           height: '38px',
           borderRadius: '50%',
-          backgroundColor: '#bcd5fa',
-          border: '1.5px solid #b5d2fd',
+          backgroundColor: 'var(--sinc-brand-surface-strong)',
+          border: '1.5px solid var(--border-color)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           fontWeight: '700',
           fontSize: '13px',
-          color: '#1e3860',
+          color: 'var(--text-primary)',
           overflow: 'hidden',
           flexShrink: 0
         }}
@@ -240,7 +240,7 @@ export default function PostInsightsModal({
     >
       <div
         style={{
-          backgroundColor: '#ffffff',
+          backgroundColor: 'var(--bg-card)',
           borderRadius: '24px',
           width: '100%',
           maxWidth: '520px',
@@ -272,7 +272,7 @@ export default function PostInsightsModal({
               border: 'none',
               fontSize: '18px',
               cursor: 'pointer',
-              color: '#64748b',
+              color: 'var(--text-muted)',
               padding: '4px 8px',
               borderRadius: '8px'
             }}
@@ -301,14 +301,14 @@ export default function PostInsightsModal({
               alignItems: 'center',
               justifyContent: 'center',
               padding: '10px 4px',
-              backgroundColor: activeTab === 'likes' ? '#eff6ff' : 'var(--fill-card, #f8fafc)',
-              border: activeTab === 'likes' ? '1.5px solid #3b82f6' : '1px solid #e2e8f0',
+              backgroundColor: activeTab === 'likes' ? 'var(--sinc-brand-surface)' : 'var(--fill-card, #f8fafc)',
+              border: activeTab === 'likes' ? '1.5px solid var(--sinc-brand)' : '1px solid var(--border-color)',
               borderRadius: '14px',
               cursor: 'pointer',
               transition: 'all 0.15s ease'
             }}
           >
-            <span style={{ fontSize: '11px', color: '#64748b', fontWeight: '600' }}>❤️ Likes</span>
+            <span style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: '600' }}>❤️ Likes</span>
             <span style={{ fontSize: '18px', fontWeight: '800', color: 'var(--text-main, #1e3860)', marginTop: '2px' }}>
               {insights.counts.likes}
             </span>
@@ -324,14 +324,14 @@ export default function PostInsightsModal({
               alignItems: 'center',
               justifyContent: 'center',
               padding: '10px 4px',
-              backgroundColor: activeTab === 'comments' ? '#eff6ff' : 'var(--fill-card, #f8fafc)',
-              border: activeTab === 'comments' ? '1.5px solid #3b82f6' : '1px solid #e2e8f0',
+              backgroundColor: activeTab === 'comments' ? 'var(--sinc-brand-surface)' : 'var(--fill-card, #f8fafc)',
+              border: activeTab === 'comments' ? '1.5px solid var(--sinc-brand)' : '1px solid var(--border-color)',
               borderRadius: '14px',
               cursor: 'pointer',
               transition: 'all 0.15s ease'
             }}
           >
-            <span style={{ fontSize: '11px', color: '#64748b', fontWeight: '600' }}>💬 Comments</span>
+            <span style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: '600' }}>💬 Comments</span>
             <span style={{ fontSize: '18px', fontWeight: '800', color: 'var(--text-main, #1e3860)', marginTop: '2px' }}>
               {insights.counts.comments}
             </span>
@@ -347,14 +347,14 @@ export default function PostInsightsModal({
               alignItems: 'center',
               justifyContent: 'center',
               padding: '10px 4px',
-              backgroundColor: activeTab === 'shares' ? '#eff6ff' : 'var(--fill-card, #f8fafc)',
-              border: activeTab === 'shares' ? '1.5px solid #3b82f6' : '1px solid #e2e8f0',
+              backgroundColor: activeTab === 'shares' ? 'var(--sinc-brand-surface)' : 'var(--fill-card, #f8fafc)',
+              border: activeTab === 'shares' ? '1.5px solid var(--sinc-brand)' : '1px solid var(--border-color)',
               borderRadius: '14px',
               cursor: 'pointer',
               transition: 'all 0.15s ease'
             }}
           >
-            <span style={{ fontSize: '11px', color: '#64748b', fontWeight: '600' }}>↗ Shares</span>
+            <span style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: '600' }}>↗ Shares</span>
             <span style={{ fontSize: '18px', fontWeight: '800', color: 'var(--text-main, #1e3860)', marginTop: '2px' }}>
               {insights.counts.shares}
             </span>
@@ -370,14 +370,14 @@ export default function PostInsightsModal({
               alignItems: 'center',
               justifyContent: 'center',
               padding: '10px 4px',
-              backgroundColor: activeTab === 'saves' ? '#eff6ff' : 'var(--fill-card, #f8fafc)',
-              border: activeTab === 'saves' ? '1.5px solid #3b82f6' : '1px solid #e2e8f0',
+              backgroundColor: activeTab === 'saves' ? 'var(--sinc-brand-surface)' : 'var(--fill-card, #f8fafc)',
+              border: activeTab === 'saves' ? '1.5px solid var(--sinc-brand)' : '1px solid var(--border-color)',
               borderRadius: '14px',
               cursor: 'pointer',
               transition: 'all 0.15s ease'
             }}
           >
-            <span style={{ fontSize: '11px', color: '#64748b', fontWeight: '600' }}>🔖 Saves</span>
+            <span style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: '600' }}>🔖 Saves</span>
             <span style={{ fontSize: '18px', fontWeight: '800', color: 'var(--text-main, #1e3860)', marginTop: '2px' }}>
               {insights.counts.saves}
             </span>
@@ -388,7 +388,7 @@ export default function PostInsightsModal({
         <div
           style={{
             display: 'flex',
-            borderBottom: '1.5px solid #e2e8f0',
+            borderBottom: '1.5px solid var(--border-color)',
             marginBottom: '14px',
             flexShrink: 0
           }}
@@ -401,9 +401,9 @@ export default function PostInsightsModal({
               padding: '8px 4px',
               background: 'none',
               border: 'none',
-              borderBottom: activeTab === 'likes' ? '2.5px solid #3b82f6' : '2.5px solid transparent',
+              borderBottom: activeTab === 'likes' ? '2.5px solid var(--sinc-brand)' : '2.5px solid transparent',
               fontWeight: activeTab === 'likes' ? '700' : '500',
-              color: activeTab === 'likes' ? '#2563eb' : '#64748b',
+              color: activeTab === 'likes' ? 'var(--text-link)' : 'var(--text-muted)',
               fontSize: '13px',
               cursor: 'pointer'
             }}
@@ -418,9 +418,9 @@ export default function PostInsightsModal({
               padding: '8px 4px',
               background: 'none',
               border: 'none',
-              borderBottom: activeTab === 'comments' ? '2.5px solid #3b82f6' : '2.5px solid transparent',
+              borderBottom: activeTab === 'comments' ? '2.5px solid var(--sinc-brand)' : '2.5px solid transparent',
               fontWeight: activeTab === 'comments' ? '700' : '500',
-              color: activeTab === 'comments' ? '#2563eb' : '#64748b',
+              color: activeTab === 'comments' ? 'var(--text-link)' : 'var(--text-muted)',
               fontSize: '13px',
               cursor: 'pointer'
             }}
@@ -435,9 +435,9 @@ export default function PostInsightsModal({
               padding: '8px 4px',
               background: 'none',
               border: 'none',
-              borderBottom: activeTab === 'shares' ? '2.5px solid #3b82f6' : '2.5px solid transparent',
+              borderBottom: activeTab === 'shares' ? '2.5px solid var(--sinc-brand)' : '2.5px solid transparent',
               fontWeight: activeTab === 'shares' ? '700' : '500',
-              color: activeTab === 'shares' ? '#2563eb' : '#64748b',
+              color: activeTab === 'shares' ? 'var(--text-link)' : 'var(--text-muted)',
               fontSize: '13px',
               cursor: 'pointer'
             }}
@@ -452,9 +452,9 @@ export default function PostInsightsModal({
               padding: '8px 4px',
               background: 'none',
               border: 'none',
-              borderBottom: activeTab === 'saves' ? '2.5px solid #3b82f6' : '2.5px solid transparent',
+              borderBottom: activeTab === 'saves' ? '2.5px solid var(--sinc-brand)' : '2.5px solid transparent',
               fontWeight: activeTab === 'saves' ? '700' : '500',
-              color: activeTab === 'saves' ? '#2563eb' : '#64748b',
+              color: activeTab === 'saves' ? 'var(--text-link)' : 'var(--text-muted)',
               fontSize: '13px',
               cursor: 'pointer'
             }}
@@ -468,9 +468,9 @@ export default function PostInsightsModal({
           <div
             style={{
               padding: '10px 14px',
-              backgroundColor: '#fef2f2',
-              color: '#dc2626',
-              border: '1px solid #fecaca',
+              backgroundColor: 'var(--sinc-danger-surface)',
+              color: 'var(--sinc-danger)',
+              border: '1px solid var(--danger-border)',
               borderRadius: '12px',
               fontSize: '13px',
               fontWeight: '600',
@@ -497,7 +497,7 @@ export default function PostInsightsModal({
           }}
         >
           {loading ? (
-            <div style={{ textAlign: 'center', padding: '40px 0', color: '#64748b', fontSize: '13.5px' }}>
+            <div style={{ textAlign: 'center', padding: '40px 0', color: 'var(--text-muted)', fontSize: '13.5px' }}>
               Loading insights...
             </div>
           ) : (
@@ -506,7 +506,7 @@ export default function PostInsightsModal({
               {activeTab === 'likes' && (
                 <>
                   {insights.likes.length === 0 ? (
-                    <div style={{ textAlign: 'center', padding: '40px 16px', color: '#94a3b8', fontSize: '13px' }}>
+                    <div style={{ textAlign: 'center', padding: '40px 16px', color: 'var(--text-muted)', fontSize: '13px' }}>
                       No one has liked this post yet.
                     </div>
                   ) : (
@@ -520,13 +520,13 @@ export default function PostInsightsModal({
                           justifyContent: 'space-between',
                           padding: '10px 14px',
                           borderRadius: '14px',
-                          border: '1px solid #e2e8f0',
-                          backgroundColor: '#ffffff',
+                          border: '1px solid var(--border-color)',
+                          backgroundColor: 'var(--bg-card)',
                           cursor: 'pointer',
                           transition: 'background-color 0.15s ease'
                         }}
-                        onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#f8fafc')}
-                        onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '#ffffff')}
+                        onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--bg-surface-secondary)')}
+                        onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'var(--bg-card)')}
                       >
                         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                           {renderUserAvatar(user)}
@@ -540,7 +540,7 @@ export default function PostInsightsModal({
                           </div>
                         </div>
                         {user.created_at && (
-                          <span style={{ fontSize: '11px', color: '#94a3b8' }}>
+                          <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
                             {formatTimeAgo(user.created_at)}
                           </span>
                         )}
@@ -554,7 +554,7 @@ export default function PostInsightsModal({
               {activeTab === 'comments' && (
                 <>
                   {insights.comments.length === 0 ? (
-                    <div style={{ textAlign: 'center', padding: '40px 16px', color: '#94a3b8', fontSize: '13px' }}>
+                    <div style={{ textAlign: 'center', padding: '40px 16px', color: 'var(--text-muted)', fontSize: '13px' }}>
                       No comments yet.
                     </div>
                   ) : (
@@ -567,8 +567,8 @@ export default function PostInsightsModal({
                           gap: '6px',
                           padding: '12px 14px',
                           borderRadius: '14px',
-                          border: '1px solid #e2e8f0',
-                          backgroundColor: '#ffffff'
+                          border: '1px solid var(--border-color)',
+                          backgroundColor: 'var(--bg-card)'
                         }}
                       >
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -591,7 +591,7 @@ export default function PostInsightsModal({
                               </div>
                             </div>
                           </div>
-                          <span style={{ fontSize: '11px', color: '#94a3b8' }}>
+                          <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
                             {formatTimeAgo(comment.created_at)}
                           </span>
                         </div>
@@ -619,7 +619,7 @@ export default function PostInsightsModal({
               {activeTab === 'shares' && (
                 <>
                   {insights.shares.length === 0 ? (
-                    <div style={{ textAlign: 'center', padding: '40px 16px', color: '#94a3b8', fontSize: '13px' }}>
+                    <div style={{ textAlign: 'center', padding: '40px 16px', color: 'var(--text-muted)', fontSize: '13px' }}>
                       No one has shared this post yet.
                     </div>
                   ) : (
@@ -633,13 +633,13 @@ export default function PostInsightsModal({
                           justifyContent: 'space-between',
                           padding: '10px 14px',
                           borderRadius: '14px',
-                          border: '1px solid #e2e8f0',
-                          backgroundColor: '#ffffff',
+                          border: '1px solid var(--border-color)',
+                          backgroundColor: 'var(--bg-card)',
                           cursor: 'pointer',
                           transition: 'background-color 0.15s ease'
                         }}
-                        onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#f8fafc')}
-                        onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '#ffffff')}
+                        onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--bg-surface-secondary)')}
+                        onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'var(--bg-card)')}
                       >
                         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                           {renderUserAvatar(share.user)}
@@ -652,7 +652,7 @@ export default function PostInsightsModal({
                             </div>
                           </div>
                         </div>
-                        <span style={{ fontSize: '11px', color: '#94a3b8' }}>
+                        <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
                           {formatTimeAgo(share.created_at)}
                         </span>
                       </div>
@@ -665,7 +665,7 @@ export default function PostInsightsModal({
               {activeTab === 'saves' && (
                 <>
                   {insights.saves.length === 0 ? (
-                    <div style={{ textAlign: 'center', padding: '40px 16px', color: '#94a3b8', fontSize: '13px' }}>
+                    <div style={{ textAlign: 'center', padding: '40px 16px', color: 'var(--text-muted)', fontSize: '13px' }}>
                       No one has saved this post yet.
                     </div>
                   ) : (
@@ -679,13 +679,13 @@ export default function PostInsightsModal({
                           justifyContent: 'space-between',
                           padding: '10px 14px',
                           borderRadius: '14px',
-                          border: '1px solid #e2e8f0',
-                          backgroundColor: '#ffffff',
+                          border: '1px solid var(--border-color)',
+                          backgroundColor: 'var(--bg-card)',
                           cursor: 'pointer',
                           transition: 'background-color 0.15s ease'
                         }}
-                        onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#f8fafc')}
-                        onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '#ffffff')}
+                        onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--bg-surface-secondary)')}
+                        onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'var(--bg-card)')}
                       >
                         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                           {renderUserAvatar(save.user)}
@@ -698,7 +698,7 @@ export default function PostInsightsModal({
                             </div>
                           </div>
                         </div>
-                        <span style={{ fontSize: '11px', color: '#94a3b8' }}>
+                        <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
                           Saved {formatTimeAgo(save.created_at)}
                         </span>
                       </div>
@@ -716,7 +716,7 @@ export default function PostInsightsModal({
             style={{
               marginTop: '16px',
               paddingTop: '14px',
-              borderTop: '1px solid #e2e8f0',
+              borderTop: '1px solid var(--border-color)',
               display: 'flex',
               flexDirection: 'column',
               gap: '8px',
@@ -727,10 +727,10 @@ export default function PostInsightsModal({
               <div
                 style={{
                   padding: '8px 12px',
-                  backgroundColor: '#fef2f2',
-                  border: '1px solid #fecaca',
+                  backgroundColor: 'var(--sinc-danger-surface)',
+                  border: '1px solid var(--danger-border)',
                   borderRadius: '10px',
-                  color: '#dc2626',
+                  color: 'var(--sinc-danger)',
                   fontSize: '12px',
                   fontWeight: '600'
                 }}
@@ -758,21 +758,21 @@ export default function PostInsightsModal({
                   gap: '8px',
                   padding: '11px 16px',
                   borderRadius: '12px',
-                  backgroundColor: '#eff6ff',
-                  border: '1.5px solid #bfdbfe',
-                  color: '#1d4ed8',
+                  backgroundColor: 'var(--sinc-brand-surface)',
+                  border: '1.5px solid var(--brand-border)',
+                  color: 'var(--text-link)',
                   fontSize: '13.5px',
                   fontWeight: '700',
                   cursor: 'pointer',
                   transition: 'all 0.15s ease'
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = '#dbeafe';
-                  e.currentTarget.style.borderColor = '#93c5fd';
+                  e.currentTarget.style.backgroundColor = 'var(--sinc-brand-surface-strong)';
+                  e.currentTarget.style.borderColor = 'var(--brand-border)';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = '#eff6ff';
-                  e.currentTarget.style.borderColor = '#bfdbfe';
+                  e.currentTarget.style.backgroundColor = 'var(--sinc-brand-surface)';
+                  e.currentTarget.style.borderColor = 'var(--brand-border)';
                 }}
               >
                 <span style={{ fontSize: '15px' }}>✏️</span>
@@ -794,21 +794,21 @@ export default function PostInsightsModal({
                   gap: '8px',
                   padding: '11px 16px',
                   borderRadius: '12px',
-                  backgroundColor: '#fff1f2',
-                  border: '1.5px solid #fecdd3',
-                  color: '#e11d48',
+                  backgroundColor: 'var(--sinc-danger-surface)',
+                  border: '1.5px solid var(--danger-border)',
+                  color: 'var(--sinc-danger)',
                   fontSize: '13.5px',
                   fontWeight: '700',
                   cursor: 'pointer',
                   transition: 'all 0.15s ease'
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = '#ffe4e6';
-                  e.currentTarget.style.borderColor = '#fda4af';
+                  e.currentTarget.style.backgroundColor = 'var(--sinc-danger-surface)';
+                  e.currentTarget.style.borderColor = 'var(--danger-border)';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = '#fff1f2';
-                  e.currentTarget.style.borderColor = '#fecdd3';
+                  e.currentTarget.style.backgroundColor = 'var(--sinc-danger-surface)';
+                  e.currentTarget.style.borderColor = 'var(--danger-border)';
                 }}
               >
                 <span style={{ fontSize: '15px' }}>🗑</span>
@@ -843,13 +843,13 @@ export default function PostInsightsModal({
         >
           <div
             style={{
-              backgroundColor: '#ffffff',
+              backgroundColor: 'var(--bg-card)',
               borderRadius: '20px',
               width: '100%',
               maxWidth: '380px',
               padding: '24px',
               boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
-              border: '1.5px solid #e2e8f0',
+              border: '1.5px solid var(--border-color)',
               textAlign: 'center',
               display: 'flex',
               flexDirection: 'column',
@@ -862,8 +862,8 @@ export default function PostInsightsModal({
                 width: '50px',
                 height: '50px',
                 borderRadius: '50%',
-                backgroundColor: '#fee2e2',
-                color: '#dc2626',
+                backgroundColor: 'var(--sinc-danger-surface)',
+                color: 'var(--sinc-danger)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -879,7 +879,7 @@ export default function PostInsightsModal({
                 margin: '0 0 8px 0',
                 fontSize: '18px',
                 fontWeight: '700',
-                color: '#0f172a'
+                color: 'var(--text-primary)'
               }}
             >
               Delete Post?
@@ -889,13 +889,13 @@ export default function PostInsightsModal({
               style={{
                 margin: '0 0 20px 0',
                 fontSize: '13.5px',
-                color: '#64748b',
+                color: 'var(--text-muted)',
                 lineHeight: '1.5'
               }}
             >
               Are you sure you want to delete this post?
               <br />
-              <span style={{ fontWeight: '600', color: '#ef4444' }}>
+              <span style={{ fontWeight: '600', color: 'var(--sinc-danger)' }}>
                 This action cannot be undone.
               </span>
             </p>
@@ -905,10 +905,10 @@ export default function PostInsightsModal({
                 style={{
                   width: '100%',
                   padding: '8px 12px',
-                  backgroundColor: '#fef2f2',
-                  border: '1px solid #fecaca',
+                  backgroundColor: 'var(--sinc-danger-surface)',
+                  border: '1px solid var(--danger-border)',
                   borderRadius: '8px',
-                  color: '#dc2626',
+                  color: 'var(--sinc-danger)',
                   fontSize: '12px',
                   fontWeight: '600',
                   marginBottom: '16px',
@@ -936,9 +936,9 @@ export default function PostInsightsModal({
                   flex: 1,
                   padding: '10px 16px',
                   borderRadius: '12px',
-                  border: '1.5px solid #cbd5e1',
-                  backgroundColor: '#ffffff',
-                  color: '#475569',
+                  border: '1.5px solid var(--sinc-border-strong)',
+                  backgroundColor: 'var(--bg-card)',
+                  color: 'var(--text-secondary)',
                   fontSize: '13.5px',
                   fontWeight: '600',
                   cursor: isDeleting ? 'not-allowed' : 'pointer',
@@ -999,7 +999,7 @@ export default function PostInsightsModal({
         >
           <div
             style={{
-              backgroundColor: '#ffffff',
+              backgroundColor: 'var(--bg-card)',
               borderRadius: '20px',
               width: '100%',
               maxWidth: '480px',
@@ -1012,14 +1012,14 @@ export default function PostInsightsModal({
             onClick={(e) => e.stopPropagation()}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <h3 style={{ margin: 0, fontSize: '17px', fontWeight: '700', color: '#1e293b' }}>
+              <h3 style={{ margin: 0, fontSize: '17px', fontWeight: '700', color: 'var(--text-primary)' }}>
                 Edit Post
               </h3>
               <button
                 type="button"
                 onClick={() => setShowEditModal(false)}
                 disabled={isUpdating}
-                style={{ background: 'none', border: 'none', fontSize: '18px', cursor: 'pointer', color: '#64748b' }}
+                style={{ background: 'none', border: 'none', fontSize: '18px', cursor: 'pointer', color: 'var(--text-muted)' }}
               >
                 ✕
               </button>
@@ -1029,10 +1029,10 @@ export default function PostInsightsModal({
               <div
                 style={{
                   padding: '8px 12px',
-                  backgroundColor: '#fef2f2',
-                  border: '1px solid #fecaca',
+                  backgroundColor: 'var(--sinc-danger-surface)',
+                  border: '1px solid var(--danger-border)',
                   borderRadius: '10px',
-                  color: '#dc2626',
+                  color: 'var(--sinc-danger)',
                   fontSize: '12px',
                   fontWeight: '600'
                 }}
@@ -1042,7 +1042,7 @@ export default function PostInsightsModal({
             )}
 
             <div>
-              <label style={{ display: 'block', fontSize: '12.5px', fontWeight: '600', color: '#475569', marginBottom: '4px' }}>
+              <label style={{ display: 'block', fontSize: '12.5px', fontWeight: '600', color: 'var(--text-secondary)', marginBottom: '4px' }}>
                 Domain / Topic
               </label>
               <select
@@ -1053,10 +1053,10 @@ export default function PostInsightsModal({
                   width: '100%',
                   padding: '9px 12px',
                   borderRadius: '10px',
-                  border: '1px solid #cbd5e1',
-                  backgroundColor: '#ffffff',
+                  border: '1px solid var(--sinc-border-strong)',
+                  backgroundColor: 'var(--bg-card)',
                   fontSize: '13px',
-                  color: '#1e293b',
+                  color: 'var(--text-primary)',
                   outline: 'none',
                   cursor: 'pointer'
                 }}
@@ -1070,7 +1070,7 @@ export default function PostInsightsModal({
             </div>
 
             <div>
-              <label style={{ display: 'block', fontSize: '12.5px', fontWeight: '600', color: '#475569', marginBottom: '4px' }}>
+              <label style={{ display: 'block', fontSize: '12.5px', fontWeight: '600', color: 'var(--text-secondary)', marginBottom: '4px' }}>
                 Content
               </label>
               <textarea
@@ -1082,10 +1082,10 @@ export default function PostInsightsModal({
                   width: '100%',
                   padding: '10px 12px',
                   borderRadius: '10px',
-                  border: '1px solid #cbd5e1',
-                  backgroundColor: '#f8fafc',
+                  border: '1px solid var(--sinc-border-strong)',
+                  backgroundColor: 'var(--bg-surface-secondary)',
                   fontSize: '13.5px',
-                  color: '#1e293b',
+                  color: 'var(--text-primary)',
                   outline: 'none',
                   resize: 'vertical',
                   lineHeight: '1.45'
@@ -1093,12 +1093,12 @@ export default function PostInsightsModal({
               />
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 12px', borderRadius: '10px', border: '1px solid #e2e8f0', backgroundColor: '#f8fafc' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 12px', borderRadius: '10px', border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-surface-secondary)' }}>
               <div>
-                <div style={{ fontSize: '13px', fontWeight: '600', color: '#1e293b' }}>
+                <div style={{ fontSize: '13px', fontWeight: '600', color: 'var(--text-primary)' }}>
                   Visibility: {editIsPrivate ? 'Private' : 'Public'}
                 </div>
-                <div style={{ fontSize: '11px', color: '#64748b' }}>
+                <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
                   {editIsPrivate ? 'Only approved followers can view' : 'Visible to all members'}
                 </div>
               </div>
@@ -1107,7 +1107,7 @@ export default function PostInsightsModal({
                 checked={editIsPrivate}
                 onChange={(e) => setEditIsPrivate(e.target.checked)}
                 disabled={isUpdating}
-                style={{ width: '17px', height: '17px', accentColor: '#3b82f6', cursor: 'pointer' }}
+                style={{ width: '17px', height: '17px', accentColor: 'var(--sinc-brand)', cursor: 'pointer' }}
               />
             </div>
 
@@ -1120,9 +1120,9 @@ export default function PostInsightsModal({
                   flex: 1,
                   padding: '10px 14px',
                   borderRadius: '10px',
-                  border: '1px solid #cbd5e1',
-                  backgroundColor: '#ffffff',
-                  color: '#475569',
+                  border: '1px solid var(--sinc-border-strong)',
+                  backgroundColor: 'var(--bg-card)',
+                  color: 'var(--text-secondary)',
                   fontSize: '13px',
                   fontWeight: '600',
                   cursor: isUpdating ? 'not-allowed' : 'pointer'

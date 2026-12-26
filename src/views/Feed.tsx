@@ -599,7 +599,7 @@ export default function Feed({
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#64748b',
+                color: 'var(--text-muted)',
                 fontSize: '13px'
               }}
             >
