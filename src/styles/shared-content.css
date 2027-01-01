@@ -37,7 +37,7 @@
 .chat-bubble:not(.is-shared) > .chat-frame > .share-card { border-color: transparent; border-radius: var(--sinc-radius-md); }
 /* While the tools of the message are shown, a long name ends before them. */
 @media (hover: hover) { .chat-msg:hover .share-card-creator { padding-right: 106px; } }
-.chat-frame:has(> .chat-tools:focus-within) .share-card-creator { padding-right: 106px; }
+.chat-frame:has(> .chat-tools:focus-within) :is(.share-card-creator, .share-card.is-link > span:first-child, .share-card.is-notice) { padding-right: 106px; }
 
 /* Who made it */
 .share-card-creator { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 8px 12px; }
@@ -83,6 +83,11 @@
 
 /* Profile */
 button.share-card.is-profile { display: grid; justify-items: center; gap: 2px; width: min(280px, 72cqi); padding: 24px 16px 16px; border: 1px solid var(--sinc-border); background: var(--sinc-bg-card); text-align: center; }
+/* On a narrow card the tools of the message would reach the picture. */
+@container chat (max-width: 375px) {
+  @media (hover: hover) { button.share-card.is-profile { padding-top: 48px; } }
+  .chat-frame:has(> .chat-tools:focus-within) > button.share-card.is-profile { padding-top: 48px; }
+}
 .share-card.is-profile > * { max-width: 100%; }
 .share-card.is-profile strong { margin-top: 10px; font: var(--sinc-text-body-strong); }
 .share-card.is-profile .share-card-role { display: -webkit-box; overflow: hidden; margin-top: 4px; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; color: var(--sinc-text-secondary); }

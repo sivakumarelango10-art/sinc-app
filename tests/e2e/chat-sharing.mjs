@@ -295,15 +295,18 @@ try {
   await say(`${WEB}/profile/${author.id}`, group);
   await say(LONG, group);
   /** Points at every message and returns what is wrong with its buttons. */
-  const misplaced = async (p) => {
+  const misplaced = async (p, touch) => {
     const rows = p.locator('.chat-msg');
     const wrong = [];
     for (let i = 0; i < (await rows.count()); i++) {
       const row = rows.nth(i);
+      // With a finger there is nothing to point with, but a keyboard may be connected.
+      if (touch && !(await row.locator('.share-card, .chat-media-grid').count())) continue;
       await row.locator('.chat-tools').evaluate((el) => el.scrollIntoView({ block: 'center' }));
       await p.waitForTimeout(60);
       const at = await row.locator('.share-card, .chat-media-grid, .chat-bubble').last().boundingBox();
-      await p.mouse.move(at.x + at.width / 2, Math.min(Math.max(at.y + at.height / 2, 120), p.viewportSize().height - 120));
+      if (touch) await row.getByRole('button', { name: 'Reply', exact: true }).focus();
+      else await p.mouse.move(at.x + at.width / 2, Math.min(Math.max(at.y + at.height / 2, 120), p.viewportSize().height - 120));
       await p.waitForTimeout(160);
       const problem = await row.evaluate((el) => {
         const buttons = [...el.querySelectorAll('.chat-tools button')];
@@ -327,7 +330,7 @@ try {
         for (const text of card?.querySelectorAll('strong, strong + small, small:first-child, .share-card-badge, .chat-avatar, .is-link > span > *, .is-notice > span > *') ?? []) {
           const range = document.createRange();
           range.selectNodeContents(text);
-          const shown = [...range.getClientRects()].map((r) => ({ left: r.left, top: r.top, bottom: r.bottom, right: Math.min(r.right, box(text).right) }));
+          const shown = text.matches('.chat-avatar') ? [box(text)] : [...range.getClientRects()].map((r) => ({ left: r.left, top: r.top, bottom: r.bottom, right: Math.min(r.right, box(text).right) }));
           if (shown.some((r) => meets(box(el.querySelector('.chat-tools')), r))) return `covers ${text.className || text.tagName}`;
         }
         return null;
@@ -336,15 +339,15 @@ try {
     }
     return wrong;
   };
-  await Promise.all([[390, 844, 'light'], [768, 1024, 'dark'], [1280, 900, 'light']].map(([width, height, colorScheme]) =>
-    check(`the buttons of a message stay on its card at ${width}px, sent and received`, async () => {
+  await Promise.all([[320, 700, 'light'], [390, 844, 'light'], [768, 1024, 'dark'], [1280, 900, 'light'], [360, 740, 'dark', true]].map(([width, height, colorScheme, touch]) =>
+    check(`the buttons of a message stay on its card at ${width}px${touch ? ' with a keyboard on a phone' : ''}, sent and received`, async () => {
       const found = await Promise.all([[ada, chat], [ben, chat], [ben, group]].map(async ([person, where]) => {
-        const p = await open(person, '/messages', { viewport: { width, height }, colorScheme });
+        const p = await open(person, '/messages', { viewport: { width, height }, colorScheme, hasTouch: !!touch, isMobile: !!touch });
         await p.route('**/api/link-preview', (r) => r.fulfill({ json: { preview: { title: 'How we teach design to people who never drew', description: 'A short read.', site: 'example.com', image: r.request().postData().includes('words-only') ? null : `data:image/jpeg;base64,${wide.toString('base64')}` } } }));
         await p.goto(`${WEB}/messages/${where}`);
         await p.locator('.chat-msg').last().waitFor();
         const who = `${person === ada ? 'sent' : 'received'}${where === group ? ' in a group' : ''}`;
-        const wrong = (await misplaced(p)).map((w) => `${who}: ${w}`);
+        const wrong = (await misplaced(p, touch)).map((w) => `${who}: ${w}`);
         for (const [name, one] of Object.entries({ post: p.locator('article.share-card').first(), profile: p.locator('.share-card.is-profile'), photo: p.locator('.chat-media-grid'), notice: p.locator('.share-card.is-notice'), link: p.locator('.share-card.is-link').last() })) {
           if (!process.env.SHOTS || !(await one.count())) continue;
           await one.evaluate((el) => el.scrollIntoView({ block: 'center' }));
